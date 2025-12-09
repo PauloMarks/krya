@@ -19,7 +19,7 @@ const MatrixBackground = () => {
     resizeCanvas();
 
     // Matrix characters (katakana, numbers, symbols)
-    const matrixChars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ@#$%^&*()";
+    const matrixChars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789";
     const chars = matrixChars.split("");
 
     const fontSize = 14;
@@ -31,15 +31,9 @@ const MatrixBackground = () => {
       drops[i] = Math.random() * -100;
     }
 
-    // Array to track character brightness
-    const brightness: number[] = [];
-    for (let i = 0; i < columns; i++) {
-      brightness[i] = Math.random();
-    }
-
     const draw = () => {
-      // Semi-transparent black to create fade effect
-      ctx.fillStyle = "rgba(10, 25, 15, 0.05)";
+      // More transparent fade for softer effect
+      ctx.fillStyle = "rgba(10, 20, 12, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.font = `${fontSize}px monospace`;
@@ -52,41 +46,27 @@ const MatrixBackground = () => {
         const x = i * fontSize;
         const y = drops[i] * fontSize;
 
-        // Leading character is brighter (white-green)
-        if (Math.random() > 0.98) {
-          ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-        } else {
-          // Varying shades of green
-          const green = Math.floor(150 + Math.random() * 105);
-          const alpha = 0.6 + Math.random() * 0.4;
-          ctx.fillStyle = `rgba(34, ${green}, 80, ${alpha})`;
-        }
+        // Softer green colors with lower opacity
+        const green = Math.floor(80 + Math.random() * 60);
+        const alpha = 0.15 + Math.random() * 0.2;
+        ctx.fillStyle = `rgba(34, ${green}, 50, ${alpha})`;
 
         ctx.fillText(char, x, y);
 
-        // Glow effect for some characters
-        if (Math.random() > 0.995) {
-          ctx.shadowBlur = 15;
-          ctx.shadowColor = "#22c55e";
-          ctx.fillStyle = "rgba(34, 197, 94, 1)";
-          ctx.fillText(char, x, y);
-          ctx.shadowBlur = 0;
-        }
-
-        // Reset drop to top when it reaches bottom
-        if (y > canvas.height && Math.random() > 0.975) {
+        // Reset drop to top when it reaches bottom (less frequent)
+        if (y > canvas.height && Math.random() > 0.99) {
           drops[i] = 0;
         }
 
-        // Move drop down
-        drops[i]++;
+        // Move drop down slower
+        drops[i] += 0.5;
       }
 
       animationRef.current = requestAnimationFrame(draw);
     };
 
     // Initial fill with dark background
-    ctx.fillStyle = "rgba(10, 25, 15, 1)";
+    ctx.fillStyle = "rgba(10, 20, 12, 1)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     draw();
@@ -104,7 +84,7 @@ const MatrixBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0"
+      className="absolute inset-0 opacity-40"
       style={{ zIndex: 0 }}
     />
   );
