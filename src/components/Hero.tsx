@@ -1,9 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap } from "lucide-react";
+import ParticlesBackground from "./ParticlesBackground";
 
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero">
+      {/* Particles */}
+      <ParticlesBackground />
+
       {/* Futuristic background effects */}
       <div className="absolute inset-0 overflow-hidden">
         {/* Rotating gradient orbs */}
