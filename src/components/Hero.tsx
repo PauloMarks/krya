@@ -91,9 +91,11 @@ const Hero = () => {
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
           </a>
-          <Button variant="heroOutline" size="xl">
-            Ver nossos serviços
-          </Button>
+          <a href="#servicos">
+            <Button variant="heroOutline" size="xl">
+              Ver nossos serviços
+            </Button>
+          </a>
         </div>
 
         {/* Trust indicators */}
