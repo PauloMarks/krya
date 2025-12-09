@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Zap } from "lucide-react";
 import MatrixBackground from "./MatrixBackground";
+import kryaLogo from "@/assets/krya-logo.png";
 
 const Hero = () => {
 
@@ -21,21 +22,13 @@ const Hero = () => {
 
       <div className="relative z-10 section-container text-center py-20 overflow-hidden">
         {/* KRYA Logo with floating effect */}
-        <div className="mb-12 animate-fade-up">
+        <div className="mb-8 animate-fade-up">
           <div className="relative inline-block animate-float">
-            {/* Main KRYA text - WHITE */}
-            <h1 className="relative font-heading text-7xl sm:text-8xl md:text-9xl font-bold text-foreground">
-              KRYA
-            </h1>
-            
-            {/* Subtitle */}
-            <div className="relative mt-2 flex items-center justify-center gap-2">
-              <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-primary/50" />
-              <span className="text-xs sm:text-sm tracking-[0.3em] text-primary/80 uppercase font-medium">
-                Agência de Desenvolvimento
-              </span>
-              <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-primary/50" />
-            </div>
+            <img 
+              src={kryaLogo} 
+              alt="KRYA - Soluções de publicidade com IA" 
+              className="h-40 sm:h-52 md:h-64 w-auto mx-auto"
+            />
           </div>
         </div>
 
