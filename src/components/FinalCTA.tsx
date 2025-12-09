@@ -14,9 +14,9 @@ const FinalCTA = () => {
         <ScrollReveal variant="scale">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Pronto para transformar
+              <span className="uppercase">Quero transformar</span>
               <br />
-              <span className="text-gradient text-glow">sua ideia em lucro?</span>
+              <span className="text-primary">minha ideia em lucro</span>
             </h2>
             
             <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
