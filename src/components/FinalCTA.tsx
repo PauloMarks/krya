@@ -23,13 +23,17 @@ const FinalCTA = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <Button variant="hero" size="xl" className="w-full sm:w-auto">
-              Quero minha estrutura agora
-              <ArrowRight className="w-5 h-5" />
-            </Button>
-            <Button variant="heroOutline" size="xl" className="w-full sm:w-auto">
-              Parar de depender de freelancers
-            </Button>
+            <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <Button variant="hero" size="xl" className="w-full group">
+                Quero minha estrutura agora
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </a>
+            <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+              <Button variant="heroOutline" size="xl" className="w-full">
+                Parar de depender de freelancers
+              </Button>
+            </a>
           </div>
 
           {/* Trust badges */}
