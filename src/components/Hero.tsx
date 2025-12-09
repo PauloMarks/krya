@@ -1,15 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap } from "lucide-react";
 import MatrixBackground from "./MatrixBackground";
-import Typewriter from "./Typewriter";
 
 const Hero = () => {
-  const typewriterTexts = [
-    "A KRYA constrói tudo",
-    "Sistemas sob medida",
-    "Apps que funcionam",
-    "Sites que convertem",
-  ];
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0a190f]">
@@ -47,16 +40,16 @@ const Hero = () => {
         backgroundSize: '60px 60px'
       }} />
 
-      <div className="relative z-10 section-container text-center py-20">
-        {/* KRYA Logo with futuristic effects */}
+      <div className="relative z-10 section-container text-center py-20 overflow-hidden">
+        {/* KRYA Logo with floating effect */}
         <div className="mb-12 animate-fade-up">
-          <div className="relative inline-block">
+          <div className="relative inline-block animate-float">
             {/* Glow background */}
             <div className="absolute inset-0 blur-3xl bg-primary/30 scale-150" />
             
-            {/* Main KRYA text */}
-            <h1 className="relative font-heading text-7xl sm:text-8xl md:text-9xl font-bold text-glow-intense">
-              <span className="text-gradient animate-flicker">KRYA</span>
+            {/* Main KRYA text - WHITE */}
+            <h1 className="relative font-heading text-7xl sm:text-8xl md:text-9xl font-bold text-foreground drop-shadow-[0_0_30px_rgba(34,197,94,0.5)]">
+              KRYA
             </h1>
             
             {/* Subtitle */}
@@ -76,13 +69,11 @@ const Hero = () => {
           <span className="text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </div>
 
-        {/* Main headline with typewriter */}
+        {/* Main headline - STATIC without typewriter */}
         <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 animate-fade-up" style={{ animationDelay: '0.2s' }}>
           Pare de depender de freelancers.
           <br />
-          <span className="text-gradient text-glow">
-            <Typewriter texts={typewriterTexts} speed={60} deleteSpeed={30} delayBetween={2500} />
-          </span>
+          <span className="text-gradient text-glow">A KRYA constrói tudo</span>
           <br />
           que seu negócio precisa.
         </h2>
