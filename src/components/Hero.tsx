@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap } from "lucide-react";
-import ParticlesBackground from "./ParticlesBackground";
+import MatrixBackground from "./MatrixBackground";
 import Typewriter from "./Typewriter";
 
 const Hero = () => {
@@ -12,9 +12,9 @@ const Hero = () => {
   ];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero">
-      {/* Particles */}
-      <ParticlesBackground />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0a190f]">
+      {/* Matrix Rain Effect */}
+      <MatrixBackground />
 
       {/* Futuristic background effects */}
       <div className="absolute inset-0 overflow-hidden">
