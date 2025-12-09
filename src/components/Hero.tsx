@@ -1,8 +1,16 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap } from "lucide-react";
 import ParticlesBackground from "./ParticlesBackground";
+import Typewriter from "./Typewriter";
 
 const Hero = () => {
+  const typewriterTexts = [
+    "A KRYA constrói tudo",
+    "Sistemas sob medida",
+    "Apps que funcionam",
+    "Sites que convertem",
+  ];
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-hero">
       {/* Particles */}
@@ -68,11 +76,13 @@ const Hero = () => {
           <span className="text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </div>
 
-        {/* Main headline */}
+        {/* Main headline with typewriter */}
         <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 animate-fade-up" style={{ animationDelay: '0.2s' }}>
           Pare de depender de freelancers.
           <br />
-          <span className="text-gradient text-glow">A KRYA constrói tudo</span>
+          <span className="text-gradient text-glow">
+            <Typewriter texts={typewriterTexts} speed={60} deleteSpeed={30} delayBetween={2500} />
+          </span>
           <br />
           que seu negócio precisa.
         </h2>
