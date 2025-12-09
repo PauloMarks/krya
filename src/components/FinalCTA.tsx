@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap, Clock, Shield } from "lucide-react";
+import { Zap, Clock, Shield } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const FinalCTA = () => {
@@ -27,13 +27,18 @@ const FinalCTA = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
               <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button variant="hero" size="xl" className="w-full group">
-                  Quero minha estrutura agora
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <span className="flex flex-col items-center leading-tight">
+                    <span className="uppercase font-black">Quero transformar</span>
+                    <span className="text-sm font-medium">minha ideia em lucro</span>
+                  </span>
                 </Button>
               </a>
               <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
                 <Button variant="heroOutline" size="xl" className="w-full">
-                  Parar de depender de freelancers
+                  <span className="flex flex-col items-center leading-tight">
+                    <span className="uppercase font-black">Falar com</span>
+                    <span className="text-sm font-medium">a equipe KRYA</span>
+                  </span>
                 </Button>
               </a>
             </div>
