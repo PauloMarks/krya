@@ -1,4 +1,5 @@
 import { X, Check } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const Transformation = () => {
   const before = [
@@ -22,7 +23,7 @@ const Transformation = () => {
 
       <div className="section-container relative z-10">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Transformação Prometida
           </span>
@@ -30,51 +31,57 @@ const Transformation = () => {
             De frustrado para
             <span className="text-gradient"> focado no lucro.</span>
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* Before/After comparison */}
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Before */}
-          <div className="p-8 rounded-3xl bg-destructive/5 border border-destructive/20">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center">
-                <X className="w-5 h-5 text-destructive" />
+          <ScrollReveal variant="slideLeft" delay={0.1}>
+            <div className="p-8 rounded-3xl bg-destructive/5 border border-destructive/20 h-full">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center">
+                  <X className="w-5 h-5 text-destructive" />
+                </div>
+                <h3 className="font-heading text-xl font-semibold">Sem a KRYA</h3>
               </div>
-              <h3 className="font-heading text-xl font-semibold">Sem a KRYA</h3>
+              <ul className="space-y-4">
+                {before.map((item, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <X className="w-5 h-5 text-destructive mt-0.5 shrink-0" />
+                    <span className="text-muted-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-4">
-              {before.map((item, index) => (
-                <li key={index} className="flex items-start gap-3">
-                  <X className="w-5 h-5 text-destructive mt-0.5 shrink-0" />
-                  <span className="text-muted-foreground">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          </ScrollReveal>
 
           {/* After */}
-          <div className="p-8 rounded-3xl bg-primary/5 border border-primary/20 glow-primary">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-                <Check className="w-5 h-5 text-primary" />
+          <ScrollReveal variant="slideRight" delay={0.2}>
+            <div className="p-8 rounded-3xl bg-primary/5 border border-primary/20 glow-primary h-full">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                  <Check className="w-5 h-5 text-primary" />
+                </div>
+                <h3 className="font-heading text-xl font-semibold">Com a KRYA</h3>
               </div>
-              <h3 className="font-heading text-xl font-semibold">Com a KRYA</h3>
+              <ul className="space-y-4">
+                {after.map((item, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    <span className="text-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-4">
-              {after.map((item, index) => (
-                <li key={index} className="flex items-start gap-3">
-                  <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
-                  <span className="text-foreground">{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* Bottom message */}
-        <p className="text-center text-xl text-muted-foreground mt-12 max-w-2xl mx-auto">
-          <span className="text-foreground font-semibold">Você fica livre para focar no lucro.</span>
-        </p>
+        <ScrollReveal delay={0.4}>
+          <p className="text-center text-xl text-muted-foreground mt-12 max-w-2xl mx-auto">
+            <span className="text-foreground font-semibold">Você fica livre para focar no lucro.</span>
+          </p>
+        </ScrollReveal>
       </div>
     </section>
   );

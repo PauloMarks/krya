@@ -3,7 +3,6 @@ import {
   Smartphone, 
   ShoppingCart, 
   LayoutDashboard, 
-  MessageSquareText, 
   Video, 
   Mic, 
   FileCode2,
@@ -12,6 +11,7 @@ import {
   Store,
   Bot
 } from "lucide-react";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 
 const Services = () => {
   const services = [
@@ -35,7 +35,7 @@ const Services = () => {
 
       <div className="section-container relative z-10">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Autoridade Total
           </span>
@@ -46,22 +46,21 @@ const Services = () => {
           <p className="text-lg text-muted-foreground">
             Poucas agências conseguem entregar tudo isso dentro de um único pipeline. Nós conseguimos — e esse é o diferencial que te faz crescer sem dor de cabeça.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Services grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+        <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6" staggerDelay={0.05}>
           {services.map((service, index) => (
-            <div
-              key={index}
-              className="group p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/50 hover:bg-card transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-            >
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
-                <service.icon className="w-6 h-6 text-primary" />
+            <StaggerItem key={index} variant="scale">
+              <div className="group p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/50 hover:bg-card transition-all duration-300 hover:-translate-y-1 cursor-pointer h-full">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
+                  <service.icon className="w-6 h-6 text-primary" />
+                </div>
+                <h3 className="font-heading font-semibold text-sm sm:text-base">{service.name}</h3>
               </div>
-              <h3 className="font-heading font-semibold text-sm sm:text-base">{service.name}</h3>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

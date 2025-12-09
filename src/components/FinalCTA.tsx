@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap, Clock, Shield } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const FinalCTA = () => {
   return (
@@ -10,48 +11,50 @@ const FinalCTA = () => {
       </div>
 
       <div className="section-container relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            Pronto para transformar
-            <br />
-            <span className="text-gradient">sua ideia em lucro?</span>
-          </h2>
-          
-          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            Pare de perder tempo e dinheiro com freelancers. Tenha sua estrutura profissional completa com a KRYA.
-          </p>
+        <ScrollReveal variant="scale">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+              Pronto para transformar
+              <br />
+              <span className="text-gradient text-glow">sua ideia em lucro?</span>
+            </h2>
+            
+            <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
+              Pare de perder tempo e dinheiro com freelancers. Tenha sua estrutura profissional completa com a KRYA.
+            </p>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
-            <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-              <Button variant="hero" size="xl" className="w-full group">
-                Quero minha estrutura agora
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </a>
-            <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-              <Button variant="heroOutline" size="xl" className="w-full">
-                Parar de depender de freelancers
-              </Button>
-            </a>
-          </div>
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+              <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button variant="hero" size="xl" className="w-full group">
+                  Quero minha estrutura agora
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </a>
+              <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <Button variant="heroOutline" size="xl" className="w-full">
+                  Parar de depender de freelancers
+                </Button>
+              </a>
+            </div>
 
-          {/* Trust badges */}
-          <div className="flex flex-wrap justify-center gap-8 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-primary" />
-              <span>Entrega rápida</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Shield className="w-4 h-4 text-primary" />
-              <span>Garantia de qualidade</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-primary" />
-              <span>Resposta em 24h</span>
+            {/* Trust badges */}
+            <div className="flex flex-wrap justify-center gap-8 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-primary" />
+                <span>Entrega rápida</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Shield className="w-4 h-4 text-primary" />
+                <span>Garantia de qualidade</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-primary" />
+                <span>Resposta em 24h</span>
+              </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

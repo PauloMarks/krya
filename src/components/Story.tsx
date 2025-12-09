@@ -1,4 +1,5 @@
 import { Lightbulb, Target, Rocket } from "lucide-react";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 
 const Story = () => {
   return (
@@ -10,7 +11,7 @@ const Story = () => {
       <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Story content */}
-          <div>
+          <ScrollReveal variant="slideLeft">
             <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
               Nossa História
             </span>
@@ -30,11 +31,11 @@ const Story = () => {
                 Hoje, fazemos o oposto: Transformamos ideias em plataformas, páginas e vídeos profissionais — com velocidade, clareza e qualidade.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Big Idea card */}
-          <div className="relative">
-            <div className="p-8 sm:p-10 rounded-3xl bg-gradient-card border border-border glow-primary">
+          <ScrollReveal variant="slideRight" delay={0.2}>
+            <div className="relative p-8 sm:p-10 rounded-3xl bg-gradient-card border border-border glow-primary">
               <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl" />
               
               <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
@@ -48,20 +49,22 @@ const Story = () => {
                 Não vendemos serviços isolados. Vendemos a capacidade de turbinar seu negócio com tudo que ele precisa para crescer, de forma integrada, rápida e sem depender de dezenas de freelancers diferentes.
               </p>
 
-              <div className="grid grid-cols-3 gap-4">
+              <StaggerContainer className="grid grid-cols-3 gap-4" staggerDelay={0.15}>
                 {[
                   { icon: Lightbulb, label: "Ideias" },
                   { icon: Target, label: "Estratégia" },
                   { icon: Rocket, label: "Execução" },
                 ].map((item, index) => (
-                  <div key={index} className="text-center p-4 rounded-xl bg-secondary/50">
-                    <item.icon className="w-6 h-6 text-primary mx-auto mb-2" />
-                    <span className="text-sm font-medium">{item.label}</span>
-                  </div>
+                  <StaggerItem key={index} variant="scale">
+                    <div className="text-center p-4 rounded-xl bg-secondary/50">
+                      <item.icon className="w-6 h-6 text-primary mx-auto mb-2" />
+                      <span className="text-sm font-medium">{item.label}</span>
+                    </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </StaggerContainer>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import { AlertTriangle, Clock, DollarSign, Users } from "lucide-react";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 
 const PainPoints = () => {
   const pains = [
@@ -28,7 +29,7 @@ const PainPoints = () => {
     <section className="py-20 sm:py-32 bg-background relative">
       <div className="section-container">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O diagnóstico da dor
           </span>
@@ -39,31 +40,32 @@ const PainPoints = () => {
           <p className="text-lg text-muted-foreground">
             Sem site profissional, sem página de venda convincente, sem vídeo chamativo, sem sistema funcionando. E quando tenta resolver isso?
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Pain cards */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pains.map((pain, index) => (
-            <div
-              key={index}
-              className="group p-6 rounded-2xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 transition-colors">
-                <pain.icon className="w-6 h-6 text-destructive" />
+            <StaggerItem key={index}>
+              <div className="group p-6 rounded-2xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 h-full">
+                <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 transition-colors">
+                  <pain.icon className="w-6 h-6 text-destructive" />
+                </div>
+                <h3 className="font-heading text-lg font-semibold mb-2">{pain.title}</h3>
+                <p className="text-muted-foreground text-sm">{pain.description}</p>
               </div>
-              <h3 className="font-heading text-lg font-semibold mb-2">{pain.title}</h3>
-              <p className="text-muted-foreground text-sm">{pain.description}</p>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
 
         {/* Competitor callout */}
-        <div className="mt-16 p-8 rounded-2xl bg-secondary/50 border border-border text-center">
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
-            <span className="text-foreground font-semibold">Enquanto isso:</span> Seu concorrente investe pesado em profissionalismo digital — e ganha mais clientes simplesmente porque{" "}
-            <span className="text-primary font-semibold">parece mais confiável.</span>
-          </p>
-        </div>
+        <ScrollReveal delay={0.3}>
+          <div className="mt-16 p-8 rounded-2xl bg-secondary/50 border border-border text-center">
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
+              <span className="text-foreground font-semibold">Enquanto isso:</span> Seu concorrente investe pesado em profissionalismo digital — e ganha mais clientes simplesmente porque{" "}
+              <span className="text-primary font-semibold">parece mais confiável.</span>
+            </p>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

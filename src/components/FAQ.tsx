@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const FAQ = () => {
   const faqs = [
@@ -33,35 +34,37 @@ const FAQ = () => {
     <section className="py-20 sm:py-32 bg-gradient-hero">
       <div className="section-container">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
-            Perguntas Frequentes
+            FAQ
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-            Ainda tem
-            <span className="text-gradient"> dúvidas?</span>
+            Perguntas
+            <span className="text-gradient"> Frequentes</span>
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* FAQ Accordion */}
-        <div className="max-w-3xl mx-auto">
-          <Accordion type="single" collapsible className="space-y-4">
-            {faqs.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`item-${index}`}
-                className="border border-border rounded-2xl px-6 bg-card/50 data-[state=open]:border-primary/30"
-              >
-                <AccordionTrigger className="text-left font-heading font-semibold hover:text-primary hover:no-underline py-6">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-6">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+        <ScrollReveal delay={0.2}>
+          <div className="max-w-3xl mx-auto">
+            <Accordion type="single" collapsible className="space-y-4">
+              {faqs.map((faq, index) => (
+                <AccordionItem
+                  key={index}
+                  value={`item-${index}`}
+                  className="bg-card/50 border border-border rounded-2xl px-6 data-[state=open]:border-primary/30"
+                >
+                  <AccordionTrigger className="text-left font-heading font-semibold hover:text-primary hover:no-underline py-6">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground pb-6">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );
