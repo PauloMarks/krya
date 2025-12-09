@@ -30,7 +30,7 @@ const Services = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-gradient-hero relative overflow-hidden">
+    <section id="servicos" className="py-20 sm:py-32 bg-gradient-hero relative overflow-hidden">
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:32px_32px]" />
 
       <div className="section-container relative z-10">
