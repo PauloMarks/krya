@@ -12,7 +12,7 @@ const Footer = () => {
           <img 
             src={kryaLogo} 
             alt="KRYA" 
-            className="h-16 w-auto"
+            className="h-16 w-auto transition-transform duration-300 hover:scale-110 cursor-pointer"
           />
 
           {/* Copyright */}
