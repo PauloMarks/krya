@@ -1,3 +1,5 @@
+import kryaLogo from "@/assets/krya-logo.png";
+
 const Footer = () => {
   return (
     <footer className="py-12 bg-card border-t border-primary/20 relative overflow-hidden">
@@ -7,9 +9,11 @@ const Footer = () => {
       <div className="section-container">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           {/* Logo */}
-          <div className="text-2xl font-heading font-bold text-gradient text-glow">
-            KRYA
-          </div>
+          <img 
+            src={kryaLogo} 
+            alt="KRYA" 
+            className="h-16 w-auto"
+          />
 
           {/* Copyright */}
           <p className="text-sm text-muted-foreground text-center">
