@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap } from "lucide-react";
+import { Zap } from "lucide-react";
 import MatrixBackground from "./MatrixBackground";
 
 const Hero = () => {
@@ -63,13 +63,18 @@ const Hero = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-up" style={{ animationDelay: '0.4s' }}>
           <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer">
             <Button variant="hero" size="xl" className="group">
-              Quero minha estrutura agora
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <span className="flex flex-col items-center leading-tight">
+                <span className="uppercase font-black">Quero transformar</span>
+                <span className="text-sm font-medium">minha ideia em lucro</span>
+              </span>
             </Button>
           </a>
           <a href="#servicos">
             <Button variant="heroOutline" size="xl">
-              Ver nossos serviços
+              <span className="flex flex-col items-center leading-tight">
+                <span className="uppercase font-black">Ver nossos</span>
+                <span className="text-sm font-medium">serviços</span>
+              </span>
             </Button>
           </a>
         </div>
