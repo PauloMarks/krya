@@ -1,5 +1,6 @@
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 
 const WhatYouGet = () => {
   const packages = [
@@ -43,7 +44,7 @@ const WhatYouGet = () => {
     <section className="py-20 sm:py-32 bg-background">
       <div className="section-container">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O que você vai receber
           </span>
@@ -51,57 +52,60 @@ const WhatYouGet = () => {
             Tudo que seu negócio precisa
             <span className="text-gradient"> em um só lugar.</span>
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* Packages grid */}
-        <div className="grid lg:grid-cols-3 gap-8">
+        <StaggerContainer className="grid lg:grid-cols-3 gap-8" staggerDelay={0.15}>
           {packages.map((pkg, index) => (
-            <div
-              key={index}
-              className={`relative p-8 rounded-3xl border transition-all duration-300 hover:-translate-y-2 ${
-                pkg.featured
-                  ? "bg-gradient-card border-primary/50 glow-primary"
-                  : "bg-card border-border hover:border-primary/30"
-              }`}
-            >
-              {pkg.featured && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-primary text-primary-foreground text-sm font-semibold">
-                  Mais Popular
+            <StaggerItem key={index} variant="slideUp">
+              <div
+                className={`relative p-8 rounded-3xl border transition-all duration-300 hover:-translate-y-2 h-full ${
+                  pkg.featured
+                    ? "bg-gradient-card border-primary/50 glow-primary"
+                    : "bg-card border-border hover:border-primary/30"
+                }`}
+              >
+                {pkg.featured && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-primary text-primary-foreground text-sm font-semibold">
+                    Mais Popular
+                  </div>
+                )}
+
+                <div className="mb-6">
+                  <h3 className="font-heading text-xl font-semibold">{pkg.title}</h3>
+                  <p className="text-gradient font-heading text-2xl font-bold">{pkg.subtitle}</p>
                 </div>
-              )}
 
-              <div className="mb-6">
-                <h3 className="font-heading text-xl font-semibold">{pkg.title}</h3>
-                <p className="text-gradient font-heading text-2xl font-bold">{pkg.subtitle}</p>
+                <ul className="space-y-4 mb-8">
+                  {pkg.items.map((item, itemIndex) => (
+                    <li key={itemIndex} className="flex items-start gap-3">
+                      <div className={`w-5 h-5 rounded-full flex items-center justify-center mt-0.5 ${
+                        pkg.simple ? "bg-primary/20" : "bg-primary/10"
+                      }`}>
+                        {pkg.simple ? (
+                          <span className="text-primary text-xs font-bold">{itemIndex + 1}</span>
+                        ) : (
+                          <Check className="w-3 h-3 text-primary" />
+                        )}
+                      </div>
+                      <span className="text-muted-foreground">{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <ul className="space-y-4 mb-8">
-                {pkg.items.map((item, itemIndex) => (
-                  <li key={itemIndex} className="flex items-start gap-3">
-                    <div className={`w-5 h-5 rounded-full flex items-center justify-center mt-0.5 ${
-                      pkg.simple ? "bg-primary/20" : "bg-primary/10"
-                    }`}>
-                      {pkg.simple ? (
-                        <span className="text-primary text-xs font-bold">{itemIndex + 1}</span>
-                      ) : (
-                        <Check className="w-3 h-3 text-primary" />
-                      )}
-                    </div>
-                    <span className="text-muted-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
 
         {/* CTA */}
-        <div className="text-center mt-12">
-          <Button variant="hero" size="xl">
-            Quero transformar minha ideia em lucro
-            <ArrowRight className="w-5 h-5" />
-          </Button>
-        </div>
+        <ScrollReveal delay={0.4} className="text-center mt-12">
+          <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer">
+            <Button variant="hero" size="xl" className="group">
+              Quero transformar minha ideia em lucro
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </a>
+        </ScrollReveal>
       </div>
     </section>
   );

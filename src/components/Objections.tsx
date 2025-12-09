@@ -1,4 +1,5 @@
-import { HelpCircle, DollarSign, Lightbulb, ThumbsUp, Clock } from "lucide-react";
+import { DollarSign, Lightbulb, ThumbsUp, Clock } from "lucide-react";
+import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 
 const Objections = () => {
   const objections = [
@@ -28,7 +29,7 @@ const Objections = () => {
     <section className="py-20 sm:py-32 bg-gradient-hero">
       <div className="section-container">
         {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Quebra de Objeções
           </span>
@@ -36,27 +37,26 @@ const Objections = () => {
             Suas dúvidas,
             <span className="text-gradient"> resolvidas.</span>
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* Objections grid */}
-        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+        <StaggerContainer className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto" staggerDelay={0.1}>
           {objections.map((objection, index) => (
-            <div
-              key={index}
-              className="p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all duration-300"
-            >
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <objection.icon className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-heading font-semibold text-lg mb-2">{objection.question}</h3>
-                  <p className="text-muted-foreground">{objection.answer}</p>
+            <StaggerItem key={index} variant="slideUp">
+              <div className="p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all duration-300 h-full">
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                    <objection.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading font-semibold text-lg mb-2">{objection.question}</h3>
+                    <p className="text-muted-foreground">{objection.answer}</p>
+                  </div>
                 </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
