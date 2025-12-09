@@ -63,9 +63,9 @@ const ParticlesBackground = () => {
         particle.y,
         particle.size * 3
       );
-      gradient.addColorStop(0, `rgba(34, 211, 238, ${pulsingOpacity})`);
-      gradient.addColorStop(0.5, `rgba(34, 211, 238, ${pulsingOpacity * 0.3})`);
-      gradient.addColorStop(1, "rgba(34, 211, 238, 0)");
+      gradient.addColorStop(0, `rgba(34, 197, 94, ${pulsingOpacity})`);
+      gradient.addColorStop(0.5, `rgba(34, 197, 94, ${pulsingOpacity * 0.3})`);
+      gradient.addColorStop(1, "rgba(34, 197, 94, 0)");
 
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
@@ -95,7 +95,7 @@ const ParticlesBackground = () => {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${opacity})`;
+            ctx.strokeStyle = `rgba(34, 197, 94, ${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
