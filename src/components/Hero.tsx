@@ -72,6 +72,19 @@ const Hero = () => {
           </a>
         </div>
 
+        {/* Portfolio Button - Pulsing */}
+        <div className="mt-6 animate-fade-up" style={{ animationDelay: '0.5s' }}>
+          <a href="/portfolio">
+            <Button 
+              variant="outline" 
+              size="lg" 
+              className="animate-pulse-glow border-primary/50 text-primary hover:bg-primary/10 hover:border-primary"
+            >
+              <span className="uppercase font-bold">Ver Portfolio</span>
+            </Button>
+          </a>
+        </div>
+
         {/* Trust indicators */}
         <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-2xl mx-auto animate-fade-up" style={{ animationDelay: '0.5s' }}>
           {[
