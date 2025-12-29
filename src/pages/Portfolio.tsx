@@ -1,0 +1,242 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+// Import images
+import carDealership from "@/assets/portfolio/car-dealership.jpg";
+import mechanicShop from "@/assets/portfolio/mechanic-shop.jpg";
+import realEstate from "@/assets/portfolio/real-estate.jpg";
+import petShop from "@/assets/portfolio/pet-shop.jpg";
+import restaurant from "@/assets/portfolio/restaurant.jpg";
+import pharmacy from "@/assets/portfolio/pharmacy.jpg";
+import languageSchool from "@/assets/portfolio/language-school.jpg";
+import gym from "@/assets/portfolio/gym.jpg";
+import aesthetics from "@/assets/portfolio/aesthetics.jpg";
+import doctor from "@/assets/portfolio/doctor.jpg";
+import dentist from "@/assets/portfolio/dentist.jpg";
+import beautySalon from "@/assets/portfolio/beauty-salon.jpg";
+import security from "@/assets/portfolio/security.jpg";
+import carRental from "@/assets/portfolio/car-rental.jpg";
+import equipmentRental from "@/assets/portfolio/equipment-rental.jpg";
+import hotel from "@/assets/portfolio/hotel.jpg";
+import airbnb from "@/assets/portfolio/airbnb.jpg";
+import insurance from "@/assets/portfolio/insurance.jpg";
+import florist from "@/assets/portfolio/florist.jpg";
+import dispatch from "@/assets/portfolio/dispatch.jpg";
+import beverage from "@/assets/portfolio/beverage.jpg";
+import infoproducer from "@/assets/portfolio/infoproducer.jpg";
+import lawyer from "@/assets/portfolio/lawyer.jpg";
+import buffet from "@/assets/portfolio/buffet.jpg";
+import psychologist from "@/assets/portfolio/psychologist.jpg";
+
+interface BusinessSegment {
+  id: string;
+  name: string;
+  emoji: string;
+  image: string;
+  solutions: string[];
+}
+
+const segments: BusinessSegment[] = [
+  { id: "car-dealership", name: "Lojas de Carros e Motos", emoji: "🚗", image: carDealership, solutions: ["Site institucional", "Catálogo de veículos", "Chatbot WhatsApp", "Sistema de agendamento", "Landing page"] },
+  { id: "mechanic-shop", name: "Oficinas Mecânicas", emoji: "🧰", image: mechanicShop, solutions: ["Site institucional", "Sistema de orçamentos", "Chatbot WhatsApp", "Agendamento online", "Dashboard de gestão"] },
+  { id: "real-estate", name: "Imobiliárias", emoji: "🏠", image: realEstate, solutions: ["Portal de imóveis", "CRM imobiliário", "Chatbot WhatsApp", "Tour virtual", "Landing page"] },
+  { id: "pet-shop", name: "Pet Shop", emoji: "🐶", image: petShop, solutions: ["E-commerce", "Sistema de banho e tosa", "Chatbot WhatsApp", "Programa de fidelidade", "Delivery app"] },
+  { id: "restaurant", name: "Restaurantes", emoji: "🍽️", image: restaurant, solutions: ["Cardápio digital", "Sistema de pedidos", "Chatbot WhatsApp", "Reservas online", "Delivery app"] },
+  { id: "pharmacy", name: "Farmácias", emoji: "💊", image: pharmacy, solutions: ["E-commerce", "Sistema de delivery", "Chatbot WhatsApp", "Programa de descontos", "Gestão de estoque"] },
+  { id: "language-school", name: "Escolas de Idiomas", emoji: "🏫", image: languageSchool, solutions: ["Portal do aluno", "Aulas online", "Chatbot WhatsApp", "Sistema de matrículas", "LMS"] },
+  { id: "gym", name: "Academias", emoji: "🏋️", image: gym, solutions: ["App de treinos", "Check-in digital", "Chatbot WhatsApp", "Planos online", "Dashboard de métricas"] },
+  { id: "aesthetics", name: "Esteticistas", emoji: "💅", image: aesthetics, solutions: ["Agendamento online", "Portfólio de serviços", "Chatbot WhatsApp", "CRM de clientes", "E-commerce"] },
+  { id: "doctor", name: "Médicos", emoji: "🩺", image: doctor, solutions: ["Agendamento online", "Prontuário eletrônico", "Chatbot WhatsApp", "Telemedicina", "Portal do paciente"] },
+  { id: "dentist", name: "Dentistas", emoji: "😬", image: dentist, solutions: ["Agendamento online", "Orçamentos digitais", "Chatbot WhatsApp", "Lembretes automáticos", "Portal do paciente"] },
+  { id: "beauty-salon", name: "Salão de Beleza", emoji: "✂️", image: beautySalon, solutions: ["Agendamento online", "Catálogo de serviços", "Chatbot WhatsApp", "Programa de fidelidade", "E-commerce"] },
+  { id: "security", name: "Contramedidas (Segurança)", emoji: "🧠", image: security, solutions: ["Site institucional", "Portal do cliente", "Chatbot WhatsApp", "Sistema de chamados", "Dashboard"] },
+  { id: "car-rental", name: "Locadora de Veículos", emoji: "🚙", image: carRental, solutions: ["Reservas online", "Catálogo de veículos", "Chatbot WhatsApp", "Contratos digitais", "App de gestão"] },
+  { id: "equipment-rental", name: "Locadora de Equipamentos", emoji: "🧱", image: equipmentRental, solutions: ["Catálogo online", "Reservas", "Chatbot WhatsApp", "Contratos digitais", "Gestão de estoque"] },
+  { id: "hotel", name: "Hotéis e Pousadas", emoji: "🏨", image: hotel, solutions: ["Motor de reservas", "Channel manager", "Chatbot WhatsApp", "Check-in digital", "Portal do hóspede"] },
+  { id: "airbnb", name: "Proprietários de Airbnb", emoji: "🏡", image: airbnb, solutions: ["Site de reservas", "Gestão de propriedades", "Chatbot WhatsApp", "Automações", "Dashboard"] },
+  { id: "insurance", name: "Seguradoras", emoji: "🛡️", image: insurance, solutions: ["Portal do segurado", "Cotação online", "Chatbot WhatsApp", "Gestão de sinistros", "CRM"] },
+  { id: "florist", name: "Floriculturas", emoji: "🌸", image: florist, solutions: ["E-commerce", "Delivery app", "Chatbot WhatsApp", "Catálogo digital", "Sistema de assinaturas"] },
+  { id: "dispatch", name: "Despachantes", emoji: "🧾", image: dispatch, solutions: ["Portal do cliente", "Acompanhamento de processos", "Chatbot WhatsApp", "Documentos digitais", "CRM"] },
+  { id: "beverage", name: "Distribuidora de Bebidas", emoji: "🍻", image: beverage, solutions: ["E-commerce B2B", "App de pedidos", "Chatbot WhatsApp", "Rota de entrega", "Gestão de estoque"] },
+  { id: "infoproducer", name: "Infoprodutores", emoji: "💻", image: infoproducer, solutions: ["Área de membros", "Landing pages", "Chatbot WhatsApp", "Funil de vendas", "Plataforma de cursos"] },
+  { id: "lawyer", name: "Advogados", emoji: "⚖️", image: lawyer, solutions: ["Site institucional", "Portal do cliente", "Chatbot WhatsApp", "Gestão de processos", "Agendamento"] },
+  { id: "buffet", name: "Buffets", emoji: "🎂", image: buffet, solutions: ["Catálogo de eventos", "Orçamentos online", "Chatbot WhatsApp", "Galeria de fotos", "CRM"] },
+  { id: "psychologist", name: "Psicólogos", emoji: "🧠", image: psychologist, solutions: ["Agendamento online", "Sessões online", "Chatbot WhatsApp", "Portal do paciente", "Prontuário digital"] },
+];
+
+const Portfolio = () => {
+  const [selectedSegment, setSelectedSegment] = useState<BusinessSegment | null>(null);
+
+  return (
+    <main className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="section-container flex h-16 items-center justify-between">
+          <Link to="/" className="flex items-center gap-2 text-foreground hover:text-primary transition-colors">
+            <ArrowLeft className="w-5 h-5" />
+            <span className="font-medium">Voltar</span>
+          </Link>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="relative py-20 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
+        </div>
+
+        <div className="section-container relative z-10 text-center">
+          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
+            Soluções Digitais para
+            <br />
+            <span className="text-primary">Negócios Locais</span>
+          </h1>
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
+            Sites, Micro-SaaS e Chatbots personalizados para impulsionar seu negócio
+          </p>
+
+          <div className="flex flex-wrap gap-4 justify-center mb-12">
+            <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer">
+              <Button variant="hero" size="lg">
+                <span>Ver Soluções</span>
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </a>
+            <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer">
+              <Button variant="heroOutline" size="lg">
+                Falar com Especialista
+              </Button>
+            </a>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-8 max-w-lg mx-auto">
+            <div className="text-center">
+              <div className="text-3xl sm:text-4xl font-bold text-primary">30+</div>
+              <div className="text-sm text-muted-foreground">Tipos de Negócios</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl sm:text-4xl font-bold text-primary">100+</div>
+              <div className="text-sm text-muted-foreground">Soluções</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl sm:text-4xl font-bold text-primary">24/7</div>
+              <div className="text-sm text-muted-foreground">Suporte</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Solutions by Segment */}
+      <section id="solucoes" className="py-20 bg-card/50">
+        <div className="section-container">
+          <div className="text-center mb-16">
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold mb-4">Soluções por Segmento</h2>
+            <p className="text-muted-foreground text-lg">Descubra as soluções específicas para o seu tipo de negócio</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {segments.map((segment, index) => (
+              <motion.div
+                key={segment.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.05 }}
+                onClick={() => setSelectedSegment(segment)}
+                className="group cursor-pointer relative overflow-hidden rounded-xl border border-border bg-card hover:border-primary/50 transition-all duration-300"
+              >
+                <div className="aspect-video relative overflow-hidden">
+                  <img 
+                    src={segment.image} 
+                    alt={segment.name}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent" />
+                  <div className="absolute top-3 left-3 text-3xl">{segment.emoji}</div>
+                </div>
+                <div className="p-4">
+                  <h3 className="font-heading font-semibold text-lg mb-1 group-hover:text-primary transition-colors">{segment.name}</h3>
+                  <p className="text-sm text-muted-foreground">{segment.solutions.length} soluções disponíveis</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modal */}
+      <AnimatePresence>
+        {selectedSegment && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm"
+            onClick={() => setSelectedSegment(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              className="relative w-full max-w-lg bg-card border border-border rounded-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="aspect-video relative">
+                <img 
+                  src={selectedSegment.image} 
+                  alt={selectedSegment.name}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
+                <button
+                  onClick={() => setSelectedSegment(null)}
+                  className="absolute top-4 right-4 p-2 rounded-full bg-background/50 hover:bg-background/80 transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+                <div className="absolute bottom-4 left-4">
+                  <span className="text-4xl mb-2 block">{selectedSegment.emoji}</span>
+                  <h3 className="font-heading text-2xl font-bold">{selectedSegment.name}</h3>
+                </div>
+              </div>
+              <div className="p-6">
+                <h4 className="font-semibold mb-4 text-muted-foreground">Soluções disponíveis:</h4>
+                <ul className="space-y-3">
+                  {selectedSegment.solutions.map((solution, index) => (
+                    <li key={index} className="flex items-center gap-3">
+                      <div className="w-2 h-2 rounded-full bg-primary" />
+                      <span>{solution}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6">
+                  <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer">
+                    <Button variant="hero" className="w-full">
+                      Solicitar Orçamento
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Footer */}
+      <footer className="py-8 border-t border-border">
+        <div className="section-container text-center">
+          <p className="text-muted-foreground text-sm">
+            © {new Date().getFullYear()} KRYA. Todos os direitos reservados.
+          </p>
+        </div>
+      </footer>
+    </main>
+  );
+};
+
+export default Portfolio;
