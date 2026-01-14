@@ -5,31 +5,32 @@ import { ArrowLeft, ArrowRight, X, Sparkles, Zap, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Import images
-import carDealership from "@/assets/portfolio/car-dealership.jpg";
-import mechanicShop from "@/assets/portfolio/mechanic-shop.jpg";
-import realEstate from "@/assets/portfolio/real-estate.jpg";
-import petShop from "@/assets/portfolio/pet-shop.jpg";
-import restaurant from "@/assets/portfolio/restaurant.jpg";
-import pharmacy from "@/assets/portfolio/pharmacy.jpg";
+import carDealership from "@/assets/portfolio/car-dealership-new.jpg";
+import mechanicShop from "@/assets/portfolio/mechanic-shop-new.jpg";
+import realEstate from "@/assets/portfolio/real-estate-new.jpg";
+import petShop from "@/assets/portfolio/pet-shop-new.jpg";
+import restaurant from "@/assets/portfolio/restaurant-new.jpg";
+import pharmacy from "@/assets/portfolio/pharmacy-new.jpg";
 import languageSchool from "@/assets/portfolio/language-school.jpg";
-import gym from "@/assets/portfolio/gym.jpg";
-import aesthetics from "@/assets/portfolio/aesthetics.jpg";
-import doctor from "@/assets/portfolio/doctor.jpg";
-import dentist from "@/assets/portfolio/dentist.jpg";
-import beautySalon from "@/assets/portfolio/beauty-salon.jpg";
+import gym from "@/assets/portfolio/gym-new.jpg";
+import aesthetics from "@/assets/portfolio/aesthetics-new.jpg";
+import doctor from "@/assets/portfolio/doctor-new.jpg";
+import dentist from "@/assets/portfolio/dentist-new.jpg";
+import beautySalon from "@/assets/portfolio/beauty-salon-new.jpg";
+import barbershop from "@/assets/portfolio/barbershop.jpg";
 import security from "@/assets/portfolio/security.jpg";
 import carRental from "@/assets/portfolio/car-rental.jpg";
 import equipmentRental from "@/assets/portfolio/equipment-rental.jpg";
-import hotel from "@/assets/portfolio/hotel.jpg";
+import hotel from "@/assets/portfolio/hotel-new.jpg";
 import airbnb from "@/assets/portfolio/airbnb.jpg";
 import insurance from "@/assets/portfolio/insurance.jpg";
-import florist from "@/assets/portfolio/florist.jpg";
+import florist from "@/assets/portfolio/florist-new.jpg";
 import dispatch from "@/assets/portfolio/dispatch.jpg";
 import beverage from "@/assets/portfolio/beverage.jpg";
 import infoproducer from "@/assets/portfolio/infoproducer.jpg";
-import lawyer from "@/assets/portfolio/lawyer.jpg";
+import lawyer from "@/assets/portfolio/lawyer-new.jpg";
 import buffet from "@/assets/portfolio/buffet.jpg";
-import psychologist from "@/assets/portfolio/psychologist.jpg";
+import psychologist from "@/assets/portfolio/psychologist-new.jpg";
 import kryaLogo from "@/assets/krya-logo.png";
 
 interface BusinessSegment {
@@ -54,8 +55,8 @@ const segments: BusinessSegment[] = [
   { id: "doctor", name: "Médicos", emoji: "🩺", image: doctor, solutions: ["Agendamento online", "Prontuário eletrônico", "Chatbot WhatsApp", "Telemedicina", "Portal do paciente"] },
   { id: "dentist", name: "Dentistas", emoji: "😬", image: dentist, solutions: ["Agendamento online", "Orçamentos digitais", "Chatbot WhatsApp", "Lembretes automáticos", "Portal do paciente"] },
   { id: "beauty-salon", name: "Salão de Beleza", emoji: "✂️", image: beautySalon, solutions: ["Agendamento online", "Catálogo de serviços", "Chatbot WhatsApp", "Programa de fidelidade", "E-commerce"], externalLink: "https://wonder-salon-app.lovable.app/" },
-  { id: "barbershop", name: "Barbearia", emoji: "💈", image: beautySalon, solutions: ["Agendamento online", "Catálogo de cortes", "Chatbot WhatsApp", "Programa de fidelidade", "Sistema de filas"], externalLink: "https://barb-nait-zen.lovable.app/" },
-  { id: "barbershop-2", name: "Barbearia 2", emoji: "💈", image: beautySalon, solutions: ["Agendamento online", "Catálogo de cortes", "Chatbot WhatsApp", "Programa de fidelidade", "Sistema de filas"], externalLink: "https://cutcorner-app.lovable.app" },
+  { id: "barbershop", name: "Barbearia", emoji: "💈", image: barbershop, solutions: ["Agendamento online", "Catálogo de cortes", "Chatbot WhatsApp", "Programa de fidelidade", "Sistema de filas"], externalLink: "https://barb-nait-zen.lovable.app/" },
+  { id: "barbershop-2", name: "Barbearia 2", emoji: "💈", image: barbershop, solutions: ["Agendamento online", "Catálogo de cortes", "Chatbot WhatsApp", "Programa de fidelidade", "Sistema de filas"], externalLink: "https://cutcorner-app.lovable.app" },
   { id: "security", name: "Contramedidas (Segurança)", emoji: "🧠", image: security, solutions: ["Site institucional", "Portal do cliente", "Chatbot WhatsApp", "Sistema de chamados", "Dashboard"] },
   { id: "car-rental", name: "Locadora de Veículos", emoji: "🚙", image: carRental, solutions: ["Reservas online", "Catálogo de veículos", "Chatbot WhatsApp", "Contratos digitais", "App de gestão"] },
   { id: "equipment-rental", name: "Locadora de Equipamentos", emoji: "🧱", image: equipmentRental, solutions: ["Catálogo online", "Reservas", "Chatbot WhatsApp", "Contratos digitais", "Gestão de estoque"] },
