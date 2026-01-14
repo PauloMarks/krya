@@ -38,6 +38,7 @@ interface BusinessSegment {
   emoji: string;
   image: string;
   solutions: string[];
+  externalLink?: string;
 }
 
 const segments: BusinessSegment[] = [
@@ -52,7 +53,7 @@ const segments: BusinessSegment[] = [
   { id: "aesthetics", name: "Esteticistas", emoji: "💅", image: aesthetics, solutions: ["Agendamento online", "Portfólio de serviços", "Chatbot WhatsApp", "CRM de clientes", "E-commerce"] },
   { id: "doctor", name: "Médicos", emoji: "🩺", image: doctor, solutions: ["Agendamento online", "Prontuário eletrônico", "Chatbot WhatsApp", "Telemedicina", "Portal do paciente"] },
   { id: "dentist", name: "Dentistas", emoji: "😬", image: dentist, solutions: ["Agendamento online", "Orçamentos digitais", "Chatbot WhatsApp", "Lembretes automáticos", "Portal do paciente"] },
-  { id: "beauty-salon", name: "Salão de Beleza", emoji: "✂️", image: beautySalon, solutions: ["Agendamento online", "Catálogo de serviços", "Chatbot WhatsApp", "Programa de fidelidade", "E-commerce"] },
+  { id: "beauty-salon", name: "Salão de Beleza", emoji: "✂️", image: beautySalon, solutions: ["Agendamento online", "Catálogo de serviços", "Chatbot WhatsApp", "Programa de fidelidade", "E-commerce"], externalLink: "https://wonder-salon-app.lovable.app/" },
   { id: "security", name: "Contramedidas (Segurança)", emoji: "🧠", image: security, solutions: ["Site institucional", "Portal do cliente", "Chatbot WhatsApp", "Sistema de chamados", "Dashboard"] },
   { id: "car-rental", name: "Locadora de Veículos", emoji: "🚙", image: carRental, solutions: ["Reservas online", "Catálogo de veículos", "Chatbot WhatsApp", "Contratos digitais", "App de gestão"] },
   { id: "equipment-rental", name: "Locadora de Equipamentos", emoji: "🧱", image: equipmentRental, solutions: ["Catálogo online", "Reservas", "Chatbot WhatsApp", "Contratos digitais", "Gestão de estoque"] },
@@ -150,17 +151,34 @@ const Portfolio = () => {
                   <p className="text-xs text-muted-foreground mb-3">
                     {segment.solutions.length} soluções
                   </p>
-                  <Button 
-                    size="sm" 
-                    variant="outline" 
-                    className="w-full text-xs border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedSegment(segment);
-                    }}
-                  >
-                    Ver site
-                  </Button>
+                  {segment.externalLink ? (
+                    <a 
+                      href={segment.externalLink} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="w-full text-xs border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+                      >
+                        Ver site
+                      </Button>
+                    </a>
+                  ) : (
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="w-full text-xs border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedSegment(segment);
+                      }}
+                    >
+                      Ver site
+                    </Button>
+                  )}
                 </div>
               </motion.div>
             ))}
