@@ -104,57 +104,6 @@ const Portfolio = () => {
       </header>
 
 
-      {/* App Preview Section */}
-      <section className="relative py-16">
-        <div className="section-container">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="relative rounded-3xl overflow-hidden border border-border/50 bg-card/30 backdrop-blur-sm p-2"
-          >
-            {/* Window Header */}
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-border/50">
-              <div className="flex gap-2">
-                <div className="w-3 h-3 rounded-full bg-destructive/60" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/60" />
-                <div className="w-3 h-3 rounded-full bg-green-500/60" />
-              </div>
-              <div className="flex-1 flex justify-center">
-                <div className="px-4 py-1 rounded-lg bg-background/50 text-xs text-muted-foreground">
-                  krya.com.br/portfolio
-                </div>
-              </div>
-            </div>
-
-            {/* Content Grid */}
-            <div className="p-6 grid grid-cols-2 md:grid-cols-4 gap-4">
-              {segments.slice(0, 8).map((segment, index) => (
-                <motion.div
-                  key={segment.id}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4, delay: 0.5 + index * 0.05 }}
-                  onClick={() => setSelectedSegment(segment)}
-                  className="group cursor-pointer relative aspect-[4/3] rounded-xl overflow-hidden border border-border/30 hover:border-primary/50 transition-all duration-300"
-                >
-                  <img 
-                    src={segment.image} 
-                    alt={segment.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-80" />
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <div className="text-xl mb-1">{segment.emoji}</div>
-                    <div className="text-sm font-medium text-foreground truncate">{segment.name}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
       {/* Solutions by Segment */}
       <section id="solucoes" className="relative py-20">
         <div className="section-container">
@@ -198,9 +147,20 @@ const Portfolio = () => {
                   <h3 className="font-heading font-semibold text-sm mb-1 group-hover:text-primary transition-colors line-clamp-1">
                     {segment.name}
                   </h3>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-muted-foreground mb-3">
                     {segment.solutions.length} soluções
                   </p>
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="w-full text-xs border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedSegment(segment);
+                    }}
+                  >
+                    Ver site
+                  </Button>
                 </div>
               </motion.div>
             ))}
