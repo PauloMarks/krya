@@ -59,10 +59,10 @@ const WhatYouGet = () => {
           {packages.map((pkg, index) => (
             <StaggerItem key={index} variant="slideUp">
               <div
-                className={`relative p-8 rounded-3xl border transition-all duration-300 hover:-translate-y-2 h-full ${
+                className={`relative p-8 rounded-3xl border h-full ${
                   pkg.featured
                     ? "bg-gradient-card border-primary/50 glow-primary"
-                    : "bg-card border-border hover:border-primary/30"
+                    : "bg-card border-border"
                 }`}
               >
                 {pkg.featured && (

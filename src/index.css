@@ -130,6 +130,39 @@
   .section-container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+
+  /* Interactive hover state - only for clickable elements */
+  .interactive {
+    @apply transition-all duration-300 cursor-pointer;
+  }
+
+  .interactive:hover {
+    @apply scale-[1.02];
+    filter: brightness(1.1);
+  }
+
+  .interactive:active {
+    @apply scale-[0.98];
+  }
+
+  /* Subtle interactive for cards and larger elements */
+  .interactive-subtle {
+    @apply transition-all duration-300 cursor-pointer;
+  }
+
+  .interactive-subtle:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    background-color: hsl(var(--card) / 0.7);
+  }
+
+  /* Link hover effect */
+  .link-hover {
+    @apply transition-colors duration-200 cursor-pointer;
+  }
+
+  .link-hover:hover {
+    @apply text-primary;
+  }
 }
 
 @layer utilities {

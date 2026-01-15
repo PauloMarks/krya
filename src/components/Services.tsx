@@ -52,8 +52,8 @@ const Services = () => {
         <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6" staggerDelay={0.05}>
           {services.map((service, index) => (
             <StaggerItem key={index} variant="scale">
-              <div className="group p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/50 hover:bg-card transition-all duration-300 hover:-translate-y-1 cursor-pointer h-full">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
+              <div className="group p-6 rounded-2xl bg-card/50 border border-border h-full">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                   <service.icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="font-heading font-semibold text-sm sm:text-base">{service.name}</h3>
