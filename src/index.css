@@ -283,6 +283,17 @@
     animation: rotate-slow 20s linear infinite;
   }
 
+  @keyframes ripple-effect {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
   /* Hide Lovable badge */
   a[href*="lovable.dev"],
   iframe[src*="lovable.dev"],
