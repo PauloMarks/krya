@@ -165,85 +165,12 @@
     animation: cyber-pulse 2s ease-in-out infinite;
   }
 
-  .animate-scan-horizontal {
-    animation: scan-horizontal 6s linear infinite;
-  }
-
-  .animate-glitch-1 {
-    animation: glitch-1 2s infinite linear alternate-reverse;
-  }
-
-  .animate-glitch-2 {
-    animation: glitch-2 3s infinite linear alternate-reverse;
-  }
-
-  .animate-gradient-xy {
-    animation: gradient-xy 15s ease infinite;
-    background-size: 400% 400%;
-  }
-
-  .animate-shimmer {
-    animation: shimmer 2s linear infinite;
-  }
-
-  .animate-data-flow {
-    animation: data-flow 3s linear infinite;
-  }
-
-  .animate-hologram {
-    animation: hologram 4s ease-in-out infinite;
-  }
-
-  .animate-border-flow {
-    animation: border-flow 3s linear infinite;
-  }
-
-  .animate-neon-pulse {
-    animation: neon-pulse 2s ease-in-out infinite;
-  }
-
   .text-glow {
     text-shadow: 0 0 10px hsl(var(--primary) / 0.8), 0 0 20px hsl(var(--primary) / 0.6), 0 0 40px hsl(var(--primary) / 0.4), 0 0 80px hsl(var(--primary) / 0.2);
   }
 
   .text-glow-intense {
     text-shadow: 0 0 10px hsl(var(--primary)), 0 0 30px hsl(var(--primary)), 0 0 60px hsl(var(--primary) / 0.8), 0 0 100px hsl(var(--primary) / 0.5);
-  }
-
-  .text-glow-cyan {
-    text-shadow: 0 0 10px hsl(180, 100%, 50%), 0 0 20px hsl(180, 100%, 50% / 0.6), 0 0 40px hsl(180, 100%, 50% / 0.4);
-  }
-
-  .border-glow {
-    box-shadow: 0 0 5px hsl(var(--primary) / 0.5), inset 0 0 5px hsl(var(--primary) / 0.1);
-  }
-
-  .card-holographic {
-    background: linear-gradient(135deg, hsl(260, 30%, 12%) 0%, hsl(260, 30%, 8%) 50%, hsl(270, 30%, 12%) 100%);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .card-holographic::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.1), transparent);
-    transform: translateX(-100%);
-    animation: shimmer 3s infinite;
-  }
-
-  .tech-grid {
-    background-image: 
-      linear-gradient(hsl(var(--primary) / 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--primary) / 0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-  }
-
-  .cyber-border {
-    border: 1px solid transparent;
-    background: linear-gradient(var(--background), var(--background)) padding-box,
-                linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--primary))) border-box;
   }
 
   @keyframes float {
@@ -300,12 +227,6 @@
     100% { transform: translateY(100vh); }
   }
 
-  @keyframes scan-horizontal {
-    0% { top: -2px; opacity: 1; }
-    50% { opacity: 0.5; }
-    100% { top: 100%; opacity: 1; }
-  }
-
   @keyframes flicker {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.8; }
@@ -317,67 +238,6 @@
     }
     50% { 
       box-shadow: 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary) / 0.8), 0 0 40px hsl(var(--primary) / 0.5), 0 0 80px hsl(var(--primary) / 0.3);
-    }
-  }
-
-  @keyframes glitch-1 {
-    0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 0); }
-    20% { clip-path: inset(92% 0 1% 0); transform: translate(2px, 0); }
-    40% { clip-path: inset(43% 0 1% 0); transform: translate(-1px, 0); }
-    60% { clip-path: inset(25% 0 58% 0); transform: translate(0); }
-    80% { clip-path: inset(54% 0 7% 0); transform: translate(1px, 0); }
-    100% { clip-path: inset(58% 0 43% 0); transform: translate(-1px, 0); }
-  }
-
-  @keyframes glitch-2 {
-    0% { clip-path: inset(65% 0 5% 0); transform: translate(2px, 0); }
-    20% { clip-path: inset(10% 0 75% 0); transform: translate(-1px, 0); }
-    40% { clip-path: inset(80% 0 5% 0); transform: translate(0); }
-    60% { clip-path: inset(15% 0 65% 0); transform: translate(1px, 0); }
-    80% { clip-path: inset(45% 0 35% 0); transform: translate(-2px, 0); }
-    100% { clip-path: inset(5% 0 85% 0); transform: translate(1px, 0); }
-  }
-
-  @keyframes gradient-xy {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-
-  @keyframes shimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
-
-  @keyframes data-flow {
-    0% { transform: translateY(-100%); opacity: 0; }
-    50% { opacity: 1; }
-    100% { transform: translateY(100%); opacity: 0; }
-  }
-
-  @keyframes data-stream {
-    0% { transform: translateY(-100%); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(100vh); opacity: 0; }
-  }
-
-  @keyframes hologram {
-    0%, 100% { opacity: 1; filter: brightness(1); }
-    50% { opacity: 0.85; filter: brightness(1.1); }
-  }
-
-  @keyframes border-flow {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-  }
-
-  @keyframes neon-pulse {
-    0%, 100% { 
-      filter: brightness(1) drop-shadow(0 0 5px hsl(var(--primary)));
-    }
-    50% { 
-      filter: brightness(1.2) drop-shadow(0 0 20px hsl(var(--primary)));
     }
   }
 
