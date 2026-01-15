@@ -1,4 +1,3 @@
-import RadiantBackground from "@/components/RadiantBackground";
 import Hero from "@/components/Hero";
 import PainPoints from "@/components/PainPoints";
 import Story from "@/components/Story";
@@ -16,27 +15,20 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background relative">
-      {/* Global radiant background */}
-      <RadiantBackground />
-      
-      {/* Content */}
-      <div className="relative z-10">
-        <Hero />
-        <PainPoints />
-        <Story />
-        <Mechanism />
-        <Services />
-        <WhatYouGet />
-        <Transformation />
-        <Testimonials />
-        <Objections />
-        <Guarantee />
-        <FAQ />
-        <FinalCTA />
-        <Footer />
-      </div>
-      
+    <main className="min-h-screen bg-background">
+      <Hero />
+      <PainPoints />
+      <Story />
+      <Mechanism />
+      <Services />
+      <WhatYouGet />
+      <Transformation />
+      <Testimonials />
+      <Objections />
+      <Guarantee />
+      <FAQ />
+      <FinalCTA />
+      <Footer />
       <WhatsAppButton />
     </main>
   );

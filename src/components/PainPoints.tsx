@@ -26,11 +26,8 @@ const PainPoints = () => {
   ];
 
   return (
-    <section className="py-24 sm:py-32 relative">
-      {/* Subtle glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-destructive/5 rounded-full blur-[150px]" />
-      
-      <div className="section-container relative z-10">
+    <section className="py-20 sm:py-32 bg-background relative">
+      <div className="section-container">
         {/* Section header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
@@ -38,10 +35,10 @@ const PainPoints = () => {
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
             A verdade: você perde dinheiro
-            <span className="text-primary"> porque não tem estrutura.</span>
+            <span className="text-gradient"> porque não tem estrutura.</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            Sem site profissional, sem página de venda convincente, sem vídeo chamativo, sem sistema funcionando.
+            Sem site profissional, sem página de venda convincente, sem vídeo chamativo, sem sistema funcionando. E quando tenta resolver isso?
           </p>
         </ScrollReveal>
 
@@ -49,8 +46,8 @@ const PainPoints = () => {
         <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pains.map((pain, index) => (
             <StaggerItem key={index}>
-              <div className="group p-6 rounded-2xl glass hover:border-destructive/30 transition-all duration-500 hover:-translate-y-2 h-full">
-                <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 group-hover:scale-110 transition-all duration-300">
+              <div className="group p-6 rounded-2xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 h-full">
+                <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 transition-colors">
                   <pain.icon className="w-6 h-6 text-destructive" />
                 </div>
                 <h3 className="font-heading text-lg font-semibold mb-2">{pain.title}</h3>
@@ -62,7 +59,7 @@ const PainPoints = () => {
 
         {/* Competitor callout */}
         <ScrollReveal delay={0.3}>
-          <div className="mt-16 p-8 rounded-2xl glass border-primary/20 text-center">
+          <div className="mt-16 p-8 rounded-2xl bg-secondary/50 border border-border text-center">
             <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
               <span className="text-foreground font-semibold">Enquanto isso:</span> Seu concorrente investe pesado em profissionalismo digital — e ganha mais clientes simplesmente porque{" "}
               <span className="text-primary font-semibold">parece mais confiável.</span>

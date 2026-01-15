@@ -41,11 +41,8 @@ const WhatYouGet = () => {
   ];
 
   return (
-    <section className="py-24 sm:py-32 relative">
-      {/* Background */}
-      <div className="absolute inset-0 radiant-grid opacity-20" />
-      
-      <div className="section-container relative z-10">
+    <section className="py-20 sm:py-32 bg-background">
+      <div className="section-container">
         {/* Section header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
@@ -53,7 +50,7 @@ const WhatYouGet = () => {
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
             Tudo que seu negócio precisa
-            <span className="text-primary"> em um só lugar.</span>
+            <span className="text-gradient"> em um só lugar.</span>
           </h2>
         </ScrollReveal>
 
@@ -62,21 +59,21 @@ const WhatYouGet = () => {
           {packages.map((pkg, index) => (
             <StaggerItem key={index} variant="slideUp">
               <div
-                className={`relative p-8 rounded-3xl transition-all duration-500 hover:-translate-y-2 h-full ${
+                className={`relative p-8 rounded-3xl border transition-all duration-300 hover:-translate-y-2 h-full ${
                   pkg.featured
-                    ? "glass border-primary/30 glow-primary"
-                    : "glass border-border/50 hover:border-primary/20"
+                    ? "bg-gradient-card border-primary/50 glow-primary"
+                    : "bg-card border-border hover:border-primary/30"
                 }`}
               >
                 {pkg.featured && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-lg shadow-primary/30">
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-primary text-primary-foreground text-sm font-semibold">
                     Mais Popular
                   </div>
                 )}
 
                 <div className="mb-6">
                   <h3 className="font-heading text-xl font-semibold">{pkg.title}</h3>
-                  <p className="text-primary font-heading text-2xl font-bold">{pkg.subtitle}</p>
+                  <p className="text-gradient font-heading text-2xl font-bold">{pkg.subtitle}</p>
                 </div>
 
                 <ul className="space-y-4 mb-8">
