@@ -26,7 +26,7 @@ const FinalCTA = () => {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
               <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-                <Button variant="hero" size="xl" className="w-full group">
+                <Button variant="hero3d" size="xl" className="w-full group">
                   <span className="flex flex-col items-center leading-tight">
                     <span className="uppercase font-black">Quero transformar</span>
                     <span className="text-sm font-medium">minha ideia em lucro</span>
