@@ -1,6 +1,7 @@
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import AnimatedText from "./AnimatedText";
 
 const WhatYouGet = () => {
   const packages = [
@@ -49,8 +50,10 @@ const WhatYouGet = () => {
             O que você vai receber
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-            Tudo que seu negócio precisa
-            <span className="text-gradient"> em um só lugar.</span>
+            <AnimatedText text="Tudo que seu negócio precisa" animation="cyber" triggerOnScroll />
+            <span className="text-gradient">
+              <AnimatedText text=" em um só lugar." animation="neon" triggerOnScroll delay={0.5} />
+            </span>
           </h2>
         </ScrollReveal>
 

@@ -1,5 +1,6 @@
 import { AlertTriangle, Clock, DollarSign, Users } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import AnimatedText from "./AnimatedText";
 
 const PainPoints = () => {
   const pains = [
@@ -34,8 +35,10 @@ const PainPoints = () => {
             O diagnóstico da dor
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-            A verdade: você perde dinheiro
-            <span className="text-gradient"> porque não tem estrutura.</span>
+            <AnimatedText text="A verdade: você perde dinheiro" animation="scan" triggerOnScroll />
+            <span className="text-gradient">
+              <AnimatedText text=" porque não tem estrutura." animation="matrix" triggerOnScroll delay={0.5} />
+            </span>
           </h2>
           <p className="text-lg text-muted-foreground">
             Sem site profissional, sem página de venda convincente, sem vídeo chamativo, sem sistema funcionando. E quando tenta resolver isso?
