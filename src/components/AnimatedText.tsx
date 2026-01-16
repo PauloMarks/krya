@@ -107,30 +107,38 @@ const AnimatedText = ({
   staggerDelay = 0.03,
   animation = "wave",
 }: AnimatedTextProps) => {
-  const letters = text.split("");
+  const words = text.split(" ");
   const variant = animationVariants[animation];
 
   return (
     <motion.span
-      className={`inline-flex flex-wrap ${className}`}
+      className={`inline ${className}`}
       initial="hidden"
       animate="visible"
-      style={{ animationDelay: `${delay}s` }}
     >
-      {letters.map((letter, index) => (
-        <motion.span
-          key={index}
-          custom={index + delay / staggerDelay}
-          variants={variant}
-          whileHover="hover"
-          className="inline-block cursor-default"
-          style={{ 
-            display: letter === " " ? "inline" : "inline-block",
-            whiteSpace: letter === " " ? "pre" : "normal",
-          }}
-        >
-          {letter === " " ? "\u00A0" : letter}
-        </motion.span>
+      {words.map((word, wordIndex) => (
+        <span key={wordIndex} className="inline-block whitespace-nowrap">
+          {word.split("").map((letter, letterIndex) => {
+            const globalIndex = words
+              .slice(0, wordIndex)
+              .reduce((acc, w) => acc + w.length + 1, 0) + letterIndex;
+            
+            return (
+              <motion.span
+                key={letterIndex}
+                custom={globalIndex + delay / staggerDelay}
+                variants={variant}
+                whileHover="hover"
+                className="inline-block cursor-default"
+              >
+                {letter}
+              </motion.span>
+            );
+          })}
+          {wordIndex < words.length - 1 && (
+            <span className="inline-block">&nbsp;</span>
+          )}
+        </span>
       ))}
     </motion.span>
   );
