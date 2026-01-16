@@ -40,7 +40,7 @@ const Hero = () => {
         </div>
 
         {/* Main headline with animated letters */}
-        <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6">
           <AnimatedText 
             text="Pare de depender de freelancers." 
             animation="wave" 
