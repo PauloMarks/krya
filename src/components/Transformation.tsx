@@ -1,5 +1,6 @@
 import { X, Check } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import AnimatedText from "./AnimatedText";
 
 const Transformation = () => {
   const before = [
@@ -28,8 +29,10 @@ const Transformation = () => {
             Transformação Prometida
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-            De frustrado para
-            <span className="text-gradient"> focado no lucro.</span>
+            <AnimatedText text="De frustrado para" animation="glitch" triggerOnScroll />
+            <span className="text-gradient">
+              <AnimatedText text=" focado no lucro." animation="neon" triggerOnScroll delay={0.4} />
+            </span>
           </h2>
         </ScrollReveal>
 

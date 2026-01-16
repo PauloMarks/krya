@@ -12,6 +12,7 @@ import {
   Bot
 } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import AnimatedText from "./AnimatedText";
 
 const Services = () => {
   const services = [
@@ -40,8 +41,10 @@ const Services = () => {
             Autoridade Total
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-            A KRYA
-            <span className="text-gradient"> domina:</span>
+            <AnimatedText text="A KRYA" animation="cyber" triggerOnScroll />
+            <span className="text-gradient">
+              <AnimatedText text=" domina:" animation="neon" triggerOnScroll delay={0.3} />
+            </span>
           </h2>
           <p className="text-lg text-muted-foreground">
             Poucas agências conseguem entregar tudo isso dentro de um único pipeline. Nós conseguimos — e esse é o diferencial que te faz crescer sem dor de cabeça.

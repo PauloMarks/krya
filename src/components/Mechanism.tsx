@@ -1,5 +1,6 @@
 import { Search, Users2, CheckCircle2, ArrowRight } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
+import AnimatedText from "./AnimatedText";
 
 const Mechanism = () => {
   const steps = [
@@ -32,8 +33,10 @@ const Mechanism = () => {
             O Mecanismo Único
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-            Sistema KRYA
-            <span className="text-gradient"> 360°</span>
+            <AnimatedText text="Sistema KRYA" animation="glitch" triggerOnScroll />
+            <span className="text-gradient">
+              <AnimatedText text=" 360°" animation="neon" triggerOnScroll delay={0.3} />
+            </span>
           </h2>
           <p className="text-lg text-muted-foreground">
             Três pilares que transformam sua ideia em resultado concreto.

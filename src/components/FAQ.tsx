@@ -5,6 +5,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import AnimatedText from "./AnimatedText";
 
 const FAQ = () => {
   const faqs = [
@@ -39,8 +40,10 @@ const FAQ = () => {
             FAQ
           </span>
           <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-            Perguntas
-            <span className="text-gradient"> Frequentes</span>
+            <AnimatedText text="Perguntas" animation="scan" triggerOnScroll />
+            <span className="text-gradient">
+              <AnimatedText text=" Frequentes" animation="neon" triggerOnScroll delay={0.2} />
+            </span>
           </h2>
         </ScrollReveal>
 

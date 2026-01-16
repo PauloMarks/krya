@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Zap, Clock, Shield } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import AnimatedText from "./AnimatedText";
 
 const FinalCTA = () => {
   return (
@@ -14,9 +15,13 @@ const FinalCTA = () => {
         <ScrollReveal variant="scale">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              <span className="uppercase">Quero transformar</span>
+              <span className="uppercase">
+                <AnimatedText text="Quero transformar" animation="cyber" triggerOnScroll />
+              </span>
               <br />
-              <span className="text-primary">minha ideia em lucro</span>
+              <span className="text-primary">
+                <AnimatedText text="minha ideia em lucro" animation="neon" triggerOnScroll delay={0.4} />
+              </span>
             </h2>
             
             <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
