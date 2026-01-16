@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Zap } from "lucide-react";
 import MatrixBackground from "./MatrixBackground";
+import AnimatedText from "./AnimatedText";
 import kryaLogo from "@/assets/krya-logo.png";
 
 const Hero = () => {
@@ -38,13 +39,27 @@ const Hero = () => {
           <span className="text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </div>
 
-        {/* Main headline - STATIC without typewriter */}
-        <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 animate-fade-up" style={{ animationDelay: '0.2s' }}>
-          Pare de depender de freelancers.
+        {/* Main headline with animated letters */}
+        <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+          <AnimatedText 
+            text="Pare de depender de freelancers." 
+            animation="wave" 
+            delay={0.2}
+          />
           <br />
-          <span className="text-primary">A KRYA constrói tudo</span>
+          <span className="text-primary">
+            <AnimatedText 
+              text="A KRYA constrói tudo" 
+              animation="bounce" 
+              delay={0.6}
+            />
+          </span>
           <br />
-          que seu negócio precisa.
+          <AnimatedText 
+            text="que seu negócio precisa." 
+            animation="wave" 
+            delay={1}
+          />
         </h2>
 
         {/* Subheadline */}
