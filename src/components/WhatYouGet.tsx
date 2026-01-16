@@ -100,7 +100,7 @@ const WhatYouGet = () => {
         {/* CTA */}
         <ScrollReveal delay={0.4} className="text-center mt-12">
           <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer">
-            <Button variant="hero" size="xl" className="group">
+            <Button variant="hero3d" size="xl" className="group">
               Quero transformar minha ideia em lucro
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Button>
