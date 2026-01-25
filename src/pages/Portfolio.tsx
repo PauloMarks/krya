@@ -32,6 +32,7 @@ import lawyer from "@/assets/portfolio/lawyer-new.jpg";
 import buffet from "@/assets/portfolio/buffet-new.jpg";
 import psychologist from "@/assets/portfolio/psychologist-new.jpg";
 import carWash from "@/assets/portfolio/car-wash-new.jpg";
+import pizzeria from "@/assets/portfolio/pizzeria.jpg";
 import kryaLogo from "@/assets/krya-logo.png";
 
 interface BusinessSegment {
@@ -72,6 +73,7 @@ const segments: BusinessSegment[] = [
   { id: "buffet", name: "Buffets", emoji: "🎂", image: buffet, solutions: ["Catálogo de eventos", "Orçamentos online", "Chatbot WhatsApp", "Galeria de fotos", "CRM"] },
   { id: "psychologist", name: "Psicólogos", emoji: "🧠", image: psychologist, solutions: ["Agendamento online", "Sessões online", "Chatbot WhatsApp", "Portal do paciente", "Prontuário digital"] },
   { id: "car-wash", name: "Lava Jato", emoji: "🚿", image: carWash, solutions: ["Agendamento online", "Planos de assinatura", "Chatbot WhatsApp", "Programa de fidelidade", "Sistema de filas"], externalLink: "https://comendadorr.lovable.app/" },
+  { id: "pizzeria", name: "Pizzaria", emoji: "🍕", image: pizzeria, solutions: ["Cardápio digital", "Sistema de pedidos", "Chatbot WhatsApp", "Delivery app", "Programa de fidelidade"], externalLink: "https://pizza-parade-frontend.lovable.app/" },
 ];
 
 const Portfolio = () => {
