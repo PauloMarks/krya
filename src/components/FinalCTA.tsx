@@ -33,10 +33,10 @@ const FinalCTA = () => {
             {/* CTA Buttons */}
             <div className="flex justify-center items-center mb-12">
               <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer">
-                <Button variant="hero3d" size="xl" className="group text-lg px-12 py-6">
+                <Button variant="heroOutline" size="xl">
                   <span className="flex flex-col items-center leading-tight">
-                    <span className="uppercase font-black text-xl">Quero transformar</span>
-                    <span className="text-sm font-medium">minha ideia em lucro</span>
+                    <span className="uppercase font-black">Falar com</span>
+                    <span className="text-sm font-medium">a equipe KRYA</span>
                   </span>
                 </Button>
               </a>
