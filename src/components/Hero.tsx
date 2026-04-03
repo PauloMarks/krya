@@ -32,17 +32,8 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <motion.div 
-            className="relative inline-block"
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            {/* Logo glow ring */}
-            <motion.div 
-              className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl"
-              animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.6, 0.3] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            />
+          <div className="relative inline-block">
+            <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl animate-pulse" />
             <img 
               src={kryaLogo} 
               alt="KRYA - Soluções de publicidade com IA" 
