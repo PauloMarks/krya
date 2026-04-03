@@ -177,7 +177,7 @@ const Hero = () => {
           </a>
           <a href="#servicos">
             <RayBorder>
-              <Button variant="heroOutline" size="xl" className="animate-electric-border w-full">
+              <Button variant="heroOutline" size="xl" className="w-full">
                 <span className="flex flex-col items-center leading-tight">
                   <span className="uppercase font-black">Ver nossos</span>
                   <span className="text-sm font-medium">serviços</span>
