@@ -30,7 +30,7 @@ const Footer = () => {
           {/* Navigation links */}
           {/* WhatsApp */}
           <a
-            href="https://wa.me/5561993086986"
+            href="https://wa.me/5561993086986?text=Vim%20do%20site%2C%20gostaria%20de%20saber%20mais%20sobre%20cria%C3%A7%C3%A3o%20de%20sistema"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors font-semibold"
