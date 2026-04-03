@@ -384,6 +384,18 @@ const Services = () => {
                 />
               ))}
             </div>
+
+            {/* Link to full page */}
+            <div className="mt-8 text-center">
+              <Link
+                to={`/servicos/${currentService.slug}`}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-card/60 border border-primary/30 text-primary font-heading font-semibold text-sm uppercase tracking-wider hover:bg-primary/10 hover:border-primary/50 transition-all group"
+              >
+                <ExternalLink className="w-4 h-4" />
+                Ver página completa com orçamento
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
           </motion.div>
         </AnimatePresence>
 
