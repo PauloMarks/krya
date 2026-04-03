@@ -30,7 +30,7 @@ const Footer = () => {
           {/* Navigation links */}
           {/* WhatsApp */}
           <a
-            href="https://wa.me/5561993086986?text=Vim%20do%20site%2C%20gostaria%20de%20saber%20mais%20sobre%20cria%C3%A7%C3%A3o%20de%20sistema"
+            href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas."
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors font-semibold"
@@ -42,7 +42,7 @@ const Footer = () => {
           {/* Navigation links */}
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
             <a 
-              href="https://contate.me/arkdiitall" 
+              href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." 
               target="_blank" 
               rel="noopener noreferrer"
               className="hover:text-primary transition-colors"
