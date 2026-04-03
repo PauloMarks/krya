@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { servicesData } from "@/data/servicesData";
 import { motion } from "framer-motion";
+import RayBorder from "@/components/ui/ray-border";
 import {
   ArrowLeft,
   Check,
