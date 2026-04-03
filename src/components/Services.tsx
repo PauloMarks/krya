@@ -494,7 +494,8 @@ const servicesData: ServiceCategory[] = [
       name: "Luciana P.",
       role: "Diretora comercial de distribuidora",
       text: "Antes eu levava 2 horas montando relatórios no Excel. Agora abro o dashboard e tenho tudo em 10 segundos. Já evitamos 3 decisões erradas que custariam R$ 50k+.",
-      result: "R$ 150k+ economizados em decisões"
+      result: "R$ 150k+ economizados em decisões",
+      photo: testimonialLuciana
     },
     roiJustification: "Um dashboard de R$ 1.000 que evita uma única decisão errada de R$ 10.000 já se paga 10x. A visibilidade em tempo real é impossível de precificar.",
     roiMetric: "ROI de 10x na primeira decisão evitada",
