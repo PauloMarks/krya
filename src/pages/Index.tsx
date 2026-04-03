@@ -16,7 +16,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background pb-16">
+    <main className="min-h-screen bg-background">
       <Hero />
       <PainPoints />
       <Story />
