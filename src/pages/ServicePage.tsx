@@ -1,6 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { servicesData } from "@/data/servicesData";
 import { motion } from "framer-motion";
+import RayBorder from "@/components/ui/ray-border";
 import {
   ArrowLeft,
   Check,
@@ -336,20 +337,22 @@ const ServicePage = () => {
                     ))}
                   </div>
 
-                  <a
-                    href={`https://wa.me/5561993086986?text=${whatsappMsg}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group flex items-center justify-center gap-2 w-full py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
-                      plan.popular
-                        ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
-                        : "bg-card border border-primary/40 text-primary hover:bg-primary/10"
-                    }`}
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    Contratar Agora
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </a>
+                  <RayBorder rounded="rounded-xl">
+                    <a
+                      href={`https://wa.me/5561993086986?text=${whatsappMsg}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group flex items-center justify-center gap-2 w-full py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
+                        plan.popular
+                          ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
+                          : "bg-card border-0 text-primary hover:bg-primary/10"
+                      }`}
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Contratar Agora
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </a>
+                  </RayBorder>
                 </motion.div>
               );
             })}
@@ -500,16 +503,18 @@ function QuoteForm({ serviceName }: { serviceName: string }) {
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span className="text-muted-foreground/60">{form.mensagem.length}/1000</span>
       </div>
-      <motion.button
-        type="submit"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        className="w-full flex items-center justify-center gap-3 py-4 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-sm uppercase tracking-wider hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
-      >
-        <MessageCircle className="w-5 h-5" />
-        Enviar via WhatsApp
-        <ArrowRight className="w-4 h-4" />
-      </motion.button>
+      <RayBorder rounded="rounded-xl">
+        <motion.button
+          type="submit"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          className="w-full flex items-center justify-center gap-3 py-4 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-sm uppercase tracking-wider hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
+        >
+          <MessageCircle className="w-5 h-5" />
+          Enviar via WhatsApp
+          <ArrowRight className="w-4 h-4" />
+        </motion.button>
+      </RayBorder>
       <p className="text-xs text-center text-muted-foreground">
         Ao enviar, você será redirecionado para o WhatsApp com os dados preenchidos.
       </p>
