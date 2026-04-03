@@ -1,6 +1,8 @@
 import kryaLogo from "@/assets/krya-logo.png";
 import { MessageCircle, Phone, Mail, MapPin, Clock, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { servicesData } from "@/data/servicesData";
 
 const Footer = () => {
   const whatsappLink = "https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas.";
@@ -39,29 +41,15 @@ const Footer = () => {
               Nossos Serviços
             </h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              {[
-                "Landing Pages",
-                "Sites Institucionais",
-                "Inteligência Artificial",
-                "Apps Mobile",
-                "Lojas Virtuais",
-                "SaaS (PRD)",
-                "Dashboards",
-                "Vídeos Promocionais",
-              ].map((item, index) => (
-                <li key={item}>
-                  <a
-                    href="#servicos"
+              {servicesData.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    to={`/servicos/${service.slug}`}
                     className="hover:text-primary transition-colors flex items-center gap-1.5"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.dispatchEvent(new CustomEvent("select-service", { detail: index }));
-                      document.getElementById("servicos")?.scrollIntoView({ behavior: "smooth" });
-                    }}
                   >
                     <span className="w-1 h-1 rounded-full bg-primary/50" />
-                    {item}
-                  </a>
+                    {service.name}
+                  </Link>
                 </li>
               ))}
             </ul>
