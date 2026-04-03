@@ -17,7 +17,7 @@ import {
   ArrowRight,
   Send,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import kryaLogo from "@/assets/krya-logo.png";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
