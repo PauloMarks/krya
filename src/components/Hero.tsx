@@ -196,12 +196,14 @@ const Hero = () => {
             </RayBorder>
           </a>
           <a href="#servicos">
-            <Button variant="heroOutline" size="xl" className="animate-electric-border">
-              <span className="flex flex-col items-center leading-tight">
-                <span className="uppercase font-black">Ver nossos</span>
-                <span className="text-sm font-medium">serviços</span>
-              </span>
-            </Button>
+            <RayBorder>
+              <Button variant="heroOutline" size="xl" className="animate-electric-border w-full">
+                <span className="flex flex-col items-center leading-tight">
+                  <span className="uppercase font-black">Ver nossos</span>
+                  <span className="text-sm font-medium">serviços</span>
+                </span>
+              </Button>
+            </RayBorder>
           </a>
         </motion.div>
 
