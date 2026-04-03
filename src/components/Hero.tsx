@@ -93,7 +93,7 @@ const Hero = () => {
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
             transition={{ duration: 1.2, delay: 1, type: "spring", stiffness: 60, damping: 10 }}
           >
-            <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl animate-pulse" />
+            <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl" />
             <span className="relative text-primary drop-shadow-[0_0_30px_hsl(145_80%_42%/0.6)]">
               <AnimatedText 
                 text="A KRYA constrói tudo" 
