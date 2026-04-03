@@ -234,7 +234,8 @@ const servicesData: ServiceCategory[] = [
       name: "Roberto S.",
       role: "Dono de e-commerce de moda",
       text: "O chatbot responde 85% das dúvidas sozinho. Minha equipe de atendimento reduziu de 3 pessoas para 1, e as vendas noturnas aumentaram 40%.",
-      result: "Economia de R$ 5.000/mês em equipe"
+      result: "Economia de R$ 5.000/mês em equipe",
+      photo: testimonialRoberto
     },
     roiJustification: "Um chatbot de R$ 800 substitui um atendente que custaria R$ 2.500+/mês em salário + encargos, com disponibilidade 24/7 e zero faltas.",
     roiMetric: "Economia de R$ 30.000/ano",
