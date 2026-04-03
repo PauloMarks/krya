@@ -7,19 +7,24 @@ import kryaLogo from "@/assets/krya-logo.png";
 const Hero = () => {
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0a190f]">
+    <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       {/* Matrix Rain Effect */}
       <MatrixBackground />
 
       {/* Subtle background effects */}
       <div className="absolute inset-0 overflow-hidden">
-        {/* Soft gradient orbs */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
       </div>
 
-      {/* Subtle grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(34,197,94,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(34,197,94,0.015)_1px,transparent_1px)] bg-[size:64px_64px]" />
+      {/* Grid pattern overlay */}
+      <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
+
+      {/* Corner accent lines like PrimeDev */}
+      <div className="absolute top-0 left-0 w-32 h-[1px] bg-gradient-to-r from-primary/60 to-transparent" />
+      <div className="absolute top-0 left-0 w-[1px] h-32 bg-gradient-to-b from-primary/60 to-transparent" />
+      <div className="absolute top-0 right-0 w-32 h-[1px] bg-gradient-to-l from-primary/60 to-transparent" />
+      <div className="absolute top-0 right-0 w-[1px] h-32 bg-gradient-to-b from-primary/60 to-transparent" />
 
       <div className="relative z-10 section-container text-center py-20 overflow-hidden">
         {/* KRYA Logo with floating effect */}
@@ -28,14 +33,14 @@ const Hero = () => {
             <img 
               src={kryaLogo} 
               alt="KRYA - Soluções de publicidade com IA" 
-              className="h-40 sm:h-52 md:h-64 w-auto mx-auto"
+              className="h-40 sm:h-52 md:h-64 w-auto mx-auto drop-shadow-[0_0_30px_hsl(145_80%_42%/0.2)]"
             />
           </div>
         </div>
 
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/30 border border-border mb-8 animate-fade-up" style={{ animationDelay: '0.1s' }}>
-          <Zap className="w-4 h-4 text-primary/80" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/30 border border-primary/20 mb-8 animate-fade-up glow-border" style={{ animationDelay: '0.1s' }}>
+          <Zap className="w-4 h-4 text-primary" />
           <span className="text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </div>
 
@@ -87,13 +92,13 @@ const Hero = () => {
           </a>
         </div>
 
-        {/* Portfolio Button - Pulsing */}
+        {/* Portfolio Button */}
         <div className="mt-6 animate-fade-up" style={{ animationDelay: '0.5s' }}>
           <a href="/portfolio">
             <Button 
               variant="outline" 
               size="lg" 
-              className="animate-pulse-glow border-primary/50 text-primary hover:bg-primary/10 hover:border-primary"
+              className="animate-pulse-glow"
             >
               <span className="uppercase font-bold">Ver Portfolio</span>
             </Button>
@@ -109,7 +114,7 @@ const Hero = () => {
             { value: "24h", label: "Resposta rápida" },
           ].map((stat, index) => (
             <div key={index} className="text-center group">
-              <div className="text-2xl sm:text-3xl font-bold text-primary">{stat.value}</div>
+              <div className="text-2xl sm:text-3xl font-bold text-primary text-glow">{stat.value}</div>
               <div className="text-sm text-muted-foreground">{stat.label}</div>
             </div>
           ))}
@@ -117,14 +122,14 @@ const Hero = () => {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 animate-bounce">
         <div className="w-6 h-10 rounded-full border-2 border-primary/30 flex items-start justify-center p-2">
           <div className="w-1.5 h-2.5 bg-primary/60 rounded-full" />
         </div>
       </div>
 
       {/* Bottom gradient line */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 neon-line" />
     </section>
   );
 };

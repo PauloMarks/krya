@@ -315,7 +315,8 @@ const Services = () => {
 
   return (
     <section id="servicos" className="py-20 sm:py-32 bg-gradient-hero relative overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:32px_32px]" />
+      <div className="absolute top-0 left-0 right-0 neon-line" />
+      <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.015)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.015)_1px,transparent_1px)] bg-[size:32px_32px]" />
 
       <div className="section-container relative z-10">
         {/* Section header */}
@@ -462,14 +463,14 @@ const Services = () => {
 
         {/* WhatsApp contact */}
         <ScrollReveal className="mt-16 text-center">
-          <div className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-card/40 border border-border">
-            <MessageCircle className="w-5 h-5 text-green-400" />
+          <div className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-card/40 border border-primary/20 glow-border">
+            <MessageCircle className="w-5 h-5 text-primary" />
             <span className="text-muted-foreground text-sm">Fale conosco:</span>
             <a
               href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-green-400 font-semibold text-sm hover:text-green-300 transition-colors"
+              className="text-primary font-semibold text-sm hover:text-primary/80 transition-colors"
             >
               (61) 99308-6986
             </a>

@@ -4,13 +4,22 @@ import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scr
 const Story = () => {
   return (
     <section className="py-20 sm:py-32 bg-gradient-hero relative overflow-hidden">
+      {/* Neon lines */}
+      <div className="absolute top-0 left-0 right-0 neon-line" />
+      <div className="absolute bottom-0 left-0 right-0 neon-line" />
+      
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
 
+      {/* Corner accents */}
+      <div className="absolute top-4 left-4 w-16 h-[1px] bg-gradient-to-r from-primary/50 to-transparent" />
+      <div className="absolute top-4 left-4 w-[1px] h-16 bg-gradient-to-b from-primary/50 to-transparent" />
+      <div className="absolute bottom-4 right-4 w-16 h-[1px] bg-gradient-to-l from-primary/50 to-transparent" />
+      <div className="absolute bottom-4 right-4 w-[1px] h-16 bg-gradient-to-t from-primary/50 to-transparent" />
+
       <div className="section-container relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Story content */}
           <ScrollReveal variant="slideLeft">
             <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
               Nossa História
@@ -33,10 +42,9 @@ const Story = () => {
             </div>
           </ScrollReveal>
 
-          {/* Big Idea card */}
           <ScrollReveal variant="slideRight" delay={0.2}>
-            <div className="relative p-8 sm:p-10 rounded-3xl bg-gradient-card border border-border glow-primary">
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl" />
+            <div className="relative p-8 sm:p-10 rounded-3xl bg-gradient-card border border-primary/30 glow-border-intense">
+              <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/15 rounded-full blur-2xl" />
               
               <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
                 A Big Idea
@@ -56,7 +64,7 @@ const Story = () => {
                   { icon: Rocket, label: "Execução" },
                 ].map((item, index) => (
                   <StaggerItem key={index} variant="scale">
-                    <div className="text-center p-4 rounded-xl bg-secondary/50">
+                    <div className="text-center p-4 rounded-xl bg-secondary/50 border border-primary/10">
                       <item.icon className="w-6 h-6 text-primary mx-auto mb-2" />
                       <span className="text-sm font-medium">{item.label}</span>
                     </div>
