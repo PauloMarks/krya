@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
+import RayBorder from "@/components/ui/ray-border";
 
 const WhatYouGet = () => {
   const packages = [

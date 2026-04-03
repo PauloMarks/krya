@@ -4,6 +4,7 @@ import MatrixBackground from "./MatrixBackground";
 import AnimatedText from "./AnimatedText";
 import kryaLogo from "@/assets/krya-logo.png";
 import { motion } from "framer-motion";
+import RayBorder from "@/components/ui/ray-border";
 
 const Hero = () => {
   const stats = [

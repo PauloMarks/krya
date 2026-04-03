@@ -2,6 +2,7 @@ import { MessageCircle, ArrowRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
+import RayBorder from "@/components/ui/ray-border";
 
 const FinalCTA = () => {
   return (
