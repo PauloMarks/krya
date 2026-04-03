@@ -42,10 +42,10 @@ const Footer = () => {
               {[
                 "Landing Pages",
                 "Sites Institucionais",
-                "Lojas Virtuais",
+                "Inteligência Artificial",
                 "Apps Mobile",
-                "SaaS & Sistemas",
-                "Chatbots com IA",
+                "Lojas Virtuais",
+                "SaaS (PRD)",
                 "Dashboards",
                 "Vídeos Promocionais",
               ].map((item) => (
