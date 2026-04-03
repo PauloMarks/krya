@@ -26,8 +26,9 @@ const Mechanism = () => {
 
   return (
     <section className="py-20 sm:py-32 bg-background relative">
+      <div className="absolute top-0 left-0 right-0 neon-line" />
+
       <div className="section-container">
-        {/* Section header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O Mecanismo Único
@@ -43,23 +44,19 @@ const Mechanism = () => {
           </p>
         </ScrollReveal>
 
-        {/* Steps */}
         <div className="relative">
-          {/* Connection line */}
           <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-primary/30 to-transparent -translate-y-1/2" />
 
           <StaggerContainer className="grid lg:grid-cols-3 gap-8" staggerDelay={0.15}>
             {steps.map((step, index) => (
               <StaggerItem key={index} variant="scale">
                 <div className="relative group h-full">
-                  {/* Card */}
-                  <div className="p-8 rounded-2xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 h-full">
-                    {/* Number badge */}
-                    <div className="absolute -top-4 left-8 px-3 py-1 rounded-full bg-gradient-primary text-primary-foreground text-sm font-bold">
+                  <div className="p-8 rounded-2xl bg-gradient-card border border-border hover:border-primary/40 transition-all duration-300 hover:-translate-y-2 h-full hover:glow-border">
+                    <div className="absolute -top-4 left-8 px-3 py-1 rounded-full bg-primary text-primary-foreground text-sm font-bold shadow-[0_0_15px_hsl(145_80%_42%/0.3)]">
                       {step.number}
                     </div>
 
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors border border-primary/10">
                       <step.icon className="w-7 h-7 text-primary" />
                     </div>
 
@@ -67,9 +64,8 @@ const Mechanism = () => {
                     <p className="text-muted-foreground">{step.description}</p>
                   </div>
 
-                  {/* Arrow between cards */}
                   {index < steps.length - 1 && (
-                    <div className="hidden lg:flex absolute top-1/2 -right-4 w-8 h-8 rounded-full bg-secondary border border-border items-center justify-center -translate-y-1/2 z-10">
+                    <div className="hidden lg:flex absolute top-1/2 -right-4 w-8 h-8 rounded-full bg-card border border-primary/30 items-center justify-center -translate-y-1/2 z-10 shadow-[0_0_10px_hsl(145_80%_42%/0.2)]">
                       <ArrowRight className="w-4 h-4 text-primary" />
                     </div>
                   )}
@@ -79,9 +75,8 @@ const Mechanism = () => {
           </StaggerContainer>
         </div>
 
-        {/* Result callout */}
         <ScrollReveal delay={0.4}>
-          <div className="mt-16 p-8 rounded-2xl bg-gradient-primary text-primary-foreground text-center">
+          <div className="mt-16 p-8 rounded-2xl bg-primary text-primary-foreground text-center shadow-[0_0_40px_hsl(145_80%_42%/0.3)]">
             <p className="text-xl font-semibold">
               O resultado? Você recebe tudo em um só lugar, com padrão, velocidade e consistência.
             </p>
