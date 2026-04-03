@@ -121,7 +121,7 @@ const Hero = () => {
 
         {/* Subheadline - cascading word reveal */}
         <motion.div 
-          className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed"
+          className="text-sm sm:text-base md:text-xl text-muted-foreground max-w-3xl mx-auto mb-6 sm:mb-10 leading-relaxed px-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 2 }}
