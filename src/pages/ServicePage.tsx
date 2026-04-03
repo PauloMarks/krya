@@ -17,7 +17,7 @@ import {
   ArrowRight,
   Send,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import kryaLogo from "@/assets/krya-logo.png";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
@@ -25,6 +25,10 @@ import BottomNav from "@/components/BottomNav";
 const ServicePage = () => {
   const { slug } = useParams<{ slug: string }>();
   const service = servicesData.find((s) => s.slug === slug);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   if (!service) {
     return (
