@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 const FinalCTA = () => {
   return (
-    <section id="contato" className="py-20 sm:py-32 bg-background relative overflow-hidden">
+    <section id="contato" className="py-12 sm:py-20 md:py-32 bg-background relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       {/* Animated background effects */}
