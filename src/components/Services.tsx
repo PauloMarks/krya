@@ -169,7 +169,8 @@ const servicesData: ServiceCategory[] = [
       name: "Ana Paula R.",
       role: "Advogada tributarista",
       text: "Desde que lancei o site, recebo em média 8 consultas orgânicas por semana sem gastar nada em anúncios. Minha autoridade na área aumentou significativamente.",
-      result: "+32 consultas orgânicas/mês"
+      result: "+32 consultas orgânicas/mês",
+      photo: testimonialAna
     },
     roiJustification: "Um site de R$ 600 que aparece no Google e gera 30+ contatos orgânicos por mês substitui R$ 1.500/mês em anúncios. Payback em menos de 15 dias.",
     roiMetric: "Economia de R$ 18.000/ano em ads",
