@@ -1,6 +1,7 @@
 import { X, Check } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
+import { motion } from "framer-motion";
 
 const Transformation = () => {
   const before = [
@@ -20,9 +21,15 @@ const Transformation = () => {
 
   return (
     <section className="py-20 sm:py-32 bg-gradient-hero relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 neon-line" />
-      <div className="absolute bottom-0 left-0 right-0 neon-line" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />
+      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
+      <div className="absolute bottom-0 left-0 right-0 neon-line-animated" />
+      
+      {/* Animated center glow */}
+      <motion.div 
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl"
+        animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
+        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+      />
 
       <div className="section-container relative z-10">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
@@ -39,48 +46,100 @@ const Transformation = () => {
 
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           <ScrollReveal variant="slideLeft" delay={0.1}>
-            <div className="p-8 rounded-3xl bg-destructive/5 border border-destructive/20 h-full">
+            <motion.div 
+              className="p-8 rounded-3xl bg-destructive/5 border border-destructive/20 h-full relative overflow-hidden"
+              whileHover={{ scale: 1.02 }}
+            >
+              {/* Red scan line */}
+              <motion.div
+                className="absolute left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-destructive/30 to-transparent"
+                animate={{ top: ["-2px", "100%"] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
+              />
+              
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center">
+                <motion.div 
+                  className="w-10 h-10 rounded-full bg-destructive/20 flex items-center justify-center"
+                  animate={{ rotate: [0, 5, -5, 0] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
                   <X className="w-5 h-5 text-destructive" />
-                </div>
+                </motion.div>
                 <h3 className="font-heading text-xl font-semibold">Sem a KRYA</h3>
               </div>
               <ul className="space-y-4">
                 {before.map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
+                  <motion.li 
+                    key={index} 
+                    className="flex items-start gap-3"
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + index * 0.1 }}
+                  >
                     <X className="w-5 h-5 text-destructive mt-0.5 shrink-0" />
                     <span className="text-muted-foreground">{item}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           </ScrollReveal>
 
           <ScrollReveal variant="slideRight" delay={0.2}>
-            <div className="p-8 rounded-3xl bg-primary/5 border border-primary/30 glow-border-intense h-full">
+            <motion.div 
+              className="p-8 rounded-3xl bg-primary/5 border border-primary/30 glow-border-intense h-full relative overflow-hidden card-holographic"
+              whileHover={{ scale: 1.02 }}
+            >
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shadow-[0_0_15px_hsl(145_80%_42%/0.3)]">
+                <motion.div 
+                  className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center"
+                  animate={{ 
+                    boxShadow: [
+                      "0 0 10px hsl(145 80% 42% / 0.3)",
+                      "0 0 25px hsl(145 80% 42% / 0.6)",
+                      "0 0 10px hsl(145 80% 42% / 0.3)",
+                    ]
+                  }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
                   <Check className="w-5 h-5 text-primary" />
-                </div>
+                </motion.div>
                 <h3 className="font-heading text-xl font-semibold">Com a KRYA</h3>
               </div>
               <ul className="space-y-4">
                 {after.map((item, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                  <motion.li 
+                    key={index} 
+                    className="flex items-start gap-3"
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + index * 0.1 }}
+                  >
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.5 + index * 0.1, type: "spring" }}
+                    >
+                      <Check className="w-5 h-5 text-primary mt-0.5 shrink-0" />
+                    </motion.div>
                     <span className="text-foreground">{item}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           </ScrollReveal>
         </div>
 
         <ScrollReveal delay={0.4}>
-          <p className="text-center text-xl text-muted-foreground mt-12 max-w-2xl mx-auto">
-            <span className="text-foreground font-semibold">Você fica livre para focar no lucro.</span>
-          </p>
+          <motion.p 
+            className="text-center text-xl text-muted-foreground mt-12 max-w-2xl mx-auto"
+            whileInView={{ scale: [0.95, 1] }}
+            viewport={{ once: true }}
+          >
+            <span className="text-foreground font-semibold text-shimmer">Você fica livre para focar no lucro.</span>
+          </motion.p>
         </ScrollReveal>
       </div>
     </section>

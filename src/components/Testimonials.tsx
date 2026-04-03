@@ -1,6 +1,7 @@
 import { Star, Quote } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
+import { motion } from "framer-motion";
 
 const Testimonials = () => {
   const testimonials = [
@@ -25,8 +26,8 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-background relative">
-      <div className="absolute top-0 left-0 right-0 neon-line" />
+    <section className="py-20 sm:py-32 bg-background relative scan-line-overlay">
+      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
@@ -44,12 +45,30 @@ const Testimonials = () => {
         <StaggerContainer className="grid md:grid-cols-3 gap-8" staggerDelay={0.15}>
           {testimonials.map((testimonial, index) => (
             <StaggerItem key={index} variant="blur">
-              <div className="group p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-2 h-full hover:glow-border">
-                <Quote className="w-10 h-10 text-primary/30 mb-6" />
+              <motion.div 
+                className="group p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic"
+                whileHover={{ y: -8, transition: { duration: 0.3 } }}
+              >
+                <motion.div
+                  initial={{ rotate: 0 }}
+                  whileInView={{ rotate: [0, -5, 0] }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.5 + index * 0.2 }}
+                >
+                  <Quote className="w-10 h-10 text-primary/30 mb-6" />
+                </motion.div>
                 
                 <div className="flex gap-1 mb-4">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, scale: 0 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3 + i * 0.1, type: "spring", stiffness: 300 }}
+                    >
+                      <Star className="w-4 h-4 fill-primary text-primary" />
+                    </motion.div>
                   ))}
                 </div>
 
@@ -58,15 +77,25 @@ const Testimonials = () => {
                 </p>
 
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg shadow-[0_0_15px_hsl(145_80%_42%/0.3)]">
+                  <motion.div 
+                    className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg"
+                    animate={{ 
+                      boxShadow: [
+                        "0 0 10px hsl(145 80% 42% / 0.3)",
+                        "0 0 20px hsl(145 80% 42% / 0.5)",
+                        "0 0 10px hsl(145 80% 42% / 0.3)",
+                      ]
+                    }}
+                    transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
+                  >
                     {testimonial.avatar}
-                  </div>
+                  </motion.div>
                   <div>
                     <p className="font-semibold">{testimonial.name}</p>
                     <p className="text-sm text-muted-foreground">{testimonial.role}</p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </StaggerItem>
           ))}
         </StaggerContainer>

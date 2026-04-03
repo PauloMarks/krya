@@ -1,17 +1,44 @@
 import { ShieldCheck } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { motion } from "framer-motion";
 
 const Guarantee = () => {
   return (
     <section className="py-20 sm:py-32 bg-background relative">
-      <div className="absolute top-0 left-0 right-0 neon-line" />
+      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
         <ScrollReveal variant="scale">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-8 glow-border-intense border border-primary/30">
-              <ShieldCheck className="w-10 h-10 text-primary" />
-            </div>
+            {/* Animated shield icon */}
+            <motion.div 
+              className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary/10 mb-8 border border-primary/30 relative"
+              animate={{ 
+                boxShadow: [
+                  "0 0 20px hsl(145 80% 42% / 0.2), inset 0 0 20px hsl(145 80% 42% / 0.05)",
+                  "0 0 40px hsl(145 80% 42% / 0.4), inset 0 0 30px hsl(145 80% 42% / 0.1)",
+                  "0 0 20px hsl(145 80% 42% / 0.2), inset 0 0 20px hsl(145 80% 42% / 0.05)",
+                ]
+              }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              {/* Orbiting dot */}
+              <motion.div
+                className="absolute w-2 h-2 bg-primary rounded-full"
+                animate={{ 
+                  rotate: 360,
+                }}
+                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+                style={{ 
+                  transformOrigin: "0 0",
+                  top: "50%",
+                  left: "50%",
+                  marginTop: -4,
+                  marginLeft: 44,
+                }}
+              />
+              <ShieldCheck className="w-12 h-12 text-primary icon-breathe" />
+            </motion.div>
 
             <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
               Garantia
@@ -22,13 +49,25 @@ const Guarantee = () => {
               <span className="text-gradient"> de Qualidade</span>
             </h2>
             
-            <p className="text-xl text-muted-foreground mb-8">
+            <motion.p 
+              className="text-xl text-muted-foreground mb-8"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
               Se a entrega não parecer nível "empresa grande", você exige ajustes até ficar impecável.
-            </p>
+            </motion.p>
             
-            <p className="text-2xl font-heading font-bold text-gradient text-glow">
+            <motion.p 
+              className="text-2xl font-heading font-bold text-shimmer"
+              initial={{ scale: 0.8, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.5, type: "spring" }}
+            >
               Simples assim.
-            </p>
+            </motion.p>
           </div>
         </ScrollReveal>
       </div>

@@ -1,6 +1,7 @@
 import { AlertTriangle, Clock, DollarSign, Users } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
+import { motion } from "framer-motion";
 
 const PainPoints = () => {
   const pains = [
@@ -27,9 +28,8 @@ const PainPoints = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-background relative">
-      {/* Top neon line */}
-      <div className="absolute top-0 left-0 right-0 neon-line" />
+    <section className="py-20 sm:py-32 bg-background relative scan-line-overlay particle-dots">
+      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
@@ -50,24 +50,34 @@ const PainPoints = () => {
         <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pains.map((pain, index) => (
             <StaggerItem key={index}>
-              <div className="group p-6 rounded-2xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 hover:-translate-y-1 h-full hover:glow-border">
-                <div className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 transition-colors">
-                  <pain.icon className="w-6 h-6 text-destructive" />
-                </div>
+              <motion.div 
+                className="group p-6 rounded-2xl bg-gradient-card border border-border hover:border-destructive/40 transition-all duration-500 h-full card-holographic"
+                whileHover={{ y: -8, transition: { duration: 0.3 } }}
+              >
+                <motion.div 
+                  className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 transition-colors"
+                  whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <pain.icon className="w-6 h-6 text-destructive icon-breathe" />
+                </motion.div>
                 <h3 className="font-heading text-lg font-semibold mb-2">{pain.title}</h3>
                 <p className="text-muted-foreground text-sm">{pain.description}</p>
-              </div>
+              </motion.div>
             </StaggerItem>
           ))}
         </StaggerContainer>
 
         <ScrollReveal delay={0.3}>
-          <div className="mt-16 p-8 rounded-2xl bg-secondary/50 border border-primary/20 text-center glow-border">
+          <motion.div 
+            className="mt-16 p-8 rounded-2xl bg-secondary/50 border border-primary/20 text-center glow-border animate-electric-border"
+            whileHover={{ scale: 1.01 }}
+          >
             <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
               <span className="text-foreground font-semibold">Enquanto isso:</span> Seu concorrente investe pesado em profissionalismo digital — e ganha mais clientes simplesmente porque{" "}
-              <span className="text-primary font-semibold">parece mais confiável.</span>
+              <span className="text-primary font-semibold text-glow">parece mais confiável.</span>
             </p>
-          </div>
+          </motion.div>
         </ScrollReveal>
       </div>
     </section>
