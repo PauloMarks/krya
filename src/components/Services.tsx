@@ -388,16 +388,7 @@ const Services = () => {
 
             {/* Link to full page */}
             <div className="mt-8 text-center">
-              <div className="relative inline-block rounded-xl p-[2px] overflow-hidden">
-                {/* Animated rotating ray */}
-                <div className="absolute inset-0 rounded-xl">
-                  <div
-                    className="absolute inset-[-50%] animate-[spin_3s_linear_infinite]"
-                    style={{
-                      background: `conic-gradient(from 180deg, transparent 0%, transparent 60%, hsl(var(--primary)) 75%, hsl(var(--primary) / 0.8) 80%, transparent 95%, transparent 100%)`,
-                    }}
-                  />
-                </div>
+              <RayBorder rounded="rounded-xl" className="inline-block">
                 <Link
                   to={`/servicos/${currentService.slug}`}
                   className="relative z-10 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-card/60 text-primary font-heading font-semibold text-sm uppercase tracking-wider hover:bg-primary/10 transition-all group"
@@ -406,7 +397,7 @@ const Services = () => {
                   Ver página completa com orçamento
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
-              </div>
+              </RayBorder>
             </div>
           </motion.div>
         </AnimatePresence>
