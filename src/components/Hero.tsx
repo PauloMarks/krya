@@ -37,7 +37,7 @@ const Hero = () => {
             <img 
               src={kryaLogo} 
               alt="KRYA - Soluções de publicidade com IA" 
-              className="h-40 sm:h-52 md:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(145_80%_42%/0.25)]"
+              className="h-28 sm:h-44 md:h-56 lg:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(145_80%_42%/0.25)]"
             />
           </div>
         </motion.div>
