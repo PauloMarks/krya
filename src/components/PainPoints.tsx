@@ -32,7 +32,7 @@ const PainPoints = () => {
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
-        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O diagnóstico da dor
           </span>
