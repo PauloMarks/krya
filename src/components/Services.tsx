@@ -299,7 +299,8 @@ const servicesData: ServiceCategory[] = [
       name: "Marcos L.",
       role: "Fundador de app de delivery regional",
       text: "O app da KRYA nos ajudou a sair do zero para 3.200 usuários ativos em 4 meses. A qualidade é idêntica a apps de empresas grandes.",
-      result: "3.200 usuários ativos em 4 meses"
+      result: "3.200 usuários ativos em 4 meses",
+      photo: testimonialMarcos
     },
     roiJustification: "Um app de R$ 2.000 que gera recorrência mensal com 200 usuários a R$ 29/mês = R$ 5.800/mês. Payback em menos de 1 mês.",
     roiMetric: "Receita recorrente de R$ 5.800/mês",
