@@ -1,4 +1,12 @@
 import { useState, useMemo, useRef, useEffect } from "react";
+import testimonialCarlos from "@/assets/testimonial-carlos.jpg";
+import testimonialAna from "@/assets/testimonial-ana.jpg";
+import testimonialRoberto from "@/assets/testimonial-roberto.jpg";
+import testimonialMarcos from "@/assets/testimonial-marcos.jpg";
+import testimonialFernanda from "@/assets/testimonial-fernanda.jpg";
+import testimonialThiago from "@/assets/testimonial-thiago.jpg";
+import testimonialLuciana from "@/assets/testimonial-luciana.jpg";
+import testimonialJuliana from "@/assets/testimonial-juliana.jpg";
 import { 
   Globe, 
   Smartphone, 
