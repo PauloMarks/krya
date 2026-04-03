@@ -153,6 +153,25 @@
     background: linear-gradient(90deg, transparent, hsl(145 80% 42% / 0.5), transparent);
   }
 
+  /* Animated neon line */
+  .neon-line-animated {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(145 80% 42% / 0.5), transparent);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .neon-line-animated::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(145 80% 42% / 0.9), transparent);
+    animation: neon-sweep 3s ease-in-out infinite;
+  }
+
   /* Interactive hover state - only for clickable elements */
   .interactive {
     @apply transition-all duration-300 cursor-pointer;
@@ -184,6 +203,87 @@
 
   .link-hover:hover {
     @apply text-primary;
+  }
+
+  /* Holographic card effect */
+  .card-holographic {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-holographic::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+      from 0deg,
+      transparent,
+      hsl(145 80% 42% / 0.03),
+      transparent,
+      hsl(145 80% 42% / 0.06),
+      transparent
+    );
+    animation: holographic-rotate 8s linear infinite;
+    pointer-events: none;
+  }
+
+  /* Typing cursor */
+  .typing-cursor::after {
+    content: '|';
+    animation: blink-cursor 0.8s step-end infinite;
+    color: hsl(var(--primary));
+    font-weight: 100;
+  }
+
+  /* Scan line effect for sections */
+  .scan-line-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-line-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(145 80% 42% / 0.3), transparent);
+    animation: scan-line-move 4s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Particle dot decoration */
+  .particle-dots {
+    position: relative;
+  }
+
+  .particle-dots::before,
+  .particle-dots::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: hsl(145 80% 42% / 0.5);
+    animation: particle-float 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .particle-dots::before {
+    top: 10%;
+    right: 5%;
+    animation-delay: 0s;
+  }
+
+  .particle-dots::after {
+    bottom: 10%;
+    left: 5%;
+    animation-delay: 1.5s;
   }
 }
 
@@ -226,6 +326,57 @@
 
   .text-glow-intense {
     text-shadow: 0 0 10px hsl(var(--primary)), 0 0 30px hsl(var(--primary)), 0 0 60px hsl(var(--primary) / 0.8), 0 0 100px hsl(var(--primary) / 0.5);
+  }
+
+  /* Counter animation */
+  .animate-count-up {
+    animation: count-up 2s ease-out forwards;
+  }
+
+  /* Gradient text shimmer */
+  .text-shimmer {
+    background: linear-gradient(
+      120deg,
+      hsl(var(--foreground)) 0%,
+      hsl(var(--primary)) 25%,
+      hsl(var(--foreground)) 50%,
+      hsl(var(--primary)) 75%,
+      hsl(var(--foreground)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: text-shimmer-move 3s linear infinite;
+  }
+
+  /* Border trace animation */
+  .border-trace {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .border-trace::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(145 80% 42%), transparent);
+    animation: border-trace-move 3s linear infinite;
+  }
+
+  /* Breathing glow for icons */
+  .icon-breathe {
+    animation: icon-breathe 3s ease-in-out infinite;
+  }
+
+  /* Stagger fade with scale */
+  .stagger-reveal {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    animation: stagger-in 0.6s ease-out forwards;
   }
 
   @keyframes float {
@@ -356,6 +507,122 @@
       transform: scale(4);
       opacity: 0;
     }
+  }
+
+  /* New epic animations */
+
+  @keyframes neon-sweep {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  @keyframes holographic-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes blink-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  @keyframes scan-line-move {
+    0% { top: -2px; }
+    100% { top: 100%; }
+  }
+
+  @keyframes particle-float {
+    0%, 100% { 
+      transform: translateY(0) translateX(0) scale(1);
+      opacity: 0.5;
+    }
+    25% {
+      transform: translateY(-15px) translateX(8px) scale(1.2);
+      opacity: 1;
+    }
+    50% {
+      transform: translateY(-5px) translateX(-5px) scale(0.8);
+      opacity: 0.3;
+    }
+    75% {
+      transform: translateY(-20px) translateX(12px) scale(1.1);
+      opacity: 0.8;
+    }
+  }
+
+  @keyframes text-shimmer-move {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes border-trace-move {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  @keyframes icon-breathe {
+    0%, 100% { 
+      filter: drop-shadow(0 0 3px hsl(145 80% 42% / 0.3));
+      transform: scale(1);
+    }
+    50% { 
+      filter: drop-shadow(0 0 12px hsl(145 80% 42% / 0.6));
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes stagger-in {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes electric-border {
+    0%, 100% {
+      border-color: hsl(145 80% 42% / 0.2);
+      box-shadow: 0 0 5px hsl(145 80% 42% / 0.1);
+    }
+    25% {
+      border-color: hsl(145 80% 42% / 0.6);
+      box-shadow: 0 0 15px hsl(145 80% 42% / 0.3), 0 0 30px hsl(145 80% 42% / 0.1);
+    }
+    50% {
+      border-color: hsl(145 80% 42% / 0.3);
+      box-shadow: 0 0 8px hsl(145 80% 42% / 0.15);
+    }
+    75% {
+      border-color: hsl(145 80% 42% / 0.7);
+      box-shadow: 0 0 20px hsl(145 80% 42% / 0.4), 0 0 40px hsl(145 80% 42% / 0.15);
+    }
+  }
+
+  .animate-electric-border {
+    animation: electric-border 3s ease-in-out infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .animate-gradient-shift {
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+  }
+
+  @keyframes number-glow {
+    0%, 100% {
+      text-shadow: 0 0 5px hsl(145 80% 42% / 0.4), 0 0 10px hsl(145 80% 42% / 0.2);
+    }
+    50% {
+      text-shadow: 0 0 15px hsl(145 80% 42% / 0.8), 0 0 30px hsl(145 80% 42% / 0.5), 0 0 45px hsl(145 80% 42% / 0.3);
+    }
+  }
+
+  .animate-number-glow {
+    animation: number-glow 2s ease-in-out infinite;
   }
 
   /* Scrollbar hide utility */

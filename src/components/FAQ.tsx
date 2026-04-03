@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
+import { motion } from "framer-motion";
 
 const FAQ = () => {
   const faqs = [
@@ -32,8 +33,8 @@ const FAQ = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-gradient-hero relative">
-      <div className="absolute top-0 left-0 right-0 neon-line" />
+    <section className="py-20 sm:py-32 bg-gradient-hero relative scan-line-overlay">
+      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
@@ -52,18 +53,30 @@ const FAQ = () => {
           <div className="max-w-3xl mx-auto">
             <Accordion type="single" collapsible className="space-y-4">
               {faqs.map((faq, index) => (
-                <AccordionItem
+                <motion.div
                   key={index}
-                  value={`item-${index}`}
-                  className="bg-card/50 border border-border rounded-2xl px-6 data-[state=open]:border-primary/30 data-[state=open]:glow-border"
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1, duration: 0.5 }}
                 >
-                  <AccordionTrigger className="text-left font-heading font-semibold hover:text-primary hover:no-underline py-6">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground pb-6">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
+                  <AccordionItem
+                    value={`item-${index}`}
+                    className="bg-card/50 border border-border rounded-2xl px-6 data-[state=open]:border-primary/30 data-[state=open]:glow-border transition-all duration-300 hover:border-primary/20"
+                  >
+                    <AccordionTrigger className="text-left font-heading font-semibold hover:text-primary hover:no-underline py-6">
+                      <span className="flex items-center gap-3">
+                        <span className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-bold shrink-0 border border-primary/20">
+                          {index + 1}
+                        </span>
+                        {faq.question}
+                      </span>
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground pb-6 pl-10">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                </motion.div>
               ))}
             </Accordion>
           </div>

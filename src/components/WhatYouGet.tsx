@@ -2,6 +2,7 @@ import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
+import { motion } from "framer-motion";
 
 const WhatYouGet = () => {
   const packages = [
@@ -42,8 +43,8 @@ const WhatYouGet = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-background relative">
-      <div className="absolute top-0 left-0 right-0 neon-line" />
+    <section className="py-20 sm:py-32 bg-background relative particle-dots">
+      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
@@ -61,17 +62,28 @@ const WhatYouGet = () => {
         <StaggerContainer className="grid lg:grid-cols-3 gap-8" staggerDelay={0.15}>
           {packages.map((pkg, index) => (
             <StaggerItem key={index} variant="slideUp">
-              <div
-                className={`relative p-8 rounded-3xl border h-full ${
+              <motion.div
+                className={`relative p-8 rounded-3xl border h-full card-holographic ${
                   pkg.featured
                     ? "bg-gradient-card border-primary/40 glow-border-intense"
-                    : "bg-card border-border hover:border-primary/20 hover:glow-border transition-all"
+                    : "bg-card border-border hover:border-primary/20 transition-all"
                 }`}
+                whileHover={{ y: -6, transition: { duration: 0.3 } }}
               >
                 {pkg.featured && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-[0_0_15px_hsl(145_80%_42%/0.3)]">
+                  <motion.div 
+                    className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold"
+                    animate={{ 
+                      boxShadow: [
+                        "0 0 10px hsl(145 80% 42% / 0.3)",
+                        "0 0 25px hsl(145 80% 42% / 0.6)",
+                        "0 0 10px hsl(145 80% 42% / 0.3)",
+                      ]
+                    }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
                     Mais Popular
-                  </div>
+                  </motion.div>
                 )}
 
                 <div className="mb-6">
@@ -81,7 +93,14 @@ const WhatYouGet = () => {
 
                 <ul className="space-y-4 mb-8">
                   {pkg.items.map((item, itemIndex) => (
-                    <li key={itemIndex} className="flex items-start gap-3">
+                    <motion.li 
+                      key={itemIndex} 
+                      className="flex items-start gap-3"
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3 + itemIndex * 0.08 }}
+                    >
                       <div className={`w-5 h-5 rounded-full flex items-center justify-center mt-0.5 ${
                         pkg.simple ? "bg-primary/20" : "bg-primary/10"
                       }`}>
@@ -92,10 +111,10 @@ const WhatYouGet = () => {
                         )}
                       </div>
                       <span className="text-muted-foreground">{item}</span>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             </StaggerItem>
           ))}
         </StaggerContainer>
