@@ -99,10 +99,10 @@ const Hero = () => {
             </div>
             {/* Glow atrás do botão */}
             <div className="absolute -inset-4 bg-gradient-to-r from-primary/30 via-yellow-400/20 to-primary/30 rounded-3xl blur-xl animate-mega-pulse pointer-events-none" />
-            <Button variant="hero3d" size="lg" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,90%,45%)] !via-[hsl(145,85%,38%)] !to-[hsl(145,80%,30%)] !shadow-[0_6px_0_hsl(145_80%_25%),0_8px_25px_rgba(0,0,0,0.5),0_0_40px_hsl(145_80%_42%/0.5),0_0_80px_hsl(145_80%_42%/0.3)] animate-mega-pulse">
+            <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,90%,45%)] !via-[hsl(145,85%,38%)] !to-[hsl(145,80%,30%)] !shadow-[0_6px_0_hsl(145_80%_25%),0_8px_25px_rgba(0,0,0,0.5),0_0_40px_hsl(145_80%_42%/0.5),0_0_80px_hsl(145_80%_42%/0.3)] animate-mega-pulse">
               <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
-                <span className="uppercase font-black text-sm text-yellow-300 tracking-wider">⚡ Quero transformar ⚡</span>
-                <span className="text-xs font-medium text-white/95">minha ideia em lucro</span>
+                <span className="uppercase font-black text-base text-orange-400 tracking-wider">⚡ Quero transformar ⚡</span>
+                <span className="text-sm font-medium text-white/95">minha ideia em lucro</span>
               </span>
             </Button>
           </a>
