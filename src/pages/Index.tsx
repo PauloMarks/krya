@@ -8,6 +8,9 @@ import Transformation from "@/components/Transformation";
 import Testimonials from "@/components/Testimonials";
 import Objections from "@/components/Objections";
 import Guarantee from "@/components/Guarantee";
+import Features from "@/components/Features";
+import Presence from "@/components/Presence";
+import Stats from "@/components/Stats";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
@@ -27,6 +30,9 @@ const Index = () => {
       <Testimonials />
       <Objections />
       <Guarantee />
+      <Features />
+      <Presence />
+      <Stats />
       <FAQ />
       <FinalCTA />
       <Footer />
