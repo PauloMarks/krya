@@ -12,10 +12,11 @@ import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import BottomNav from "@/components/BottomNav";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background pb-16">
       <Hero />
       <PainPoints />
       <Story />
@@ -30,6 +31,7 @@ const Index = () => {
       <FinalCTA />
       <Footer />
       <WhatsAppButton />
+      <BottomNav />
     </main>
   );
 };
