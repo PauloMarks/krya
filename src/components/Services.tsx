@@ -364,7 +364,8 @@ const servicesData: ServiceCategory[] = [
       name: "Fernanda C.",
       role: "Dona de loja de cosméticos naturais",
       text: "Saí do Instagram para uma loja profissional e meu faturamento triplicou em 2 meses. O checkout por Pix aumentou a conversão absurdamente.",
-      result: "Faturamento 3x maior em 60 dias"
+      result: "Faturamento 3x maior em 60 dias",
+      photo: testimonialFernanda
     },
     roiJustification: "Uma loja de R$ 900 que fatura R$ 5k/mês sem pagar comissões de marketplace (15-20%). Economia de R$ 750 a R$ 1.000/mês só em comissões.",
     roiMetric: "ROI de 5x no primeiro mês",
