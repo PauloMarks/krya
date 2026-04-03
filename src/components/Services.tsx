@@ -387,14 +387,25 @@ const Services = () => {
 
             {/* Link to full page */}
             <div className="mt-8 text-center">
-              <Link
-                to={`/servicos/${currentService.slug}`}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-card/60 border border-primary/30 text-primary font-heading font-semibold text-sm uppercase tracking-wider hover:bg-primary/10 hover:border-primary/50 transition-all group"
-              >
-                <ExternalLink className="w-4 h-4" />
-                Ver página completa com orçamento
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              <div className="relative inline-block rounded-xl p-[2px] overflow-hidden">
+                {/* Animated rotating ray */}
+                <div className="absolute inset-0 rounded-xl">
+                  <div
+                    className="absolute inset-[-50%] animate-[spin_3s_linear_infinite]"
+                    style={{
+                      background: `conic-gradient(from 180deg, transparent 0%, transparent 60%, hsl(var(--primary)) 75%, hsl(var(--primary) / 0.8) 80%, transparent 95%, transparent 100%)`,
+                    }}
+                  />
+                </div>
+                <Link
+                  to={`/servicos/${currentService.slug}`}
+                  className="relative z-10 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-card/60 text-primary font-heading font-semibold text-sm uppercase tracking-wider hover:bg-primary/10 transition-all group"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Ver página completa com orçamento
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </div>
             </div>
           </motion.div>
         </AnimatePresence>
@@ -465,20 +476,31 @@ function PricingCard({
         ))}
       </div>
 
-      <a
-        href={whatsappLink(serviceName, plan.name)}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`group flex items-center justify-center gap-2 w-full text-center py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
-          plan.popular
-            ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
-            : "bg-card border border-primary/40 text-primary hover:bg-primary/10"
-        }`}
-      >
-        <MessageCircle className="w-4 h-4" />
-        Contratar Agora
-        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-      </a>
+      <div className="relative rounded-xl p-[2px] overflow-hidden">
+        {/* Animated rotating ray */}
+        <div className="absolute inset-0 rounded-xl">
+          <div
+            className="absolute inset-[-50%] animate-[spin_3s_linear_infinite]"
+            style={{
+              background: `conic-gradient(from 0deg, transparent 0%, transparent 60%, hsl(var(--primary)) 75%, hsl(var(--primary) / 0.8) 80%, transparent 95%, transparent 100%)`,
+            }}
+          />
+        </div>
+        <a
+          href={whatsappLink(serviceName, plan.name)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`relative z-10 group flex items-center justify-center gap-2 w-full text-center py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
+            plan.popular
+              ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
+              : "bg-card border-0 text-primary hover:bg-primary/10"
+          }`}
+        >
+          <MessageCircle className="w-4 h-4" />
+          Contratar Agora
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </a>
+      </div>
     </motion.div>
   );
 }
