@@ -127,96 +127,98 @@ const Hero = () => {
         </motion.div>
 
         {/* Main headline with animated letters */}
-        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4">
+        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6">
+          {/* Line 1 - glitch strike-through effect */}
           <motion.span
-            className="inline-block text-red-400/90 line-through decoration-red-500/60 decoration-2"
-            initial={{ opacity: 0, x: -30 }}
+            className="inline-block relative"
+            initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.2, type: "spring", stiffness: 100 }}
           >
             <AnimatedText 
-              text="Chega de freelancers." 
+              text="Pare de depender de freelancers." 
               animation="glitch" 
               delay={0.2}
             />
+            {/* Animated strike line */}
+            <motion.span
+              className="absolute left-0 top-1/2 h-[3px] bg-gradient-to-r from-primary via-primary to-transparent"
+              initial={{ width: "0%" }}
+              animate={{ width: "100%" }}
+              transition={{ duration: 0.8, delay: 1.5, ease: "easeInOut" }}
+            />
           </motion.span>
           <br />
+
+          {/* Line 2 - neon glow reveal */}
           <motion.span
-            className="inline-block mt-2"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.7, type: "spring", stiffness: 120 }}
+            className="inline-block mt-2 relative"
+            initial={{ opacity: 0, scale: 0.7, filter: "blur(10px)" }}
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            transition={{ duration: 1, delay: 0.8, type: "spring", stiffness: 80 }}
           >
-            <span className="text-primary drop-shadow-[0_0_25px_hsl(145_80%_42%/0.5)]">
+            <span className="text-primary drop-shadow-[0_0_30px_hsl(145_80%_42%/0.6)]">
               <AnimatedText 
-                text="A KRYA é sua fábrica digital." 
+                text="A KRYA constrói tudo" 
                 animation="neon" 
                 delay={0.6}
               />
             </span>
+            {/* Underline glow pulse */}
+            <motion.span
+              className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent"
+              animate={{ opacity: [0, 1, 0], scaleX: [0.5, 1, 0.5] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            />
           </motion.span>
           <br />
+
+          {/* Line 3 - scan reveal */}
           <motion.span
             className="inline-block mt-1"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
+            transition={{ duration: 0.8, delay: 1.2 }}
           >
             <AnimatedText 
-              text="Tudo o que você precisa. Um só lugar." 
+              text="que seu negócio precisa." 
               animation="scan" 
               delay={1}
             />
           </motion.span>
         </h2>
 
-        {/* Subheadline with word-by-word reveal */}
-        <motion.div 
+        {/* Subheadline - word-by-word reveal with highlights */}
+        <motion.p 
           className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            visible: { transition: { staggerChildren: 0.04, delayChildren: 1.5 } },
-          }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1.5 }}
         >
-          {[
-            { text: "SaaS", highlight: true },
-            { text: "·", highlight: false },
-            { text: "Sites", highlight: true },
-            { text: "·", highlight: false },
-            { text: "Landing Pages", highlight: true },
-            { text: "·", highlight: false },
-            { text: "Apps", highlight: true },
-            { text: "·", highlight: false },
-            { text: "Marketplace", highlight: true },
-            { text: "·", highlight: false },
-            { text: "Vídeos", highlight: true },
-            { text: "·", highlight: false },
-            { text: "Chatbot", highlight: true },
-            { text: "·", highlight: false },
-            { text: "Dashboards", highlight: true },
-          ].map((item, i) => (
+          Você agora tem uma agência que entrega{" "}
+          {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards"].map((word, i) => (
             <motion.span
               key={i}
-              className={`inline-block mx-1 ${item.highlight ? 'text-primary font-semibold' : 'text-muted-foreground/50'}`}
-              variants={{
-                hidden: { opacity: 0, y: 15, filter: "blur(4px)" },
-                visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+              className="text-primary font-semibold inline-block"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.8 + i * 0.12, duration: 0.4 }}
+              whileHover={{ 
+                scale: 1.1, 
+                textShadow: "0 0 15px hsl(145 80% 42% / 0.6)",
               }}
-              transition={{ duration: 0.4 }}
             >
-              {item.text}
+              {word}{i < 8 ? <span className="text-muted-foreground font-normal">, </span> : " "}
             </motion.span>
           ))}
-          <motion.p
-            className="mt-3 text-sm sm:text-base text-muted-foreground/80"
+          <motion.span
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 2.2, duration: 0.8 }}
+            transition={{ delay: 3, duration: 0.8 }}
           >
-            Qualidade de empresa grande — mesmo começando pequeno.
-          </motion.p>
-        </motion.div>
+            com qualidade de empresa grande — mesmo que você esteja começando pequeno.
+          </motion.span>
+        </motion.p>
 
         {/* CTA Buttons */}
         <motion.div 
