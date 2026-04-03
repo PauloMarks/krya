@@ -27,7 +27,7 @@ const Hero = () => {
       <div className="relative z-10 section-container text-center py-12 sm:py-20 overflow-hidden">
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
-          className="mb-8"
+          className="mb-4 sm:mb-8"
           initial={{ opacity: 0, y: -40, scale: 0.8 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
