@@ -70,7 +70,7 @@ const PainPoints = () => {
 
         <ScrollReveal delay={0.3}>
           <motion.div 
-            className="mt-8 sm:mt-16 p-4 sm:p-8 rounded-2xl bg-secondary/50 border border-primary/20 text-center glow-border animate-electric-border"
+            className="mt-8 sm:mt-16 p-4 sm:p-8 rounded-2xl bg-secondary/50 border border-primary/20 text-center glow-border"
             whileHover={{ scale: 1.01 }}
           >
             <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">
