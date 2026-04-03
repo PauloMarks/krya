@@ -34,8 +34,7 @@ const MatrixBackground = () => {
     }
 
     let lastTime = 0;
-    const fps = 15; // Throttle to 15fps instead of 60
-    const interval = 1000 / fps;
+    const frameInterval = 1000 / fps;
 
     const draw = (timestamp: number) => {
       animationRef.current = requestAnimationFrame(draw);
