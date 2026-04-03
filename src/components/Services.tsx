@@ -104,7 +104,8 @@ const servicesData: ServiceCategory[] = [
       name: "Carlos M.",
       role: "Dono de clínica odontológica",
       text: "Antes da landing page, eu gastava R$ 2.000 em anúncios e recebia 10 leads. Agora, com o mesmo investimento, recebo 45 leads qualificados por mês.",
-      result: "+350% em leads qualificados"
+      result: "+350% em leads qualificados",
+      photo: testimonialCarlos
     },
     roiJustification: "Uma landing page de R$ 350 que gera 50 leads/mês a R$ 7 cada — enquanto a média do mercado é R$ 25 por lead. O investimento se paga na primeira semana.",
     roiMetric: "ROI de 5x no primeiro mês",
