@@ -9,10 +9,8 @@ const FinalCTA = () => {
     <section id="contato" className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
-      <motion.div
+      <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl"
-        animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.4, 0.2] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       />
 
       <div className="section-container relative z-10">
