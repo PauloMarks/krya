@@ -196,7 +196,7 @@ const Hero = () => {
         >
           <a href="/portfolio">
             <RayBorder rounded="rounded-xl">
-              <Button variant="outline" size="lg" className="animate-pulse-glow w-full">
+              <Button variant="outline" size="lg" className="w-full">
                 <span className="uppercase font-bold">Ver Portfolio</span>
               </Button>
             </RayBorder>
