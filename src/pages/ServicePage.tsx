@@ -26,6 +26,10 @@ const ServicePage = () => {
   const { slug } = useParams<{ slug: string }>();
   const service = servicesData.find((s) => s.slug === slug);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
   if (!service) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
