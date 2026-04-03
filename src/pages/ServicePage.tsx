@@ -337,20 +337,22 @@ const ServicePage = () => {
                     ))}
                   </div>
 
-                  <a
-                    href={`https://wa.me/5561993086986?text=${whatsappMsg}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group flex items-center justify-center gap-2 w-full py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
-                      plan.popular
-                        ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
-                        : "bg-card border border-primary/40 text-primary hover:bg-primary/10"
-                    }`}
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    Contratar Agora
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </a>
+                  <RayBorder rounded="rounded-xl">
+                    <a
+                      href={`https://wa.me/5561993086986?text=${whatsappMsg}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group flex items-center justify-center gap-2 w-full py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
+                        plan.popular
+                          ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
+                          : "bg-card border-0 text-primary hover:bg-primary/10"
+                      }`}
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      Contratar Agora
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </a>
+                  </RayBorder>
                 </motion.div>
               );
             })}
