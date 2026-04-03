@@ -127,37 +127,96 @@ const Hero = () => {
         </motion.div>
 
         {/* Main headline with animated letters */}
-        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6">
-          <AnimatedText 
-            text="Pare de depender de freelancers." 
-            animation="wave" 
-            delay={0.2}
-          />
-          <br />
-          <span className="text-primary">
+        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4">
+          <motion.span
+            className="inline-block text-red-400/90 line-through decoration-red-500/60 decoration-2"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
             <AnimatedText 
-              text="A KRYA constrói tudo" 
-              animation="bounce" 
-              delay={0.6}
+              text="Chega de freelancers." 
+              animation="glitch" 
+              delay={0.2}
             />
-          </span>
+          </motion.span>
           <br />
-          <AnimatedText 
-            text="que seu negócio precisa." 
-            animation="wave" 
-            delay={1}
-          />
+          <motion.span
+            className="inline-block mt-2"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.7, type: "spring", stiffness: 120 }}
+          >
+            <span className="text-primary drop-shadow-[0_0_25px_hsl(145_80%_42%/0.5)]">
+              <AnimatedText 
+                text="A KRYA é sua fábrica digital." 
+                animation="neon" 
+                delay={0.6}
+              />
+            </span>
+          </motion.span>
+          <br />
+          <motion.span
+            className="inline-block mt-1"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.2 }}
+          >
+            <AnimatedText 
+              text="Tudo o que você precisa. Um só lugar." 
+              animation="scan" 
+              delay={1}
+            />
+          </motion.span>
         </h2>
 
-        {/* Subheadline with stagger reveal */}
-        <motion.p 
-          className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+        {/* Subheadline with word-by-word reveal */}
+        <motion.div 
+          className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            visible: { transition: { staggerChildren: 0.04, delayChildren: 1.5 } },
+          }}
         >
-          Você agora tem uma agência que entrega SaaS, sites, landing pages, apps, marketplace, vídeos, locução, chatbot e dashboards com qualidade de empresa grande — mesmo que você esteja começando pequeno.
-        </motion.p>
+          {[
+            { text: "SaaS", highlight: true },
+            { text: "·", highlight: false },
+            { text: "Sites", highlight: true },
+            { text: "·", highlight: false },
+            { text: "Landing Pages", highlight: true },
+            { text: "·", highlight: false },
+            { text: "Apps", highlight: true },
+            { text: "·", highlight: false },
+            { text: "Marketplace", highlight: true },
+            { text: "·", highlight: false },
+            { text: "Vídeos", highlight: true },
+            { text: "·", highlight: false },
+            { text: "Chatbot", highlight: true },
+            { text: "·", highlight: false },
+            { text: "Dashboards", highlight: true },
+          ].map((item, i) => (
+            <motion.span
+              key={i}
+              className={`inline-block mx-1 ${item.highlight ? 'text-primary font-semibold' : 'text-muted-foreground/50'}`}
+              variants={{
+                hidden: { opacity: 0, y: 15, filter: "blur(4px)" },
+                visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+              }}
+              transition={{ duration: 0.4 }}
+            >
+              {item.text}
+            </motion.span>
+          ))}
+          <motion.p
+            className="mt-3 text-sm sm:text-base text-muted-foreground/80"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 2.2, duration: 0.8 }}
+          >
+            Qualidade de empresa grande — mesmo começando pequeno.
+          </motion.p>
+        </motion.div>
 
         {/* CTA Buttons */}
         <motion.div 
