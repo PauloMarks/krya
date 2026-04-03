@@ -1,4 +1,5 @@
 import kryaLogo from "@/assets/krya-logo.png";
+import { MessageCircle } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -25,6 +26,18 @@ const Footer = () => {
             <div className="w-2 h-2 rounded-full bg-primary" />
             <div className="w-2 h-2 rounded-full bg-primary/40" />
           </div>
+
+          {/* Navigation links */}
+          {/* WhatsApp */}
+          <a
+            href="https://wa.me/5561993086986"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-sm text-primary hover:text-primary/80 transition-colors font-semibold"
+          >
+            <MessageCircle className="w-4 h-4" />
+            (61) 99308-6986
+          </a>
 
           {/* Navigation links */}
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
