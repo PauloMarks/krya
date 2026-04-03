@@ -41,7 +41,7 @@ const MatrixBackground = () => {
 
       const delta = timestamp - lastTime;
       if (delta < frameInterval) return;
-      lastTime = timestamp - (delta % interval);
+      lastTime = timestamp - (delta % frameInterval);
 
       ctx.fillStyle = "rgba(10, 20, 12, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
