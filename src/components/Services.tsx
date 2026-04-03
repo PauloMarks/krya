@@ -388,6 +388,19 @@ const Services = () => {
   const [currentPlanIndex, setCurrentPlanIndex] = useState(0);
   const carouselRef = useRef<HTMLDivElement>(null);
 
+  // Listen for footer service clicks
+  useState(() => {
+    const handler = (e: Event) => {
+      const index = (e as CustomEvent).detail;
+      if (typeof index === "number" && index >= 0 && index < servicesData.length) {
+        setSelectedService(index);
+        setCurrentPlanIndex(0);
+      }
+    };
+    window.addEventListener("select-service", handler);
+    return () => window.removeEventListener("select-service", handler);
+  });
+
   const filteredServices = useMemo(() => {
     if (!searchTerm) return servicesData;
     return servicesData.filter((s) =>
