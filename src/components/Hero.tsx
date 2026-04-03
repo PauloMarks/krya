@@ -49,12 +49,7 @@ const Hero = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <motion.div
-            animate={{ rotate: [0, 360] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-          >
-            <Zap className="w-4 h-4 text-primary" />
-          </motion.div>
+          <Zap className="w-4 h-4 text-primary" />
           <span className="text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </motion.div>
 
