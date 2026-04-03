@@ -503,16 +503,18 @@ function QuoteForm({ serviceName }: { serviceName: string }) {
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span className="text-muted-foreground/60">{form.mensagem.length}/1000</span>
       </div>
-      <motion.button
-        type="submit"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.98 }}
-        className="w-full flex items-center justify-center gap-3 py-4 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-sm uppercase tracking-wider hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
-      >
-        <MessageCircle className="w-5 h-5" />
-        Enviar via WhatsApp
-        <ArrowRight className="w-4 h-4" />
-      </motion.button>
+      <RayBorder rounded="rounded-xl">
+        <motion.button
+          type="submit"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          className="w-full flex items-center justify-center gap-3 py-4 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-sm uppercase tracking-wider hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
+        >
+          <MessageCircle className="w-5 h-5" />
+          Enviar via WhatsApp
+          <ArrowRight className="w-4 h-4" />
+        </motion.button>
+      </RayBorder>
       <p className="text-xs text-center text-muted-foreground">
         Ao enviar, você será redirecionado para o WhatsApp com os dados preenchidos.
       </p>
