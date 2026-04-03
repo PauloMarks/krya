@@ -16,7 +16,7 @@ const WhatsAppButton = () => {
       aria-label="Contato via WhatsApp"
     >
       {/* Pulse ring effect */}
-      <span className="absolute w-full h-full rounded-full bg-[#25D366] animate-ping opacity-30" />
+      <span className="absolute w-full h-full rounded-full bg-[#25D366] opacity-30" />
       
       {/* WhatsApp icon */}
       <svg

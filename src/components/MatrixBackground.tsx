@@ -22,9 +22,11 @@ const MatrixBackground = () => {
     const chars = matrixChars.split("");
 
     const fontSize = 14;
-    // Limit columns to reduce CPU usage
-    const maxColumns = 40;
+    const isMobile = window.innerWidth < 768;
+    const maxColumns = isMobile ? 20 : 40;
     const columns = Math.min(Math.floor(canvas.width / fontSize), maxColumns);
+    const fps = isMobile ? 8 : 12;
+    const interval = 1000 / fps;
 
     const drops: number[] = [];
     for (let i = 0; i < columns; i++) {
@@ -32,15 +34,14 @@ const MatrixBackground = () => {
     }
 
     let lastTime = 0;
-    const fps = 15; // Throttle to 15fps instead of 60
-    const interval = 1000 / fps;
+    const frameInterval = 1000 / fps;
 
     const draw = (timestamp: number) => {
       animationRef.current = requestAnimationFrame(draw);
 
       const delta = timestamp - lastTime;
-      if (delta < interval) return;
-      lastTime = timestamp - (delta % interval);
+      if (delta < frameInterval) return;
+      lastTime = timestamp - (delta % frameInterval);
 
       ctx.fillStyle = "rgba(10, 20, 12, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);

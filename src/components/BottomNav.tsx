@@ -38,7 +38,7 @@ const BottomNav = () => {
       initial={{ y: 100 }}
       animate={{ y: 0 }}
       transition={{ delay: 0.5, type: "spring", stiffness: 200 }}
-      className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-lg border-t border-primary/20"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-primary/20"
       style={{
         boxShadow: "0 -4px 20px hsl(145 80% 42% / 0.1)",
       }}

@@ -9,10 +9,8 @@ const FinalCTA = () => {
     <section id="contato" className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
-      <motion.div
+      <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl"
-        animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.4, 0.2] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       />
 
       <div className="section-container relative z-10">
@@ -59,14 +57,6 @@ const FinalCTA = () => {
                     className="group flex items-center gap-3 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl bg-primary text-primary-foreground font-heading font-bold text-base sm:text-lg shadow-lg shadow-primary/30 relative overflow-hidden w-full justify-center"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.97 }}
-                    animate={{
-                      boxShadow: [
-                        "0 10px 30px hsl(145 80% 42% / 0.3)",
-                        "0 10px 50px hsl(145 80% 42% / 0.5)",
-                        "0 10px 30px hsl(145 80% 42% / 0.3)",
-                      ],
-                    }}
-                    transition={{ duration: 2, repeat: Infinity }}
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
                     <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
