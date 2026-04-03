@@ -17,72 +17,13 @@ const Hero = () => {
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       <MatrixBackground />
 
-      {/* Radial glow center */}
+      {/* Radial glow center - CSS only, no JS animation */}
       <div className="absolute inset-0 overflow-hidden">
-        <motion.div 
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px]"
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl"
-          animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px] animate-pulse" />
       </div>
 
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
-
-      {/* Animated corner accent lines */}
-      <motion.div 
-        className="absolute top-0 left-0 h-[1px] bg-gradient-to-r from-primary/60 to-transparent"
-        initial={{ width: 0 }}
-        animate={{ width: 128 }}
-        transition={{ duration: 1, delay: 0.5 }}
-      />
-      <motion.div 
-        className="absolute top-0 left-0 w-[1px] bg-gradient-to-b from-primary/60 to-transparent"
-        initial={{ height: 0 }}
-        animate={{ height: 128 }}
-        transition={{ duration: 1, delay: 0.7 }}
-      />
-      <motion.div 
-        className="absolute top-0 right-0 h-[1px] bg-gradient-to-l from-primary/60 to-transparent"
-        initial={{ width: 0 }}
-        animate={{ width: 128 }}
-        transition={{ duration: 1, delay: 0.9 }}
-      />
-      <motion.div 
-        className="absolute top-0 right-0 w-[1px] bg-gradient-to-b from-primary/60 to-transparent"
-        initial={{ height: 0 }}
-        animate={{ height: 128 }}
-        transition={{ duration: 1, delay: 1.1 }}
-      />
-
-      {/* Floating particles */}
-      {[...Array(6)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 bg-primary/40 rounded-full"
-          style={{
-            left: `${15 + i * 15}%`,
-            top: `${20 + (i % 3) * 25}%`,
-          }}
-          animate={{
-            y: [0, -40, 0],
-            opacity: [0.2, 0.8, 0.2],
-            scale: [1, 1.5, 1],
-          }}
-          transition={{
-            duration: 3 + i * 0.5,
-            repeat: Infinity,
-            delay: i * 0.4,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-
       <div className="relative z-10 section-container text-center py-20 overflow-hidden">
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
