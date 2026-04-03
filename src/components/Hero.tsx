@@ -50,7 +50,7 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <Zap className="w-4 h-4 text-primary" />
-          <span className="text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
+          <span className="text-xs sm:text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </motion.div>
 
         {/* Main headline with animated letters */}
