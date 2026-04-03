@@ -18,58 +18,54 @@ const MatrixBackground = () => {
 
     resizeCanvas();
 
-    // Matrix characters (katakana, numbers, symbols)
-    const matrixChars = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789";
+    const matrixChars = "アイウエオカキクケコ0123456789";
     const chars = matrixChars.split("");
 
     const fontSize = 14;
-    const columns = Math.floor(canvas.width / fontSize);
+    // Limit columns to reduce CPU usage
+    const maxColumns = 40;
+    const columns = Math.min(Math.floor(canvas.width / fontSize), maxColumns);
 
-    // Array to track y position of each column
     const drops: number[] = [];
     for (let i = 0; i < columns; i++) {
       drops[i] = Math.random() * -100;
     }
 
-    const draw = () => {
-      // More transparent fade for softer effect
+    let lastTime = 0;
+    const fps = 15; // Throttle to 15fps instead of 60
+    const interval = 1000 / fps;
+
+    const draw = (timestamp: number) => {
+      animationRef.current = requestAnimationFrame(draw);
+
+      const delta = timestamp - lastTime;
+      if (delta < interval) return;
+      lastTime = timestamp - (delta % interval);
+
       ctx.fillStyle = "rgba(10, 20, 12, 0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.font = `${fontSize}px monospace`;
 
       for (let i = 0; i < drops.length; i++) {
-        // Random character
         const char = chars[Math.floor(Math.random() * chars.length)];
-
-        // Calculate x position
-        const x = i * fontSize;
+        const x = i * (canvas.width / columns);
         const y = drops[i] * fontSize;
 
-        // Softer green colors with lower opacity
-        const green = Math.floor(80 + Math.random() * 60);
-        const alpha = 0.15 + Math.random() * 0.2;
-        ctx.fillStyle = `rgba(34, ${green}, 50, ${alpha})`;
-
+        ctx.fillStyle = `rgba(34, 100, 50, 0.2)`;
         ctx.fillText(char, x, y);
 
-        // Reset drop to top when it reaches bottom (less frequent)
         if (y > canvas.height && Math.random() > 0.99) {
           drops[i] = 0;
         }
-
-        // Move drop down slower
         drops[i] += 0.5;
       }
-
-      animationRef.current = requestAnimationFrame(draw);
     };
 
-    // Initial fill with dark background
     ctx.fillStyle = "rgba(10, 20, 12, 1)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    draw();
+    animationRef.current = requestAnimationFrame(draw);
 
     window.addEventListener("resize", resizeCanvas);
 

@@ -17,72 +17,13 @@ const Hero = () => {
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       <MatrixBackground />
 
-      {/* Radial glow center */}
+      {/* Radial glow center - CSS only, no JS animation */}
       <div className="absolute inset-0 overflow-hidden">
-        <motion.div 
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px]"
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-primary/5 rounded-full blur-3xl"
-          animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px] animate-pulse" />
       </div>
 
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
-
-      {/* Animated corner accent lines */}
-      <motion.div 
-        className="absolute top-0 left-0 h-[1px] bg-gradient-to-r from-primary/60 to-transparent"
-        initial={{ width: 0 }}
-        animate={{ width: 128 }}
-        transition={{ duration: 1, delay: 0.5 }}
-      />
-      <motion.div 
-        className="absolute top-0 left-0 w-[1px] bg-gradient-to-b from-primary/60 to-transparent"
-        initial={{ height: 0 }}
-        animate={{ height: 128 }}
-        transition={{ duration: 1, delay: 0.7 }}
-      />
-      <motion.div 
-        className="absolute top-0 right-0 h-[1px] bg-gradient-to-l from-primary/60 to-transparent"
-        initial={{ width: 0 }}
-        animate={{ width: 128 }}
-        transition={{ duration: 1, delay: 0.9 }}
-      />
-      <motion.div 
-        className="absolute top-0 right-0 w-[1px] bg-gradient-to-b from-primary/60 to-transparent"
-        initial={{ height: 0 }}
-        animate={{ height: 128 }}
-        transition={{ duration: 1, delay: 1.1 }}
-      />
-
-      {/* Floating particles */}
-      {[...Array(6)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 bg-primary/40 rounded-full"
-          style={{
-            left: `${15 + i * 15}%`,
-            top: `${20 + (i % 3) * 25}%`,
-          }}
-          animate={{
-            y: [0, -40, 0],
-            opacity: [0.2, 0.8, 0.2],
-            scale: [1, 1.5, 1],
-          }}
-          transition={{
-            duration: 3 + i * 0.5,
-            repeat: Infinity,
-            delay: i * 0.4,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
-
       <div className="relative z-10 section-container text-center py-20 overflow-hidden">
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
@@ -91,23 +32,14 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <motion.div 
-            className="relative inline-block"
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            {/* Logo glow ring */}
-            <motion.div 
-              className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl"
-              animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.6, 0.3] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            />
+          <div className="relative inline-block">
+            <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl animate-pulse" />
             <img 
               src={kryaLogo} 
               alt="KRYA - Soluções de publicidade com IA" 
               className="h-40 sm:h-52 md:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(145_80%_42%/0.25)]"
             />
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* Badge with scan effect */}
@@ -117,12 +49,7 @@ const Hero = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <motion.div
-            animate={{ rotate: [0, 360] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-          >
-            <Zap className="w-4 h-4 text-primary" />
-          </motion.div>
+          <Zap className="w-4 h-4 text-primary" />
           <span className="text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </motion.div>
 
@@ -165,12 +92,7 @@ const Hero = () => {
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
             transition={{ duration: 1.2, delay: 1, type: "spring", stiffness: 60, damping: 10 }}
           >
-            {/* Background glow behind text */}
-            <motion.span
-              className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl"
-              animate={{ opacity: [0.2, 0.5, 0.2], scale: [0.95, 1.05, 0.95] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            />
+            <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl animate-pulse" />
             <span className="relative text-primary drop-shadow-[0_0_30px_hsl(145_80%_42%/0.6)]">
               <AnimatedText 
                 text="A KRYA constrói tudo" 
@@ -178,12 +100,7 @@ const Hero = () => {
                 delay={0.8}
               />
             </span>
-            {/* Pulsing underline */}
-            <motion.span
-              className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent"
-              animate={{ opacity: [0, 1, 0], scaleX: [0.3, 1, 0.3] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
+            <div className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse" />
           </motion.span>
           <br />
 
@@ -248,28 +165,26 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.7 }}
         >
           <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group">
-            {/* Raios animados saindo do botão */}
-            <div className="absolute inset-0 -m-24 pointer-events-none">
+            {/* Raios animados - reduzidos para performance */}
+            <div className="absolute inset-0 -m-16 pointer-events-none">
               <div className="absolute inset-0 animate-spin-rays">
-                {[...Array(20)].map((_, i) => (
+                {[...Array(8)].map((_, i) => (
                   <div
                     key={i}
                     className="absolute top-1/2 left-1/2 origin-left"
                     style={{
-                      transform: `rotate(${i * 18}deg)`,
-                      width: '200px',
-                      height: '3px',
+                      transform: `rotate(${i * 45}deg)`,
+                      width: '120px',
+                      height: '2px',
                     }}
                   >
-                    <div className="h-full w-full bg-gradient-to-r from-primary via-yellow-400/80 to-transparent animate-ray-pulse rounded-full" style={{ animationDelay: `${i * 0.08}s` }} />
+                    <div className="h-full w-full bg-gradient-to-r from-primary to-transparent animate-ray-pulse rounded-full" style={{ animationDelay: `${i * 0.15}s` }} />
                   </div>
                 ))}
               </div>
-              <div className="absolute inset-6 rounded-2xl border-2 border-primary/40 animate-ring-pulse" />
-              <div className="absolute inset-2 rounded-3xl border border-yellow-400/20 animate-ring-pulse" style={{ animationDelay: '0.5s' }} />
-              <div className="absolute -inset-4 rounded-3xl border border-primary/15 animate-ring-pulse" style={{ animationDelay: '1s' }} />
+              <div className="absolute inset-4 rounded-2xl border border-primary/30 animate-ring-pulse" />
             </div>
-            <div className="absolute -inset-16 bg-gradient-to-r from-primary/30 via-yellow-400/20 to-primary/30 rounded-[40px] blur-3xl animate-mega-pulse pointer-events-none" />
+            <div className="absolute -inset-8 bg-primary/15 rounded-3xl blur-2xl animate-mega-pulse pointer-events-none" />
             <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,40%,22%)] !via-[hsl(145,45%,16%)] !to-[hsl(145,50%,12%)] !shadow-[0_6px_0_hsl(145_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(145_80%_42%/0.4),0_0_80px_hsl(145_80%_42%/0.2)] animate-mega-pulse">
               <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
                 <span className="uppercase font-black text-base text-orange-400 tracking-wider">⚡ Quero transformar ⚡</span>
