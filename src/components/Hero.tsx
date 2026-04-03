@@ -92,12 +92,7 @@ const Hero = () => {
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
             transition={{ duration: 1.2, delay: 1, type: "spring", stiffness: 60, damping: 10 }}
           >
-            {/* Background glow behind text */}
-            <motion.span
-              className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl"
-              animate={{ opacity: [0.2, 0.5, 0.2], scale: [0.95, 1.05, 0.95] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            />
+            <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl animate-pulse" />
             <span className="relative text-primary drop-shadow-[0_0_30px_hsl(145_80%_42%/0.6)]">
               <AnimatedText 
                 text="A KRYA constrói tudo" 
@@ -105,12 +100,7 @@ const Hero = () => {
                 delay={0.8}
               />
             </span>
-            {/* Pulsing underline */}
-            <motion.span
-              className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent"
-              animate={{ opacity: [0, 1, 0], scaleX: [0.3, 1, 0.3] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            />
+            <div className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse" />
           </motion.span>
           <br />
 
