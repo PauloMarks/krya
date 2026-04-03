@@ -22,6 +22,7 @@ import { Link } from "react-router-dom";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion, AnimatePresence } from "framer-motion";
+import RayBorder from "@/components/ui/ray-border";
 import { servicesData, type PricingPlan } from "@/data/servicesData";
 
 
