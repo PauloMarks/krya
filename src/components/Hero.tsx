@@ -101,7 +101,7 @@ const Hero = () => {
                 delay={0.8}
               />
             </span>
-            <div className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse" />
+            <div className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent" />
           </motion.span>
           <br />
 
