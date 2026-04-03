@@ -429,7 +429,8 @@ const servicesData: ServiceCategory[] = [
       name: "Thiago A.",
       role: "Fundador de plataforma de gestão para academias",
       text: "A KRYA entregou em 45 dias o que outras empresas orçaram para 6 meses. Hoje tenho 87 academias pagando R$ 149/mês na plataforma.",
-      result: "R$ 12.963/mês em receita recorrente"
+      result: "R$ 12.963/mês em receita recorrente",
+      photo: testimonialThiago
     },
     roiJustification: "Um SaaS de R$ 3.000 com 50 assinantes a R$ 99/mês gera R$ 4.950/mês de receita recorrente. Payback em menos de 1 mês com crescimento exponencial.",
     roiMetric: "Receita recorrente de R$ 4.950/mês",
