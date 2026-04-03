@@ -24,7 +24,7 @@ const Hero = () => {
 
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
-      <div className="relative z-10 section-container text-center py-20 overflow-hidden">
+      <div className="relative z-10 section-container text-center py-12 sm:py-20 overflow-hidden">
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
           className="mb-8"
