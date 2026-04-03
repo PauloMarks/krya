@@ -41,29 +41,15 @@ const Footer = () => {
               Nossos Serviços
             </h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              {[
-                "Landing Pages",
-                "Sites Institucionais",
-                "Inteligência Artificial",
-                "Apps Mobile",
-                "Lojas Virtuais",
-                "SaaS (PRD)",
-                "Dashboards",
-                "Vídeos Promocionais",
-              ].map((item, index) => (
-                <li key={item}>
-                  <a
-                    href="#servicos"
+              {servicesData.map((service) => (
+                <li key={service.slug}>
+                  <Link
+                    to={`/servicos/${service.slug}`}
                     className="hover:text-primary transition-colors flex items-center gap-1.5"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      window.dispatchEvent(new CustomEvent("select-service", { detail: index }));
-                      document.getElementById("servicos")?.scrollIntoView({ behavior: "smooth" });
-                    }}
                   >
                     <span className="w-1 h-1 rounded-full bg-primary/50" />
-                    {item}
-                  </a>
+                    {service.name}
+                  </Link>
                 </li>
               ))}
             </ul>
