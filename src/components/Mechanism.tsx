@@ -34,7 +34,7 @@ const Mechanism = () => {
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O Mecanismo Único
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
             <AnimatedText text="Sistema KRYA" animation="glitch" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text=" 360°" animation="neon" triggerOnScroll delay={0.3} />
