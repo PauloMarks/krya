@@ -61,7 +61,7 @@ const Story = () => {
               <span className="text-gradient"> já passou por isso.</span>
             </h2>
             
-            <div className="space-y-6 text-lg text-muted-foreground">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-lg text-muted-foreground">
               <motion.p
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}

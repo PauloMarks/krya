@@ -49,7 +49,7 @@ const Testimonials = () => {
           {testimonials.map((testimonial, index) => (
             <StaggerItem key={index} variant="blur">
               <motion.div 
-                className="group p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic"
+                className="group p-5 sm:p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic"
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
               >
                 <motion.div

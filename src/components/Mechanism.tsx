@@ -123,7 +123,7 @@ const Mechanism = () => {
 
         <ScrollReveal delay={0.4}>
           <motion.div 
-            className="mt-16 p-8 rounded-2xl bg-primary text-primary-foreground text-center relative overflow-hidden"
+            className="mt-8 sm:mt-16 p-4 sm:p-8 rounded-2xl bg-primary text-primary-foreground text-center relative overflow-hidden"
             animate={{ 
               boxShadow: [
                 "0 0 30px hsl(145 80% 42% / 0.3)",

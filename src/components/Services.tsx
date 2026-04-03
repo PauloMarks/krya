@@ -324,7 +324,7 @@ const Services = () => {
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             // Serviços
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
             <AnimatedText text="Soluções " animation="cyber" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text="sob medida" animation="neon" triggerOnScroll delay={0.3} />

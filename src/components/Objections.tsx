@@ -36,7 +36,7 @@ const Objections = () => {
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Quebra de Objeções
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
             <AnimatedText text="Suas dúvidas," animation="cyber" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text=" resolvidas." animation="neon" triggerOnScroll delay={0.3} />

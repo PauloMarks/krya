@@ -44,7 +44,7 @@ const Guarantee = () => {
               Garantia
             </span>
             
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
               Garantia KRYA
               <span className="text-gradient"> de Qualidade</span>
             </h2>
