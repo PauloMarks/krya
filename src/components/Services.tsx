@@ -1,4 +1,12 @@
 import { useState, useMemo, useRef, useEffect } from "react";
+import testimonialCarlos from "@/assets/testimonial-carlos.jpg";
+import testimonialAna from "@/assets/testimonial-ana.jpg";
+import testimonialRoberto from "@/assets/testimonial-roberto.jpg";
+import testimonialMarcos from "@/assets/testimonial-marcos.jpg";
+import testimonialFernanda from "@/assets/testimonial-fernanda.jpg";
+import testimonialThiago from "@/assets/testimonial-thiago.jpg";
+import testimonialLuciana from "@/assets/testimonial-luciana.jpg";
+import testimonialJuliana from "@/assets/testimonial-juliana.jpg";
 import { 
   Globe, 
   Smartphone, 
@@ -40,6 +48,7 @@ interface Testimonial {
   role: string;
   text: string;
   result: string;
+  photo: string;
 }
 
 interface PricingPlan {
@@ -95,7 +104,8 @@ const servicesData: ServiceCategory[] = [
       name: "Carlos M.",
       role: "Dono de clínica odontológica",
       text: "Antes da landing page, eu gastava R$ 2.000 em anúncios e recebia 10 leads. Agora, com o mesmo investimento, recebo 45 leads qualificados por mês.",
-      result: "+350% em leads qualificados"
+      result: "+350% em leads qualificados",
+      photo: testimonialCarlos
     },
     roiJustification: "Uma landing page de R$ 350 que gera 50 leads/mês a R$ 7 cada — enquanto a média do mercado é R$ 25 por lead. O investimento se paga na primeira semana.",
     roiMetric: "ROI de 5x no primeiro mês",
@@ -159,7 +169,8 @@ const servicesData: ServiceCategory[] = [
       name: "Ana Paula R.",
       role: "Advogada tributarista",
       text: "Desde que lancei o site, recebo em média 8 consultas orgânicas por semana sem gastar nada em anúncios. Minha autoridade na área aumentou significativamente.",
-      result: "+32 consultas orgânicas/mês"
+      result: "+32 consultas orgânicas/mês",
+      photo: testimonialAna
     },
     roiJustification: "Um site de R$ 600 que aparece no Google e gera 30+ contatos orgânicos por mês substitui R$ 1.500/mês em anúncios. Payback em menos de 15 dias.",
     roiMetric: "Economia de R$ 18.000/ano em ads",
@@ -223,7 +234,8 @@ const servicesData: ServiceCategory[] = [
       name: "Roberto S.",
       role: "Dono de e-commerce de moda",
       text: "O chatbot responde 85% das dúvidas sozinho. Minha equipe de atendimento reduziu de 3 pessoas para 1, e as vendas noturnas aumentaram 40%.",
-      result: "Economia de R$ 5.000/mês em equipe"
+      result: "Economia de R$ 5.000/mês em equipe",
+      photo: testimonialRoberto
     },
     roiJustification: "Um chatbot de R$ 800 substitui um atendente que custaria R$ 2.500+/mês em salário + encargos, com disponibilidade 24/7 e zero faltas.",
     roiMetric: "Economia de R$ 30.000/ano",
@@ -287,7 +299,8 @@ const servicesData: ServiceCategory[] = [
       name: "Marcos L.",
       role: "Fundador de app de delivery regional",
       text: "O app da KRYA nos ajudou a sair do zero para 3.200 usuários ativos em 4 meses. A qualidade é idêntica a apps de empresas grandes.",
-      result: "3.200 usuários ativos em 4 meses"
+      result: "3.200 usuários ativos em 4 meses",
+      photo: testimonialMarcos
     },
     roiJustification: "Um app de R$ 2.000 que gera recorrência mensal com 200 usuários a R$ 29/mês = R$ 5.800/mês. Payback em menos de 1 mês.",
     roiMetric: "Receita recorrente de R$ 5.800/mês",
@@ -351,7 +364,8 @@ const servicesData: ServiceCategory[] = [
       name: "Fernanda C.",
       role: "Dona de loja de cosméticos naturais",
       text: "Saí do Instagram para uma loja profissional e meu faturamento triplicou em 2 meses. O checkout por Pix aumentou a conversão absurdamente.",
-      result: "Faturamento 3x maior em 60 dias"
+      result: "Faturamento 3x maior em 60 dias",
+      photo: testimonialFernanda
     },
     roiJustification: "Uma loja de R$ 900 que fatura R$ 5k/mês sem pagar comissões de marketplace (15-20%). Economia de R$ 750 a R$ 1.000/mês só em comissões.",
     roiMetric: "ROI de 5x no primeiro mês",
@@ -415,7 +429,8 @@ const servicesData: ServiceCategory[] = [
       name: "Thiago A.",
       role: "Fundador de plataforma de gestão para academias",
       text: "A KRYA entregou em 45 dias o que outras empresas orçaram para 6 meses. Hoje tenho 87 academias pagando R$ 149/mês na plataforma.",
-      result: "R$ 12.963/mês em receita recorrente"
+      result: "R$ 12.963/mês em receita recorrente",
+      photo: testimonialThiago
     },
     roiJustification: "Um SaaS de R$ 3.000 com 50 assinantes a R$ 99/mês gera R$ 4.950/mês de receita recorrente. Payback em menos de 1 mês com crescimento exponencial.",
     roiMetric: "Receita recorrente de R$ 4.950/mês",
@@ -479,7 +494,8 @@ const servicesData: ServiceCategory[] = [
       name: "Luciana P.",
       role: "Diretora comercial de distribuidora",
       text: "Antes eu levava 2 horas montando relatórios no Excel. Agora abro o dashboard e tenho tudo em 10 segundos. Já evitamos 3 decisões erradas que custariam R$ 50k+.",
-      result: "R$ 150k+ economizados em decisões"
+      result: "R$ 150k+ economizados em decisões",
+      photo: testimonialLuciana
     },
     roiJustification: "Um dashboard de R$ 1.000 que evita uma única decisão errada de R$ 10.000 já se paga 10x. A visibilidade em tempo real é impossível de precificar.",
     roiMetric: "ROI de 10x na primeira decisão evitada",
@@ -543,7 +559,8 @@ const servicesData: ServiceCategory[] = [
       name: "Juliana K.",
       role: "Infoprodutora digital",
       text: "O vídeo de vendas que a KRYA criou aumentou a conversão da minha página de 2% para 5.8%. Em um mês, o faturamento do lançamento dobrou.",
-      result: "+190% na taxa de conversão"
+      result: "+190% na taxa de conversão",
+      photo: testimonialJuliana
     },
     roiJustification: "Um vídeo de R$ 300 usado em anúncios pode gerar 10.000+ visualizações e centenas de leads a R$ 3 cada — enquanto criativos estáticos custam R$ 15+ por lead.",
     roiMetric: "CPA 5x menor com vídeo vs imagem",
@@ -813,9 +830,19 @@ const Services = () => {
                 "{currentService.testimonial.text}"
               </p>
               <div className="flex items-center justify-between flex-wrap gap-3">
-                <div>
-                  <p className="text-foreground text-sm font-semibold">{currentService.testimonial.name}</p>
-                  <p className="text-muted-foreground text-xs">{currentService.testimonial.role}</p>
+                <div className="flex items-center gap-3">
+                  <img
+                    src={currentService.testimonial.photo}
+                    alt={currentService.testimonial.name}
+                    className="w-12 h-12 rounded-full object-cover border-2 border-primary/30"
+                    loading="lazy"
+                    width={48}
+                    height={48}
+                  />
+                  <div>
+                    <p className="text-foreground text-sm font-semibold">{currentService.testimonial.name}</p>
+                    <p className="text-muted-foreground text-xs">{currentService.testimonial.role}</p>
+                  </div>
                 </div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/15 text-primary text-xs font-bold">
                   <TrendingUp className="w-3 h-3" />
