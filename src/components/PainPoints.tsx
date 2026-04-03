@@ -42,7 +42,7 @@ const PainPoints = () => {
               <AnimatedText text=" porque não tem estrutura." animation="matrix" triggerOnScroll delay={0.5} />
             </span>
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-sm sm:text-lg text-muted-foreground">
             Sem site profissional, sem página de venda convincente, sem vídeo chamativo, sem sistema funcionando. E quando tenta resolver isso?
           </p>
         </ScrollReveal>
