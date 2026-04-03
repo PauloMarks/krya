@@ -51,7 +51,7 @@ const Story = () => {
       />
 
       <div className="section-container relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-16 items-center">
           <ScrollReveal variant="slideLeft">
             <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
               Nossa História
