@@ -1,4 +1,5 @@
 import kryaLogo from "@/assets/krya-logo.png";
+import { MessageCircle } from "lucide-react";
 
 const Footer = () => {
   return (
