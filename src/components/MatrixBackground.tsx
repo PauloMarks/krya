@@ -40,7 +40,7 @@ const MatrixBackground = () => {
       animationRef.current = requestAnimationFrame(draw);
 
       const delta = timestamp - lastTime;
-      if (delta < interval) return;
+      if (delta < frameInterval) return;
       lastTime = timestamp - (delta % interval);
 
       ctx.fillStyle = "rgba(10, 20, 12, 0.08)";
