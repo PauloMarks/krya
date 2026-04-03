@@ -36,7 +36,7 @@ const PainPoints = () => {
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O diagnóstico da dor
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
             <AnimatedText text="A verdade: você perde dinheiro" animation="scan" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text=" porque não tem estrutura." animation="matrix" triggerOnScroll delay={0.5} />
