@@ -2,6 +2,9 @@ import { Star, Quote } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
+import marcosImg from "@/assets/testimonial-marcos.jpg";
+import anaImg from "@/assets/testimonial-ana.jpg";
+import danielImg from "@/assets/testimonial-daniel.jpg";
 
 const Testimonials = () => {
   const testimonials = [
@@ -9,19 +12,19 @@ const Testimonials = () => {
       name: "Marcos L.",
       role: "Dono de e-commerce",
       content: "Com a KRYA parei de perder dinheiro. Me entregaram loja, landing page e vídeo de anúncio em uma semana. Vendi mais em 10 dias do que nos 3 meses anteriores.",
-      avatar: "M",
+      photo: marcosImg,
     },
     {
       name: "Ana Ribeiro",
       role: "Coach",
       content: "Meu site parecia amador. Hoje parece que sou uma empresa com 20 funcionários. Meus alunos elogiam direto.",
-      avatar: "A",
+      photo: anaImg,
     },
     {
       name: "Daniel M.",
       role: "Criador de apps",
       content: "Eu não conseguia tirar minha ideia do papel. A KRYA criou o PRD, o app, o site e o dashboard. Tudo funcionando.",
-      avatar: "D",
+      photo: danielImg,
     },
   ];
 
@@ -78,7 +81,7 @@ const Testimonials = () => {
 
                 <div className="flex items-center gap-4">
                   <motion.div 
-                    className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg"
+                    className="w-14 h-14 rounded-full overflow-hidden border-2 border-primary/30 shrink-0"
                     animate={{ 
                       boxShadow: [
                         "0 0 10px hsl(145 80% 42% / 0.3)",
@@ -88,7 +91,14 @@ const Testimonials = () => {
                     }}
                     transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
                   >
-                    {testimonial.avatar}
+                    <img 
+                      src={testimonial.photo} 
+                      alt={testimonial.name}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                      width={512}
+                      height={512}
+                    />
                   </motion.div>
                   <div>
                     <p className="font-semibold">{testimonial.name}</p>
