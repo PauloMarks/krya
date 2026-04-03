@@ -48,6 +48,7 @@ interface Testimonial {
   role: string;
   text: string;
   result: string;
+  photo: string;
 }
 
 interface PricingPlan {
