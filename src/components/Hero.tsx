@@ -34,7 +34,7 @@ const Hero = () => {
           transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
         >
           <div className="relative inline-block">
-            <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl animate-pulse" />
+            <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl" />
             <img 
               src={kryaLogo} 
               alt="KRYA - Soluções de publicidade com IA" 
