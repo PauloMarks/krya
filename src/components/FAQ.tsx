@@ -32,9 +32,10 @@ const FAQ = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-gradient-hero">
+    <section className="py-20 sm:py-32 bg-gradient-hero relative">
+      <div className="absolute top-0 left-0 right-0 neon-line" />
+
       <div className="section-container">
-        {/* Section header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             FAQ
@@ -47,7 +48,6 @@ const FAQ = () => {
           </h2>
         </ScrollReveal>
 
-        {/* FAQ Accordion */}
         <ScrollReveal delay={0.2}>
           <div className="max-w-3xl mx-auto">
             <Accordion type="single" collapsible className="space-y-4">
@@ -55,7 +55,7 @@ const FAQ = () => {
                 <AccordionItem
                   key={index}
                   value={`item-${index}`}
-                  className="bg-card/50 border border-border rounded-2xl px-6 data-[state=open]:border-primary/30"
+                  className="bg-card/50 border border-border rounded-2xl px-6 data-[state=open]:border-primary/30 data-[state=open]:glow-border"
                 >
                   <AccordionTrigger className="text-left font-heading font-semibold hover:text-primary hover:no-underline py-6">
                     {faq.question}

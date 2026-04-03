@@ -3,11 +3,13 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const Guarantee = () => {
   return (
-    <section className="py-20 sm:py-32 bg-background">
+    <section className="py-20 sm:py-32 bg-background relative">
+      <div className="absolute top-0 left-0 right-0 neon-line" />
+
       <div className="section-container">
         <ScrollReveal variant="scale">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-8 glow-primary">
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/10 mb-8 glow-border-intense border border-primary/30">
               <ShieldCheck className="w-10 h-10 text-primary" />
             </div>
 

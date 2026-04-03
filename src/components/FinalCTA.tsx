@@ -5,10 +5,12 @@ import AnimatedText from "./AnimatedText";
 
 const FinalCTA = () => {
   return (
-    <section className="py-20 sm:py-32 bg-background relative overflow-hidden">
+    <section id="contato" className="py-20 sm:py-32 bg-background relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 neon-line" />
+
       {/* Background effects */}
       <div className="absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl" />
       </div>
 
       <div className="section-container relative z-10">

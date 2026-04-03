@@ -2,25 +2,31 @@ import kryaLogo from "@/assets/krya-logo.png";
 
 const Footer = () => {
   return (
-    <footer className="py-12 bg-card border-t border-primary/20 relative overflow-hidden">
-      {/* Futuristic accent line */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+    <footer className="py-12 bg-card border-t border-primary/20 relative overflow-hidden mb-16">
+      {/* Neon line */}
+      <div className="absolute top-0 left-0 right-0 neon-line" />
       
       <div className="section-container">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+        <div className="flex flex-col items-center gap-6">
           {/* Logo */}
           <img 
             src={kryaLogo} 
             alt="KRYA" 
-            className="h-16 w-auto transition-transform duration-300 hover:scale-110 cursor-pointer"
+            className="h-16 w-auto transition-transform duration-300 hover:scale-110 cursor-pointer drop-shadow-[0_0_15px_hsl(145_80%_42%/0.15)]"
           />
 
-          {/* Copyright */}
-          <p className="text-sm text-muted-foreground text-center">
-            © {new Date().getFullYear()} KRYA Agência de Desenvolvimento de Sistemas. Todos os direitos reservados.
+          {/* Description */}
+          <p className="text-sm text-muted-foreground text-center max-w-md">
+            Agência de desenvolvimento web focada em resultados e design premium.
           </p>
 
-          {/* Links */}
+          {/* Navigation dots */}
+          <div className="flex gap-2">
+            <div className="w-2 h-2 rounded-full bg-primary" />
+            <div className="w-2 h-2 rounded-full bg-primary/40" />
+          </div>
+
+          {/* Navigation links */}
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
             <a 
               href="https://contate.me/arkdiitall" 
@@ -37,6 +43,11 @@ const Footer = () => {
               Privacidade
             </a>
           </div>
+
+          {/* Copyright */}
+          <p className="text-xs text-muted-foreground/60 text-center">
+            © {new Date().getFullYear()} KRYA Agência de Desenvolvimento de Sistemas. Todos os direitos reservados.
+          </p>
         </div>
       </div>
     </footer>
