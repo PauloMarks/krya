@@ -1,21 +1,5 @@
 import { useState, useMemo, useRef, useEffect } from "react";
-import testimonialCarlos from "@/assets/testimonial-carlos.jpg";
-import testimonialAna from "@/assets/testimonial-ana.jpg";
-import testimonialRoberto from "@/assets/testimonial-roberto.jpg";
-import testimonialMarcos from "@/assets/testimonial-marcos.jpg";
-import testimonialFernanda from "@/assets/testimonial-fernanda.jpg";
-import testimonialThiago from "@/assets/testimonial-thiago.jpg";
-import testimonialLuciana from "@/assets/testimonial-luciana.jpg";
-import testimonialJuliana from "@/assets/testimonial-juliana.jpg";
 import { 
-  Globe, 
-  Smartphone, 
-  ShoppingCart, 
-  LayoutDashboard, 
-  Video, 
-  Bot,
-  FileCode2,
-  Target,
   Search,
   Check,
   ChevronLeft,
@@ -31,48 +15,14 @@ import {
   ArrowRight,
   Quote,
   Shield,
-  DollarSign
+  DollarSign,
+  ExternalLink,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion, AnimatePresence } from "framer-motion";
-
-interface ServiceModule {
-  title: string;
-  scope: string;
-  deliverables: string[];
-}
-
-interface Testimonial {
-  name: string;
-  role: string;
-  text: string;
-  result: string;
-  photo: string;
-}
-
-interface PricingPlan {
-  name: string;
-  price: string;
-  features: string[];
-  popular?: boolean;
-}
-
-interface ServiceCategory {
-  icon: React.ElementType;
-  name: string;
-  tagline: string;
-  benefit: string;
-  audience: string;
-  results: string;
-  modules: ServiceModule[];
-  deadline: string;
-  testimonial: Testimonial;
-  roiJustification: string;
-  roiMetric: string;
-  guarantee: string;
-  plans: PricingPlan[];
-}
+import { servicesData, type PricingPlan } from "@/data/servicesData";
 
 const servicesData: ServiceCategory[] = [
   {
