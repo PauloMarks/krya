@@ -48,9 +48,17 @@ const Footer = () => {
                 "SaaS (PRD)",
                 "Dashboards",
                 "Vídeos Promocionais",
-              ].map((item) => (
+              ].map((item, index) => (
                 <li key={item}>
-                  <a href="#servicos" className="hover:text-primary transition-colors flex items-center gap-1.5">
+                  <a
+                    href="#servicos"
+                    className="hover:text-primary transition-colors flex items-center gap-1.5"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      window.dispatchEvent(new CustomEvent("select-service", { detail: index }));
+                      document.getElementById("servicos")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                  >
                     <span className="w-1 h-1 rounded-full bg-primary/50" />
                     {item}
                   </a>
