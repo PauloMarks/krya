@@ -1,0 +1,109 @@
+import { useEffect, useRef, useState } from "react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import AnimatedText from "./AnimatedText";
+import { motion } from "framer-motion";
+
+function useCountUp(target: number, duration = 2000, trigger = false) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!trigger) return;
+    const start = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(eased * target));
+      if (progress < 1) {
+        ref.current = requestAnimationFrame(step);
+      }
+    };
+    ref.current = requestAnimationFrame(step);
+    return () => { if (ref.current) cancelAnimationFrame(ref.current); };
+  }, [target, duration, trigger]);
+
+  return count;
+}
+
+const statsData = [
+  { value: 5, suffix: "+", label: "Anos no mercado", sublabel: "de experiência" },
+  { value: 200, suffix: "+", label: "Projetos entregues", sublabel: "com qualidade" },
+  { value: 150, suffix: "+", label: "Clientes satisfeitos", sublabel: "em todo Brasil" },
+  { value: 5000, suffix: "+", label: "Xícaras de café", sublabel: "e contando..." },
+];
+
+function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number }) {
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const count = useCountUp(stat.value, 2000, visible);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <motion.div
+      ref={ref}
+      className="text-center p-6 sm:p-8"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.15, duration: 0.5 }}
+    >
+      <div className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl text-primary mb-2">
+        <span className="text-muted-foreground text-2xl sm:text-3xl mr-1">+</span>
+        {count.toLocaleString("pt-BR")}
+      </div>
+      <p className="font-heading font-semibold text-foreground text-sm sm:text-base">{stat.label}</p>
+      <p className="text-xs sm:text-sm text-muted-foreground">{stat.sublabel}</p>
+    </motion.div>
+  );
+}
+
+const Stats = () => {
+  return (
+    <section className="py-12 sm:py-20 md:py-28 bg-background relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
+      
+      <motion.div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 rounded-full blur-3xl"
+        animate={{ opacity: [0.2, 0.4, 0.2] }}
+        transition={{ duration: 5, repeat: Infinity }}
+      />
+
+      <div className="section-container relative z-10">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
+            Confira Nossos Números
+          </span>
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold">
+            <AnimatedText text="Expertise para impulsionar" animation="cyber" triggerOnScroll />
+            <span className="text-gradient">
+              <AnimatedText text=" seus resultados" animation="neon" triggerOnScroll delay={0.3} />
+            </span>
+          </h2>
+        </ScrollReveal>
+
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
+          {statsData.map((stat, index) => (
+            <div
+              key={index}
+              className="rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all"
+            >
+              <StatCard stat={stat} index={index} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Stats;
