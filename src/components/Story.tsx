@@ -56,7 +56,7 @@ const Story = () => {
             <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
               Nossa História
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-8">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-6 sm:mb-8">
               Todo empreendedor
               <span className="text-gradient"> já passou por isso.</span>
             </h2>
