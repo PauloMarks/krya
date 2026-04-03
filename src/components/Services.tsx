@@ -468,16 +468,7 @@ function PricingCard({
         ))}
       </div>
 
-      <div className="relative rounded-xl p-[2px] overflow-hidden">
-        {/* Animated rotating ray */}
-        <div className="absolute inset-0 rounded-xl">
-          <div
-            className="absolute inset-[-50%] animate-[spin_3s_linear_infinite]"
-            style={{
-              background: `conic-gradient(from 0deg, transparent 0%, transparent 60%, hsl(var(--primary)) 75%, hsl(var(--primary) / 0.8) 80%, transparent 95%, transparent 100%)`,
-            }}
-          />
-        </div>
+      <RayBorder rounded="rounded-xl">
         <a
           href={whatsappLink(serviceName, plan.name)}
           target="_blank"
@@ -492,7 +483,7 @@ function PricingCard({
           Contratar Agora
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </a>
-      </div>
+      </RayBorder>
     </motion.div>
   );
 }
