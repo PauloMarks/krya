@@ -20,7 +20,10 @@ import {
   Star,
   Zap,
   Package,
-  ArrowRight
+  ArrowRight,
+  Quote,
+  Shield,
+  DollarSign
 } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
@@ -29,6 +32,14 @@ import { motion, AnimatePresence } from "framer-motion";
 interface ServiceModule {
   title: string;
   scope: string;
+  deliverables: string[];
+}
+
+interface Testimonial {
+  name: string;
+  role: string;
+  text: string;
+  result: string;
 }
 
 interface PricingPlan {
@@ -41,13 +52,16 @@ interface PricingPlan {
 interface ServiceCategory {
   icon: React.ElementType;
   name: string;
+  tagline: string;
   benefit: string;
   audience: string;
   results: string;
   modules: ServiceModule[];
   deadline: string;
-  socialProof: string;
+  testimonial: Testimonial;
   roiJustification: string;
+  roiMetric: string;
+  guarantee: string;
   plans: PricingPlan[];
 }
 
@@ -55,40 +69,63 @@ const servicesData: ServiceCategory[] = [
   {
     icon: Target,
     name: "Landing Pages",
-    benefit: "Conversão máxima com páginas que vendem enquanto você dorme",
-    audience: "Empreendedores, infoprodutores e negócios locais que precisam captar leads ou vender online rapidamente",
-    results: "Aumento médio de 40% na taxa de conversão e redução de 60% no custo por lead em campanhas pagas",
+    tagline: "Páginas que convertem visitantes em clientes — no piloto automático",
+    benefit: "Cada elemento da página é projetado com uma única missão: fazer o visitante tomar ação. Copy persuasiva, design focado e funil otimizado.",
+    audience: "Empreendedores digitais, infoprodutores, clínicas, escritórios e negócios locais que investem em tráfego pago e precisam maximizar cada centavo gasto em anúncios.",
+    results: "Aumento médio de 40% na taxa de conversão, redução de 60% no custo por lead e ROI positivo já na primeira semana de campanha ativa.",
     modules: [
-      { title: "Estratégia & Copy", scope: "Pesquisa de público, copywriting persuasivo, estrutura de conversão e mapa de calor" },
-      { title: "Design & Desenvolvimento", scope: "Layout responsivo, animações, formulários inteligentes e integração com WhatsApp" },
-      { title: "Otimização & Entrega", scope: "Testes A/B, SEO on-page, velocidade de carregamento e pixel de rastreamento" },
+      { 
+        title: "Estratégia & Copywriting", 
+        scope: "Mapeamento completo do público-alvo, pesquisa de concorrentes, criação de headline magnética, body copy persuasiva com gatilhos mentais e estrutura de funil AIDA.",
+        deliverables: ["Documento de estratégia", "Copy completa da página", "Mapa de calor referência"]
+      },
+      { 
+        title: "Design & Desenvolvimento", 
+        scope: "Layout responsivo mobile-first, seções de prova social, formulários inteligentes com validação, botão flutuante WhatsApp, animações de scroll e carregamento otimizado (<2s).",
+        deliverables: ["Página publicada", "Versão mobile otimizada", "Integração WhatsApp"]
+      },
+      { 
+        title: "Otimização & Rastreamento", 
+        scope: "Instalação de pixel Facebook/Google, configuração de eventos de conversão, meta tags SEO, teste de velocidade PageSpeed 90+, e relatório de performance inicial.",
+        deliverables: ["Pixels instalados", "SEO on-page", "Relatório PageSpeed"]
+      },
     ],
     deadline: "5 a 10 dias úteis",
-    socialProof: "Mais de 300 landing pages entregues com taxa média de conversão de 12%",
-    roiJustification: "Uma landing page de R$ 350 que gera 50 leads/mês a R$ 7 cada — o investimento se paga na primeira semana",
+    testimonial: {
+      name: "Carlos M.",
+      role: "Dono de clínica odontológica",
+      text: "Antes da landing page, eu gastava R$ 2.000 em anúncios e recebia 10 leads. Agora, com o mesmo investimento, recebo 45 leads qualificados por mês.",
+      result: "+350% em leads qualificados"
+    },
+    roiJustification: "Uma landing page de R$ 350 que gera 50 leads/mês a R$ 7 cada — enquanto a média do mercado é R$ 25 por lead. O investimento se paga na primeira semana.",
+    roiMetric: "ROI de 5x no primeiro mês",
+    guarantee: "Ajustes ilimitados nos primeiros 15 dias até sua aprovação total",
     plans: [
       {
-        name: "Básico",
+        name: "Essencial",
         price: "R$ 350",
         features: [
-          "Página simples e objetiva",
-          "Botões de redes sociais",
-          "Apresentação de serviços",
-          "Redirecionamento para WhatsApp",
+          "Página de alta conversão",
+          "Copy persuasiva profissional",
+          "Botão WhatsApp integrado",
           "Design responsivo",
-          "Domínio incluso",
+          "Pixel de rastreamento",
+          "Domínio incluso por 1 ano",
+          "Entrega em 5 dias úteis",
         ],
       },
       {
-        name: "Profissional",
+        name: "Performance",
         price: "R$ 500",
         popular: true,
         features: [
-          "Tudo do plano Básico",
-          "Estrutura avançada de conversão",
-          "Vídeos e imagens integrados",
-          "Seções completas com copy",
-          "Layout premium elaborado",
+          "Tudo do plano Essencial",
+          "Estrutura avançada multi-seção",
+          "Vídeo e galeria integrados",
+          "Formulário com automação",
+          "SEO avançado + Schema",
+          "Teste A/B configurado",
+          "Suporte 30 dias pós-entrega",
         ],
       },
     ],
@@ -96,40 +133,63 @@ const servicesData: ServiceCategory[] = [
   {
     icon: Globe,
     name: "Sites Institucionais",
-    benefit: "Autoridade digital que transforma visitantes em clientes fiéis",
-    audience: "Empresas, escritórios, clínicas e profissionais liberais que precisam de presença online profissional",
-    results: "Aumento de até 70% na credibilidade percebida e 3x mais contatos orgânicos via Google",
+    tagline: "Sua empresa com presença profissional que gera autoridade e vendas",
+    benefit: "Um site institucional que não é apenas um cartão de visitas digital, mas uma máquina de credibilidade que trabalha 24h para converter visitantes em oportunidades de negócio.",
+    audience: "Empresas consolidadas, escritórios de advocacia, clínicas médicas, consultorias, indústrias e profissionais liberais que precisam transmitir confiança e profissionalismo online.",
+    results: "Aumento de 70% na credibilidade percebida, 3x mais contatos orgânicos via Google e redução de 40% na dependência de tráfego pago.",
     modules: [
-      { title: "Planejamento & Arquitetura", scope: "Definição de páginas, estrutura de navegação, wireframes e conteúdo institucional" },
-      { title: "Design & Programação", scope: "Layout exclusivo, responsividade total, painel admin e integração com Google Analytics" },
-      { title: "SEO & Performance", scope: "Otimização para buscadores, velocidade, meta tags, sitemap e indexação no Google" },
+      { 
+        title: "Arquitetura & Conteúdo", 
+        scope: "Definição da árvore de páginas, wireframes navegáveis, redação institucional otimizada para SEO, organização de portfólio/serviços e estrutura de blog.",
+        deliverables: ["Wireframe aprovado", "Textos institucionais", "Estrutura de navegação"]
+      },
+      { 
+        title: "Design & Programação", 
+        scope: "Layout exclusivo alinhado à identidade visual, responsividade total, painel administrativo intuitivo, integração Google Analytics 4, formulários de contato e mapa interativo.",
+        deliverables: ["Site publicado", "Painel admin", "Google Analytics configurado"]
+      },
+      { 
+        title: "SEO & Performance", 
+        scope: "Otimização técnica completa (meta tags, sitemap XML, robots.txt, schema markup), compressão de imagens, cache configurado, indexação no Google Search Console e relatório inicial de posicionamento.",
+        deliverables: ["SEO técnico completo", "Search Console ativo", "Relatório de posição"]
+      },
     ],
     deadline: "10 a 20 dias úteis",
-    socialProof: "Mais de 500 sites institucionais criados para empresas em todo o Brasil",
-    roiJustification: "Um site de R$ 600 que aparece no Google e gera 30+ contatos orgânicos por mês elimina a dependência de anúncios",
+    testimonial: {
+      name: "Ana Paula R.",
+      role: "Advogada tributarista",
+      text: "Desde que lancei o site, recebo em média 8 consultas orgânicas por semana sem gastar nada em anúncios. Minha autoridade na área aumentou significativamente.",
+      result: "+32 consultas orgânicas/mês"
+    },
+    roiJustification: "Um site de R$ 600 que aparece no Google e gera 30+ contatos orgânicos por mês substitui R$ 1.500/mês em anúncios. Payback em menos de 15 dias.",
+    roiMetric: "Economia de R$ 18.000/ano em ads",
+    guarantee: "Revisões ilimitadas no design até aprovação + 90 dias de suporte técnico",
     plans: [
       {
-        name: "Básico",
+        name: "Essencial",
         price: "R$ 600",
         features: [
-          "Até 5 páginas",
-          "Design responsivo",
-          "Formulário de contato",
-          "SEO básico",
-          "Domínio incluso",
-          "Hospedagem 1 ano",
+          "Até 5 páginas otimizadas",
+          "Design responsivo exclusivo",
+          "Formulário de contato inteligente",
+          "SEO técnico completo",
+          "Domínio + hospedagem 1 ano",
+          "Google Analytics configurado",
+          "Entrega em 10 dias úteis",
         ],
       },
       {
-        name: "Profissional",
+        name: "Autoridade",
         price: "R$ 1.200",
         popular: true,
         features: [
-          "Tudo do plano Básico",
-          "Até 10 páginas",
-          "Blog integrado",
-          "Painel administrativo",
-          "SEO avançado",
+          "Tudo do plano Essencial",
+          "Até 10 páginas + Blog",
+          "Painel administrativo completo",
+          "SEO avançado + Schema Markup",
+          "Integração redes sociais",
+          "Chat online integrado",
+          "Suporte 90 dias pós-entrega",
         ],
       },
     ],
@@ -137,40 +197,63 @@ const servicesData: ServiceCategory[] = [
   {
     icon: Bot,
     name: "Inteligência Artificial",
-    benefit: "Atendimento 24/7 que nunca tira férias e vende por você",
-    audience: "Negócios com alto volume de atendimento, e-commerces e empresas que querem escalar sem contratar",
-    results: "Redução de 80% no tempo de resposta e aumento de 35% nas vendas com atendimento automatizado",
+    tagline: "Atendimento 24/7 que vende, qualifica e nunca tira férias",
+    benefit: "Um assistente virtual treinado com dados do seu negócio que atende, qualifica leads e fecha vendas automaticamente — enquanto sua equipe foca no que importa.",
+    audience: "E-commerces com alto volume de mensagens, clínicas com agendamento, imobiliárias, SaaS e qualquer negócio que perde vendas por demora no atendimento.",
+    results: "Redução de 80% no tempo de resposta, aumento de 35% nas vendas por atendimento automatizado e economia de R$ 2.500+/mês em folha.",
     modules: [
-      { title: "Mapeamento & Fluxos", scope: "Análise do negócio, criação de fluxos conversacionais e definição de respostas inteligentes" },
-      { title: "Desenvolvimento do Bot", scope: "Programação da IA, treinamento com dados do negócio e integração com WhatsApp/site" },
-      { title: "Testes & Otimização", scope: "Testes com usuários reais, ajustes de linguagem, relatórios e melhoria contínua" },
+      { 
+        title: "Mapeamento & Fluxos", 
+        scope: "Análise completa do processo de vendas/atendimento, criação de árvore de decisão, definição de respostas inteligentes, integração com FAQ existente e mapeamento de objeções comuns.",
+        deliverables: ["Fluxograma do bot", "Base de conhecimento", "Scripts de vendas"]
+      },
+      { 
+        title: "Desenvolvimento & Treinamento", 
+        scope: "Programação da IA conversacional, treinamento com dados reais do negócio, integração com WhatsApp Business API, conexão com CRM/planilha e configuração de horários.",
+        deliverables: ["Bot funcional", "Integração WhatsApp", "Painel de controle"]
+      },
+      { 
+        title: "Testes & Evolução", 
+        scope: "Testes com 50+ cenários reais, ajustes de linguagem e tom, configuração de escalonamento para humano, relatórios semanais de performance e otimização contínua por 30 dias.",
+        deliverables: ["Relatório de testes", "Dashboard de métricas", "Otimização 30 dias"]
+      },
     ],
     deadline: "7 a 15 dias úteis",
-    socialProof: "Chatbots KRYA já geraram mais de 50.000 conversas automatizadas para nossos clientes",
-    roiJustification: "Um chatbot de R$ 800/mês substitui um atendente que custaria R$ 2.500+, com disponibilidade 24/7",
+    testimonial: {
+      name: "Roberto S.",
+      role: "Dono de e-commerce de moda",
+      text: "O chatbot responde 85% das dúvidas sozinho. Minha equipe de atendimento reduziu de 3 pessoas para 1, e as vendas noturnas aumentaram 40%.",
+      result: "Economia de R$ 5.000/mês em equipe"
+    },
+    roiJustification: "Um chatbot de R$ 800 substitui um atendente que custaria R$ 2.500+/mês em salário + encargos, com disponibilidade 24/7 e zero faltas.",
+    roiMetric: "Economia de R$ 30.000/ano",
+    guarantee: "30 dias de otimização contínua inclusos + ajustes ilimitados nos fluxos",
     plans: [
       {
-        name: "Básico",
+        name: "Essencial",
         price: "R$ 800",
         features: [
-          "Chatbot WhatsApp",
-          "Respostas automáticas",
-          "Até 500 mensagens/mês",
-          "Integração básica",
+          "Chatbot WhatsApp inteligente",
+          "Respostas automáticas treinadas",
+          "Até 500 conversas/mês",
+          "Integração com 1 canal",
+          "Painel de métricas",
           "Suporte por email",
-          "Relatórios mensais",
+          "Entrega em 7 dias úteis",
         ],
       },
       {
-        name: "Profissional",
+        name: "Avançado",
         price: "R$ 1.500",
         popular: true,
         features: [
-          "Tudo do plano Básico",
-          "Mensagens ilimitadas",
-          "IA personalizada",
-          "Integração com CRM",
-          "Suporte prioritário",
+          "Tudo do plano Essencial",
+          "Conversas ilimitadas",
+          "IA treinada com seus dados",
+          "Integração CRM + planilha",
+          "Escalonamento para humano",
+          "Relatórios semanais",
+          "Suporte prioritário 90 dias",
         ],
       },
     ],
@@ -178,40 +261,63 @@ const servicesData: ServiceCategory[] = [
   {
     icon: Smartphone,
     name: "Apps Mobile",
-    benefit: "Seu negócio no bolso de cada cliente, gerando fidelização real",
-    audience: "Startups, negócios recorrentes e empresas que querem oferecer experiência mobile premium aos clientes",
-    results: "Aumento de 50% na retenção de clientes e 2x mais engajamento comparado a sites mobile",
+    tagline: "Seu negócio no bolso do cliente — fidelização que gera recorrência",
+    benefit: "Um aplicativo nativo que transforma clientes esporádicos em usuários fiéis, com notificações push que trazem de volta e experiência premium que diferencia sua marca.",
+    audience: "Startups validando MVP, negócios com modelo de assinatura, academias, restaurantes, marketplaces e empresas que precisam de engajamento mobile constante.",
+    results: "Aumento de 50% na retenção, 2x mais engajamento comparado a site mobile e NPS acima de 60 nos primeiros 90 dias.",
     modules: [
-      { title: "UX & Prototipação", scope: "Pesquisa de usuário, wireframes, protótipos interativos e validação do fluxo" },
-      { title: "Desenvolvimento Nativo", scope: "Programação iOS/Android, back-end, notificações push e integração com APIs" },
-      { title: "Publicação & Suporte", scope: "Publicação nas lojas (App Store/Play Store), testes QA e suporte pós-lançamento" },
+      { 
+        title: "UX Research & Prototipação", 
+        scope: "Pesquisa de personas, benchmarking de concorrentes, wireframes de todas as telas, protótipo interativo clicável no Figma e validação com usuários reais antes do desenvolvimento.",
+        deliverables: ["Personas documentadas", "Protótipo Figma", "Relatório de validação"]
+      },
+      { 
+        title: "Desenvolvimento & Backend", 
+        scope: "Programação nativa iOS/Android (React Native), desenvolvimento do backend com API REST, banco de dados, sistema de autenticação, notificações push e integração com APIs externas.",
+        deliverables: ["App funcional", "API documentada", "Sistema de push"]
+      },
+      { 
+        title: "QA, Publicação & Suporte", 
+        scope: "Testes em 15+ dispositivos, correção de bugs, publicação na App Store e Google Play, configuração de analytics, monitoramento de crashes e suporte técnico por 60 dias.",
+        deliverables: ["App publicado nas lojas", "Analytics configurado", "Suporte 60 dias"]
+      },
     ],
     deadline: "30 a 60 dias úteis",
-    socialProof: "Mais de 80 apps publicados com avaliação média de 4.7 estrelas nas lojas",
-    roiJustification: "Um app de R$ 2.000 que gera recorrência mensal se paga em 2-3 meses com fidelização de clientes",
+    testimonial: {
+      name: "Marcos L.",
+      role: "Fundador de app de delivery regional",
+      text: "O app da KRYA nos ajudou a sair do zero para 3.200 usuários ativos em 4 meses. A qualidade é idêntica a apps de empresas grandes.",
+      result: "3.200 usuários ativos em 4 meses"
+    },
+    roiJustification: "Um app de R$ 2.000 que gera recorrência mensal com 200 usuários a R$ 29/mês = R$ 5.800/mês. Payback em menos de 1 mês.",
+    roiMetric: "Receita recorrente de R$ 5.800/mês",
+    guarantee: "60 dias de suporte técnico + publicação garantida nas lojas",
     plans: [
       {
-        name: "Básico",
+        name: "MVP",
         price: "R$ 2.000",
         features: [
           "App para 1 plataforma",
-          "Até 5 telas",
-          "Design moderno",
+          "Até 8 telas essenciais",
+          "Design UI/UX moderno",
           "Notificações push",
+          "Autenticação de usuários",
           "Publicação na loja",
-          "Suporte 30 dias",
+          "Entrega em 30 dias úteis",
         ],
       },
       {
-        name: "Profissional",
+        name: "Completo",
         price: "R$ 4.000",
         popular: true,
         features: [
-          "Tudo do plano Básico",
-          "iOS e Android",
+          "Tudo do plano MVP",
+          "iOS + Android nativos",
           "Telas ilimitadas",
-          "Painel admin",
+          "Painel admin web",
           "Integração com APIs",
+          "Analytics avançado",
+          "Suporte 90 dias",
         ],
       },
     ],
@@ -219,40 +325,63 @@ const servicesData: ServiceCategory[] = [
   {
     icon: ShoppingCart,
     name: "Lojas Virtuais",
-    benefit: "Sua loja vendendo 24h por dia, com checkout profissional e seguro",
-    audience: "Lojistas, marcas próprias e empreendedores que querem migrar para o digital ou escalar vendas online",
-    results: "Faturamento médio de R$ 15k/mês nos primeiros 90 dias com tráfego e loja otimizados",
+    tagline: "Sua loja vendendo 24h por dia com checkout que não perde venda",
+    benefit: "E-commerce profissional com checkout otimizado que reduz abandono de carrinho, integração com todas as formas de pagamento e gestão simplificada de produtos e pedidos.",
+    audience: "Lojistas físicos migrando para o digital, marcas próprias, artesãos, distribuidores e empreendedores que querem escalar vendas online sem depender de marketplace.",
+    results: "Faturamento médio de R$ 15k/mês nos primeiros 90 dias, taxa de conversão 3x superior a marketplaces e margem de lucro 20% maior sem comissões.",
     modules: [
-      { title: "Catálogo & Estrutura", scope: "Cadastro de produtos, categorias, variações, fotos otimizadas e descrições que vendem" },
-      { title: "Loja & Pagamentos", scope: "Design do e-commerce, carrinho, checkout, integração com Pix/cartão e frete automático" },
-      { title: "Marketing & Analytics", scope: "Pixel de rastreamento, remarketing, cupons, relatórios de vendas e painel de gestão" },
+      { 
+        title: "Catálogo & Estratégia Comercial", 
+        scope: "Cadastro profissional de produtos com fotos otimizadas, descrições que vendem (SEO), categorização inteligente, definição de preços competitivos e estratégia de frete.",
+        deliverables: ["Catálogo completo", "Fotos otimizadas", "Estratégia de preços"]
+      },
+      { 
+        title: "Loja & Checkout Otimizado", 
+        scope: "Design do e-commerce focado em conversão, carrinho persistente, checkout em 2 passos, integração Pix/cartão/boleto, cálculo automático de frete e cupons de desconto.",
+        deliverables: ["Loja publicada", "Checkout configurado", "Pagamentos ativos"]
+      },
+      { 
+        title: "Marketing & Gestão", 
+        scope: "Pixel Facebook/Google, remarketing configurado, email de carrinho abandonado, painel de gestão com relatórios de vendas, estoque e clientes.",
+        deliverables: ["Pixels instalados", "Automação de carrinho", "Painel de gestão"]
+      },
     ],
     deadline: "15 a 25 dias úteis",
-    socialProof: "Lojas criadas pela KRYA já venderam mais de R$ 2 milhões combinados",
-    roiJustification: "Uma loja de R$ 900 que fatura R$ 5k/mês representa ROI de 5x já no primeiro mês",
+    testimonial: {
+      name: "Fernanda C.",
+      role: "Dona de loja de cosméticos naturais",
+      text: "Saí do Instagram para uma loja profissional e meu faturamento triplicou em 2 meses. O checkout por Pix aumentou a conversão absurdamente.",
+      result: "Faturamento 3x maior em 60 dias"
+    },
+    roiJustification: "Uma loja de R$ 900 que fatura R$ 5k/mês sem pagar comissões de marketplace (15-20%). Economia de R$ 750 a R$ 1.000/mês só em comissões.",
+    roiMetric: "ROI de 5x no primeiro mês",
+    guarantee: "30 dias de suporte + treinamento completo no painel de gestão",
     plans: [
       {
-        name: "Básico",
+        name: "Starter",
         price: "R$ 900",
         features: [
-          "Até 50 produtos",
-          "Carrinho de compras",
-          "Pagamento integrado",
-          "Design responsivo",
+          "Até 100 produtos",
+          "Carrinho + checkout otimizado",
+          "Pix, cartão e boleto",
+          "Cálculo de frete automático",
           "Gestão de estoque",
-          "Domínio incluso",
+          "Domínio incluso 1 ano",
+          "Entrega em 15 dias úteis",
         ],
       },
       {
-        name: "Profissional",
+        name: "Growth",
         price: "R$ 1.800",
         popular: true,
         features: [
-          "Tudo do plano Básico",
+          "Tudo do plano Starter",
           "Produtos ilimitados",
-          "Marketplace",
           "Cupons e promoções",
+          "Email carrinho abandonado",
           "Relatórios avançados",
+          "Multi-vendedores",
+          "Suporte 60 dias",
         ],
       },
     ],
@@ -260,40 +389,63 @@ const servicesData: ServiceCategory[] = [
   {
     icon: FileCode2,
     name: "SaaS (PRD)",
-    benefit: "Transforme sua ideia em um produto digital que gera receita recorrente",
-    audience: "Fundadores, startups e empresas que querem lançar plataformas digitais com modelo de assinatura",
-    results: "MVP validado em 30 dias com capacidade de gerar os primeiros 100 usuários pagantes",
+    tagline: "Transforme sua ideia em produto digital com receita recorrente",
+    benefit: "Do conceito ao MVP funcional — construímos sua plataforma SaaS completa com autenticação, dashboard, planos de assinatura e infraestrutura escalável para crescer com você.",
+    audience: "Fundadores com ideias validadas, startups em estágio inicial, empresas que querem digitalizar processos internos e empreendedores buscando receita recorrente.",
+    results: "MVP validado em 30-45 dias, capacidade de onboardar os primeiros 100 usuários pagantes e infraestrutura preparada para escalar até 10.000 usuários.",
     modules: [
-      { title: "Discovery & PRD", scope: "Pesquisa de mercado, documento de requisitos, fluxos de usuário e roadmap técnico" },
-      { title: "Desenvolvimento Full-Stack", scope: "Front-end, back-end, banco de dados, autenticação, dashboard e APIs" },
-      { title: "Deploy & Escala", scope: "Infraestrutura cloud, CI/CD, monitoramento, planos de assinatura e analytics" },
+      { 
+        title: "Discovery & Documentação (PRD)", 
+        scope: "Pesquisa de mercado e concorrentes, documento de requisitos do produto (PRD), definição de funcionalidades do MVP, fluxos de usuário completos, wireframes e roadmap técnico de 6 meses.",
+        deliverables: ["PRD completo", "Wireframes", "Roadmap técnico"]
+      },
+      { 
+        title: "Desenvolvimento Full-Stack", 
+        scope: "Frontend React moderno, backend com API REST/GraphQL, banco de dados PostgreSQL, autenticação multi-método, dashboard do usuário, painel admin, sistema de permissões e integrações.",
+        deliverables: ["Plataforma funcional", "Documentação da API", "Painel admin"]
+      },
+      { 
+        title: "Deploy, Monetização & Escala", 
+        scope: "Infraestrutura cloud (AWS/Vercel), CI/CD automatizado, integração com gateway de pagamento (Stripe/Pagar.me), planos de assinatura, analytics de produto e monitoramento 24/7.",
+        deliverables: ["Sistema em produção", "Pagamentos ativos", "Monitoramento"]
+      },
     ],
     deadline: "30 a 90 dias úteis",
-    socialProof: "12 plataformas SaaS lançadas com receita recorrente ativa",
-    roiJustification: "Um SaaS de R$ 3.000 com 50 assinantes a R$ 99/mês gera R$ 4.950/mês — payback em 1 mês",
+    testimonial: {
+      name: "Thiago A.",
+      role: "Fundador de plataforma de gestão para academias",
+      text: "A KRYA entregou em 45 dias o que outras empresas orçaram para 6 meses. Hoje tenho 87 academias pagando R$ 149/mês na plataforma.",
+      result: "R$ 12.963/mês em receita recorrente"
+    },
+    roiJustification: "Um SaaS de R$ 3.000 com 50 assinantes a R$ 99/mês gera R$ 4.950/mês de receita recorrente. Payback em menos de 1 mês com crescimento exponencial.",
+    roiMetric: "Receita recorrente de R$ 4.950/mês",
+    guarantee: "PRD detalhado antes do código + 60 dias de suporte técnico pós-launch",
     plans: [
       {
-        name: "Básico",
+        name: "MVP",
         price: "R$ 3.000",
         features: [
-          "MVP funcional",
-          "Autenticação de usuários",
-          "Dashboard básico",
-          "Até 3 módulos",
-          "Banco de dados",
-          "Deploy incluso",
+          "MVP funcional completo",
+          "Autenticação multi-método",
+          "Dashboard do usuário",
+          "Até 5 módulos core",
+          "Banco de dados PostgreSQL",
+          "Deploy em cloud incluso",
+          "Entrega em 30 dias úteis",
         ],
       },
       {
-        name: "Profissional",
+        name: "Scale",
         price: "R$ 6.000",
         popular: true,
         features: [
-          "Tudo do plano Básico",
+          "Tudo do plano MVP",
           "Módulos ilimitados",
-          "Integração com APIs",
-          "Planos de assinatura",
-          "Analytics avançado",
+          "Integração Stripe/Pagar.me",
+          "Painel admin completo",
+          "API documentada",
+          "CI/CD + monitoramento",
+          "Suporte 90 dias",
         ],
       },
     ],
@@ -301,40 +453,63 @@ const servicesData: ServiceCategory[] = [
   {
     icon: LayoutDashboard,
     name: "Dashboards",
-    benefit: "Decisões baseadas em dados reais, não em achismo",
-    audience: "Gestores, equipes comerciais e operações que precisam visualizar KPIs e métricas em tempo real",
-    results: "Redução de 50% no tempo de análise e aumento de 25% na velocidade de tomada de decisão",
+    tagline: "Decisões em segundos com dados visuais em tempo real",
+    benefit: "Painéis interativos que transformam dados complexos em insights visuais instantâneos — para que você tome decisões baseadas em fatos, não em achismo.",
+    audience: "CEOs, diretores comerciais, equipes de operação, gestores de marketing e qualquer líder que precisa de visibilidade total sobre KPIs críticos do negócio.",
+    results: "Redução de 50% no tempo de análise, aumento de 25% na velocidade de tomada de decisão e identificação de gargalos 3x mais rápida.",
     modules: [
-      { title: "Levantamento de Dados", scope: "Mapeamento de fontes de dados, KPIs prioritários e definição de visualizações" },
-      { title: "Design & Desenvolvimento", scope: "Interface interativa, gráficos dinâmicos, filtros avançados e responsividade" },
-      { title: "Integração & Automação", scope: "Conexão com APIs, atualização em tempo real, alertas e exportação de relatórios" },
+      { 
+        title: "Auditoria de Dados & KPIs", 
+        scope: "Mapeamento de todas as fontes de dados (planilhas, ERPs, APIs, bancos), definição dos KPIs prioritários, hierarquia de métricas e design da arquitetura de dados.",
+        deliverables: ["Mapa de dados", "Lista de KPIs", "Arquitetura definida"]
+      },
+      { 
+        title: "Design & Desenvolvimento", 
+        scope: "Interface interativa com gráficos dinâmicos (barras, linhas, pizza, mapas de calor), filtros avançados por período/região/produto, drill-down em métricas e modo dark/light.",
+        deliverables: ["Dashboard funcional", "Filtros configurados", "Gráficos interativos"]
+      },
+      { 
+        title: "Integração & Automação", 
+        scope: "Conexão em tempo real com APIs e bancos de dados, atualização automática programada, alertas por email/Slack quando métricas atingem limites, exportação PDF/Excel e acesso multi-usuário.",
+        deliverables: ["Integrações ativas", "Alertas configurados", "Acessos criados"]
+      },
     ],
     deadline: "10 a 20 dias úteis",
-    socialProof: "Dashboards KRYA monitoram mais de R$ 50 milhões em operações de nossos clientes",
-    roiJustification: "Um dashboard de R$ 1.000 que evita 1 decisão errada por mês já se paga no primeiro uso",
+    testimonial: {
+      name: "Luciana P.",
+      role: "Diretora comercial de distribuidora",
+      text: "Antes eu levava 2 horas montando relatórios no Excel. Agora abro o dashboard e tenho tudo em 10 segundos. Já evitamos 3 decisões erradas que custariam R$ 50k+.",
+      result: "R$ 150k+ economizados em decisões"
+    },
+    roiJustification: "Um dashboard de R$ 1.000 que evita uma única decisão errada de R$ 10.000 já se paga 10x. A visibilidade em tempo real é impossível de precificar.",
+    roiMetric: "ROI de 10x na primeira decisão evitada",
+    guarantee: "Treinamento da equipe incluso + 30 dias de ajustes e suporte",
     plans: [
       {
-        name: "Básico",
+        name: "Essencial",
         price: "R$ 1.000",
         features: [
-          "Até 5 gráficos",
+          "Até 8 gráficos interativos",
           "Dados em tempo real",
+          "Filtros por período e categoria",
           "Design responsivo",
-          "Filtros básicos",
-          "Exportar relatórios",
-          "Suporte 30 dias",
+          "Exportar PDF/Excel",
+          "Treinamento da equipe",
+          "Entrega em 10 dias úteis",
         ],
       },
       {
-        name: "Profissional",
+        name: "Enterprise",
         price: "R$ 2.500",
         popular: true,
         features: [
-          "Tudo do plano Básico",
+          "Tudo do plano Essencial",
           "Gráficos ilimitados",
-          "Integração com APIs",
+          "Integração com ERPs/APIs",
           "Alertas automáticos",
-          "Multi-usuários",
+          "Multi-usuários com permissões",
+          "Drill-down avançado",
+          "Suporte 60 dias",
         ],
       },
     ],
@@ -342,40 +517,63 @@ const servicesData: ServiceCategory[] = [
   {
     icon: Video,
     name: "Vídeos Promocionais",
-    benefit: "Conteúdo visual que prende atenção e gera ação imediata",
-    audience: "Marcas, lançamentos digitais e empresas que usam redes sociais como canal principal de aquisição",
-    results: "Aumento de 80% no engajamento em redes sociais e 3x mais cliques em anúncios com vídeo",
+    tagline: "Conteúdo visual que para o scroll e gera ação imediata",
+    benefit: "Vídeos profissionais com roteiro estratégico, edição cinematográfica e formatos otimizados para cada plataforma — para que sua marca se destaque no feed.",
+    audience: "Marcas em crescimento, lançamentos digitais, e-commerces que usam vídeo em anúncios, profissionais de saúde/beleza e qualquer negócio que precisa de conteúdo visual de alto impacto.",
+    results: "Aumento de 80% no engajamento orgânico, 3x mais cliques em anúncios com vídeo e redução de 45% no CPA (custo por aquisição).",
     modules: [
-      { title: "Roteiro & Storyboard", scope: "Criação do roteiro, definição visual, referências e cronograma de produção" },
-      { title: "Produção & Edição", scope: "Captura/animação, edição profissional, motion graphics e trilha sonora" },
-      { title: "Finalização & Formatos", scope: "Revisões, versões para redes sociais, legendas e entrega em alta qualidade" },
+      { 
+        title: "Roteiro & Direção Criativa", 
+        scope: "Briefing estratégico, pesquisa de referências visuais, criação do roteiro com storytelling, storyboard frame-a-frame, definição de trilha sonora e cronograma de produção.",
+        deliverables: ["Roteiro aprovado", "Storyboard visual", "Referências"]
+      },
+      { 
+        title: "Produção & Pós-Produção", 
+        scope: "Captura profissional ou motion graphics, edição com color grading, motion graphics animado, trilha sonora licenciada, efeitos sonoros e legendas em português.",
+        deliverables: ["Vídeo editado", "Motion graphics", "Legendas"]
+      },
+      { 
+        title: "Adaptação & Entrega", 
+        scope: "Versões otimizadas para Instagram (Reels/Stories/Feed), YouTube, TikTok e Facebook Ads. Thumbnail personalizada, revisões baseadas em feedback e entrega em alta resolução (4K).",
+        deliverables: ["Versões para cada rede", "Thumbnails", "Arquivos em 4K"]
+      },
     ],
     deadline: "5 a 10 dias úteis",
-    socialProof: "Mais de 1.000 vídeos produzidos com alcance total de 5 milhões de visualizações",
-    roiJustification: "Um vídeo de R$ 300 usado em anúncios pode gerar 10.000+ visualizações e centenas de leads",
+    testimonial: {
+      name: "Juliana K.",
+      role: "Infoprodutora digital",
+      text: "O vídeo de vendas que a KRYA criou aumentou a conversão da minha página de 2% para 5.8%. Em um mês, o faturamento do lançamento dobrou.",
+      result: "+190% na taxa de conversão"
+    },
+    roiJustification: "Um vídeo de R$ 300 usado em anúncios pode gerar 10.000+ visualizações e centenas de leads a R$ 3 cada — enquanto criativos estáticos custam R$ 15+ por lead.",
+    roiMetric: "CPA 5x menor com vídeo vs imagem",
+    guarantee: "2 revisões inclusas no Essencial, 4 no Profissional — até sua aprovação total",
     plans: [
       {
-        name: "Básico",
+        name: "Essencial",
         price: "R$ 300",
         features: [
-          "Vídeo até 30s",
-          "Edição profissional",
-          "Trilha sonora",
-          "1 revisão inclusa",
-          "Formato para redes",
-          "Entrega em 5 dias",
+          "Vídeo até 30 segundos",
+          "Roteiro + edição profissional",
+          "Trilha sonora licenciada",
+          "Legendas em português",
+          "2 formatos (Feed + Stories)",
+          "2 revisões inclusas",
+          "Entrega em 5 dias úteis",
         ],
       },
       {
-        name: "Profissional",
+        name: "Impacto",
         price: "R$ 700",
         popular: true,
         features: [
-          "Tudo do plano Básico",
-          "Vídeo até 60s",
-          "Motion graphics",
-          "3 revisões inclusas",
+          "Tudo do plano Essencial",
+          "Vídeo até 60 segundos",
+          "Motion graphics animado",
+          "4 formatos (todas as redes)",
           "Locução profissional",
+          "Thumbnail personalizada",
+          "4 revisões inclusas",
         ],
       },
     ],
@@ -426,7 +624,7 @@ const Services = () => {
   const whatsappNumber = "5561993086986";
   const whatsappLink = (serviceName: string, planName: string) =>
     `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      `Olá! Tenho interesse no serviço "${serviceName}" - Plano ${planName}. Gostaria de mais informações.`
+      `Olá! Quero contratar o serviço "${serviceName}" - Plano ${planName}. Vamos conversar?`
     )}`;
 
   return (
@@ -447,7 +645,7 @@ const Services = () => {
             </span>
           </h2>
           <p className="text-muted-foreground text-base sm:text-lg">
-            Escolha o serviço ideal e o plano que melhor se adapta às suas necessidades.
+            Cada serviço é projetado para gerar resultado real. Escolha o ideal para o seu negócio.
           </p>
         </ScrollReveal>
 
@@ -507,7 +705,7 @@ const Services = () => {
             transition={{ duration: 0.3 }}
             className="max-w-5xl mx-auto"
           >
-            {/* Benefit headline */}
+            {/* Tagline */}
             <div className="text-center mb-8">
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -515,11 +713,14 @@ const Services = () => {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-4"
               >
                 <Zap className="w-3.5 h-3.5 text-primary" />
-                <span className="text-primary text-xs font-semibold uppercase tracking-wider">Benefício Central</span>
+                <span className="text-primary text-xs font-semibold uppercase tracking-wider">Proposta de Valor</span>
               </motion.div>
-              <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-foreground max-w-2xl mx-auto">
-                {currentService.benefit}
+              <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-foreground max-w-2xl mx-auto mb-3">
+                {currentService.tagline}
               </h3>
+              <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                {currentService.benefit}
+              </p>
             </div>
 
             {/* Audience & Results */}
@@ -532,7 +733,7 @@ const Services = () => {
               >
                 <div className="flex items-center gap-2 mb-3">
                   <Users className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">Público-Alvo</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">Para Quem É</span>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed">{currentService.audience}</p>
               </motion.div>
@@ -545,13 +746,13 @@ const Services = () => {
               >
                 <div className="flex items-center gap-2 mb-3">
                   <TrendingUp className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">Resultados Esperados</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">Resultados Comprovados</span>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed">{currentService.results}</p>
               </motion.div>
             </div>
 
-            {/* 3 Modules */}
+            {/* 3 Modules with deliverables */}
             <div className="mb-8">
               <div className="flex items-center gap-2 justify-center mb-5">
                 <Package className="w-4 h-4 text-primary" />
@@ -573,13 +774,57 @@ const Services = () => {
                       </span>
                       <h4 className="font-heading text-sm font-bold text-foreground">{mod.title}</h4>
                     </div>
-                    <p className="text-muted-foreground text-xs leading-relaxed">{mod.scope}</p>
+                    <p className="text-muted-foreground text-xs leading-relaxed mb-3">{mod.scope}</p>
+                    
+                    {/* Deliverables */}
+                    <div className="border-t border-border/50 pt-3 mt-auto">
+                      <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
+                      <div className="space-y-1.5">
+                        {mod.deliverables.map((d, di) => (
+                          <div key={di} className="flex items-center gap-1.5">
+                            <Check className="w-3 h-3 text-primary shrink-0" />
+                            <span className="text-muted-foreground text-[11px]">{d}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </motion.div>
                 ))}
               </div>
             </div>
 
-            {/* Deadline + Social Proof + ROI row */}
+            {/* Testimonial */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.25 }}
+              className="mb-8 rounded-xl bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/20 p-5 sm:p-6 relative overflow-hidden"
+            >
+              <Quote className="absolute top-4 right-4 w-8 h-8 text-primary/10" />
+              <div className="flex items-center gap-2 mb-3">
+                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                <span className="text-xs text-muted-foreground ml-1">Caso real</span>
+              </div>
+              <p className="text-foreground text-sm sm:text-base leading-relaxed italic mb-4">
+                "{currentService.testimonial.text}"
+              </p>
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                  <p className="text-foreground text-sm font-semibold">{currentService.testimonial.name}</p>
+                  <p className="text-muted-foreground text-xs">{currentService.testimonial.role}</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/15 text-primary text-xs font-bold">
+                  <TrendingUp className="w-3 h-3" />
+                  {currentService.testimonial.result}
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Deadline + ROI + Guarantee row */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -589,8 +834,8 @@ const Services = () => {
               >
                 <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Prazo</span>
-                  <p className="text-muted-foreground text-sm">{currentService.deadline}</p>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Prazo de Entrega</span>
+                  <p className="text-foreground text-sm font-medium">{currentService.deadline}</p>
                 </div>
               </motion.div>
 
@@ -600,10 +845,11 @@ const Services = () => {
                 transition={{ delay: 0.35 }}
                 className="flex items-start gap-3 rounded-xl bg-card/40 border border-border p-4"
               >
-                <Star className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                <DollarSign className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Prova Social</span>
-                  <p className="text-muted-foreground text-sm">{currentService.socialProof}</p>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Retorno (ROI)</span>
+                  <p className="text-foreground text-sm font-medium">{currentService.roiMetric}</p>
+                  <p className="text-muted-foreground text-xs mt-1">{currentService.roiJustification}</p>
                 </div>
               </motion.div>
 
@@ -613,10 +859,10 @@ const Services = () => {
                 transition={{ delay: 0.4 }}
                 className="flex items-start gap-3 rounded-xl bg-card/40 border border-border p-4"
               >
-                <TrendingUp className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">ROI</span>
-                  <p className="text-muted-foreground text-sm">{currentService.roiJustification}</p>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Garantia</span>
+                  <p className="text-foreground text-sm font-medium">{currentService.guarantee}</p>
                 </div>
               </motion.div>
             </div>
@@ -690,7 +936,7 @@ const Services = () => {
         <ScrollReveal className="mt-16 text-center">
           <div className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-card/40 border border-primary/20 glow-border">
             <MessageCircle className="w-5 h-5 text-primary" />
-            <span className="text-muted-foreground text-sm">Fale conosco:</span>
+            <span className="text-muted-foreground text-sm">Dúvidas? Fale direto:</span>
             <a
               href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
@@ -728,7 +974,7 @@ function PricingCard({
         <div className="absolute -top-3 left-1/2 -translate-x-1/2">
           <span className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider">
             <Crown className="w-3 h-3" />
-            Mais Popular
+            Recomendado
           </span>
         </div>
       )}
@@ -740,6 +986,7 @@ function PricingCard({
         <p className="font-heading text-3xl sm:text-4xl font-bold text-primary mt-2">
           {plan.price}
         </p>
+        <p className="text-muted-foreground text-xs mt-1">pagamento único</p>
       </div>
 
       <div className="space-y-3 flex-1 mb-8">
@@ -755,13 +1002,14 @@ function PricingCard({
         href={whatsappLink(serviceName, plan.name)}
         target="_blank"
         rel="noopener noreferrer"
-        className={`group flex items-center justify-center gap-2 w-full text-center py-3.5 rounded-xl font-heading font-semibold text-sm uppercase tracking-wider transition-all ${
+        className={`group flex items-center justify-center gap-2 w-full text-center py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
           plan.popular
             ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
             : "bg-card border border-primary/40 text-primary hover:bg-primary/10"
         }`}
       >
-        Solicitar Agora
+        <MessageCircle className="w-4 h-4" />
+        Contratar Agora
         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
       </a>
     </motion.div>
