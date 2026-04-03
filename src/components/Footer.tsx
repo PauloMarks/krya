@@ -1,6 +1,8 @@
 import kryaLogo from "@/assets/krya-logo.png";
 import { MessageCircle, Phone, Mail, MapPin, Clock, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { servicesData } from "@/data/servicesData";
 
 const Footer = () => {
   const whatsappLink = "https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas.";
