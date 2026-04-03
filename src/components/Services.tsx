@@ -559,7 +559,8 @@ const servicesData: ServiceCategory[] = [
       name: "Juliana K.",
       role: "Infoprodutora digital",
       text: "O vídeo de vendas que a KRYA criou aumentou a conversão da minha página de 2% para 5.8%. Em um mês, o faturamento do lançamento dobrou.",
-      result: "+190% na taxa de conversão"
+      result: "+190% na taxa de conversão",
+      photo: testimonialJuliana
     },
     roiJustification: "Um vídeo de R$ 300 usado em anúncios pode gerar 10.000+ visualizações e centenas de leads a R$ 3 cada — enquanto criativos estáticos custam R$ 15+ por lead.",
     roiMetric: "CPA 5x menor com vídeo vs imagem",
