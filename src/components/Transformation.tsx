@@ -20,10 +20,11 @@ const Transformation = () => {
 
   return (
     <section className="py-20 sm:py-32 bg-gradient-hero relative overflow-hidden">
+      <div className="absolute top-0 left-0 right-0 neon-line" />
+      <div className="absolute bottom-0 left-0 right-0 neon-line" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />
 
       <div className="section-container relative z-10">
-        {/* Section header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Transformação Prometida
@@ -36,9 +37,7 @@ const Transformation = () => {
           </h2>
         </ScrollReveal>
 
-        {/* Before/After comparison */}
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Before */}
           <ScrollReveal variant="slideLeft" delay={0.1}>
             <div className="p-8 rounded-3xl bg-destructive/5 border border-destructive/20 h-full">
               <div className="flex items-center gap-3 mb-6">
@@ -58,11 +57,10 @@ const Transformation = () => {
             </div>
           </ScrollReveal>
 
-          {/* After */}
           <ScrollReveal variant="slideRight" delay={0.2}>
-            <div className="p-8 rounded-3xl bg-primary/5 border border-primary/20 glow-primary h-full">
+            <div className="p-8 rounded-3xl bg-primary/5 border border-primary/30 glow-border-intense h-full">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center shadow-[0_0_15px_hsl(145_80%_42%/0.3)]">
                   <Check className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="font-heading text-xl font-semibold">Com a KRYA</h3>
@@ -79,7 +77,6 @@ const Transformation = () => {
           </ScrollReveal>
         </div>
 
-        {/* Bottom message */}
         <ScrollReveal delay={0.4}>
           <p className="text-center text-xl text-muted-foreground mt-12 max-w-2xl mx-auto">
             <span className="text-foreground font-semibold">Você fica livre para focar no lucro.</span>

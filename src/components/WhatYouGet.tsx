@@ -42,9 +42,10 @@ const WhatYouGet = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-background">
+    <section className="py-20 sm:py-32 bg-background relative">
+      <div className="absolute top-0 left-0 right-0 neon-line" />
+
       <div className="section-container">
-        {/* Section header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O que você vai receber
@@ -57,19 +58,18 @@ const WhatYouGet = () => {
           </h2>
         </ScrollReveal>
 
-        {/* Packages grid */}
         <StaggerContainer className="grid lg:grid-cols-3 gap-8" staggerDelay={0.15}>
           {packages.map((pkg, index) => (
             <StaggerItem key={index} variant="slideUp">
               <div
                 className={`relative p-8 rounded-3xl border h-full ${
                   pkg.featured
-                    ? "bg-gradient-card border-primary/50 glow-primary"
-                    : "bg-card border-border"
+                    ? "bg-gradient-card border-primary/40 glow-border-intense"
+                    : "bg-card border-border hover:border-primary/20 hover:glow-border transition-all"
                 }`}
               >
                 {pkg.featured && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-primary text-primary-foreground text-sm font-semibold">
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-[0_0_15px_hsl(145_80%_42%/0.3)]">
                     Mais Popular
                   </div>
                 )}
@@ -100,7 +100,6 @@ const WhatYouGet = () => {
           ))}
         </StaggerContainer>
 
-        {/* CTA */}
         <ScrollReveal delay={0.4} className="text-center mt-12">
           <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer">
             <Button variant="hero3d" size="xl" className="group">
