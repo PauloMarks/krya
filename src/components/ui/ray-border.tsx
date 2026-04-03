@@ -11,7 +11,7 @@ const RayBorder = ({ children, className = "", rounded = "rounded-2xl" }: RayBor
     <div className={`relative ${rounded} p-[2px] overflow-hidden ${className}`}>
       <div className={`absolute inset-0 ${rounded}`}>
         <div
-          className="absolute inset-[-50%] animate-[spin_3s_linear_infinite]"
+          className="absolute inset-[-50%] animate-[spin_6s_linear_infinite] will-change-transform"
           style={{
             background: `conic-gradient(from 0deg, transparent 0%, transparent 60%, hsl(var(--primary)) 75%, hsl(var(--primary) / 0.8) 80%, transparent 95%, transparent 100%)`,
           }}
