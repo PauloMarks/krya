@@ -12,7 +12,7 @@ import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import BottomNav from "@/components/BottomNav";
+
 
 const Index = () => {
   return (
