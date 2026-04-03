@@ -462,14 +462,14 @@ const Services = () => {
 
         {/* WhatsApp contact */}
         <ScrollReveal className="mt-16 text-center">
-          <div className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-card/40 border border-border">
-            <MessageCircle className="w-5 h-5 text-green-400" />
+          <div className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-card/40 border border-primary/20 glow-border">
+            <MessageCircle className="w-5 h-5 text-primary" />
             <span className="text-muted-foreground text-sm">Fale conosco:</span>
             <a
               href={`https://wa.me/${whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-green-400 font-semibold text-sm hover:text-green-300 transition-colors"
+              className="text-primary font-semibold text-sm hover:text-primary/80 transition-colors"
             >
               (61) 99308-6986
             </a>
