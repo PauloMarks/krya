@@ -305,6 +305,48 @@
     animation: rotate-slow 20s linear infinite;
   }
 
+  @keyframes spin-rays {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes ray-pulse {
+    0%, 100% { opacity: 0.2; transform: scaleX(0.5); }
+    50% { opacity: 1; transform: scaleX(1.2); }
+  }
+
+  @keyframes ring-pulse {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.08); }
+  }
+
+  @keyframes mega-pulse {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(145 80% 42% / 0.4), 0 0 40px hsl(145 80% 42% / 0.2), 0 0 60px hsl(50 90% 55% / 0.1);
+      transform: scale(1);
+    }
+    50% { 
+      box-shadow: 0 0 30px hsl(145 80% 42% / 0.6), 0 0 60px hsl(145 80% 42% / 0.3), 0 0 100px hsl(50 90% 55% / 0.2);
+      transform: scale(1.03);
+    }
+  }
+
+  .animate-spin-rays {
+    animation: spin-rays 8s linear infinite;
+  }
+
+  .animate-ray-pulse {
+    animation: ray-pulse 1.5s ease-in-out infinite;
+  }
+
+  .animate-ring-pulse {
+    animation: ring-pulse 2s ease-in-out infinite;
+  }
+
+  .animate-mega-pulse {
+    animation: mega-pulse 2s ease-in-out infinite;
+  }
+
   @keyframes ripple-effect {
     0% {
       transform: scale(0);

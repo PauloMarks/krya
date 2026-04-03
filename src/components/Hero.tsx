@@ -74,11 +74,35 @@ const Hero = () => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-up" style={{ animationDelay: '0.4s' }}>
-          <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer">
-            <Button variant="hero3d" size="lg" className="group">
-              <span className="flex flex-col items-center leading-tight">
-                <span className="uppercase font-black text-sm">Quero transformar</span>
-                <span className="text-xs font-medium">minha ideia em lucro</span>
+          <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group">
+            {/* Raios animados saindo do botão */}
+            <div className="absolute inset-0 -m-6 pointer-events-none">
+              {/* Raios rotativos */}
+              <div className="absolute inset-0 animate-spin-rays">
+                {[...Array(12)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="absolute top-1/2 left-1/2 origin-left"
+                    style={{
+                      transform: `rotate(${i * 30}deg)`,
+                      width: '60px',
+                      height: '2px',
+                    }}
+                  >
+                    <div className="h-full w-full bg-gradient-to-r from-primary via-yellow-400/80 to-transparent animate-ray-pulse rounded-full" style={{ animationDelay: `${i * 0.15}s` }} />
+                  </div>
+                ))}
+              </div>
+              {/* Anel pulsante */}
+              <div className="absolute inset-2 rounded-2xl border-2 border-primary/40 animate-ring-pulse" />
+              <div className="absolute inset-0 rounded-2xl border border-yellow-400/20 animate-ring-pulse" style={{ animationDelay: '0.5s' }} />
+            </div>
+            {/* Glow atrás do botão */}
+            <div className="absolute -inset-4 bg-gradient-to-r from-primary/30 via-yellow-400/20 to-primary/30 rounded-3xl blur-xl animate-mega-pulse pointer-events-none" />
+            <Button variant="hero3d" size="lg" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,90%,45%)] !via-[hsl(145,85%,38%)] !to-[hsl(145,80%,30%)] !shadow-[0_6px_0_hsl(145_80%_25%),0_8px_25px_rgba(0,0,0,0.5),0_0_40px_hsl(145_80%_42%/0.5),0_0_80px_hsl(145_80%_42%/0.3)] animate-mega-pulse">
+              <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+                <span className="uppercase font-black text-sm text-yellow-300 tracking-wider">⚡ Quero transformar ⚡</span>
+                <span className="text-xs font-medium text-white/95">minha ideia em lucro</span>
               </span>
             </Button>
           </a>
