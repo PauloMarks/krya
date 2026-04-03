@@ -22,9 +22,11 @@ const MatrixBackground = () => {
     const chars = matrixChars.split("");
 
     const fontSize = 14;
-    // Limit columns to reduce CPU usage
-    const maxColumns = 40;
+    const isMobile = window.innerWidth < 768;
+    const maxColumns = isMobile ? 20 : 40;
     const columns = Math.min(Math.floor(canvas.width / fontSize), maxColumns);
+    const fps = isMobile ? 8 : 12;
+    const interval = 1000 / fps;
 
     const drops: number[] = [];
     for (let i = 0; i < columns; i++) {
