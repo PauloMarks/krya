@@ -215,9 +215,11 @@ const Hero = () => {
           transition={{ duration: 0.6, delay: 0.9 }}
         >
           <a href="/portfolio">
-            <Button variant="outline" size="lg" className="animate-pulse-glow">
-              <span className="uppercase font-bold">Ver Portfolio</span>
-            </Button>
+            <RayBorder rounded="rounded-xl">
+              <Button variant="outline" size="lg" className="animate-pulse-glow w-full">
+                <span className="uppercase font-bold">Ver Portfolio</span>
+              </Button>
+            </RayBorder>
           </a>
         </motion.div>
 

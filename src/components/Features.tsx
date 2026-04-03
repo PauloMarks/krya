@@ -123,13 +123,15 @@ const Features = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <motion.button
-              className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-base sm:text-lg shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-shadow"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-            >
-              Falar com Especialista
-            </motion.button>
+            <RayBorder rounded="rounded-xl">
+              <motion.button
+                className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-base sm:text-lg shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-shadow w-full"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                Falar com Especialista
+              </motion.button>
+            </RayBorder>
           </a>
         </ScrollReveal>
       </div>

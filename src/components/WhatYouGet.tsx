@@ -121,10 +121,12 @@ const WhatYouGet = () => {
 
         <ScrollReveal delay={0.4} className="text-center mt-12">
           <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer">
-            <Button variant="hero3d" size="xl" className="group">
-              Quero transformar minha ideia em lucro
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
+            <RayBorder>
+              <Button variant="hero3d" size="xl" className="group w-full">
+                Quero transformar minha ideia em lucro
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </RayBorder>
           </a>
         </ScrollReveal>
       </div>
