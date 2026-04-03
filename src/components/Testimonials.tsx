@@ -29,7 +29,7 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-background relative scan-line-overlay">
+    <section className="py-12 sm:py-20 md:py-32 bg-background relative scan-line-overlay">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
@@ -37,7 +37,7 @@ const Testimonials = () => {
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Provas Sociais
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
             <AnimatedText text="O que nossos clientes" animation="matrix" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text=" dizem" animation="neon" triggerOnScroll delay={0.4} />
@@ -49,7 +49,7 @@ const Testimonials = () => {
           {testimonials.map((testimonial, index) => (
             <StaggerItem key={index} variant="blur">
               <motion.div 
-                className="group p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic"
+                className="group p-5 sm:p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic"
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
               >
                 <motion.div

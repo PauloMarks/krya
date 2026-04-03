@@ -28,21 +28,21 @@ const PainPoints = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-background relative scan-line-overlay particle-dots">
+    <section className="py-12 sm:py-20 md:py-32 bg-background relative scan-line-overlay particle-dots">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
-        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O diagnóstico da dor
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
             <AnimatedText text="A verdade: você perde dinheiro" animation="scan" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text=" porque não tem estrutura." animation="matrix" triggerOnScroll delay={0.5} />
             </span>
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-sm sm:text-lg text-muted-foreground">
             Sem site profissional, sem página de venda convincente, sem vídeo chamativo, sem sistema funcionando. E quando tenta resolver isso?
           </p>
         </ScrollReveal>
@@ -70,7 +70,7 @@ const PainPoints = () => {
 
         <ScrollReveal delay={0.3}>
           <motion.div 
-            className="mt-16 p-8 rounded-2xl bg-secondary/50 border border-primary/20 text-center glow-border animate-electric-border"
+            className="mt-8 sm:mt-16 p-4 sm:p-8 rounded-2xl bg-secondary/50 border border-primary/20 text-center glow-border animate-electric-border"
             whileHover={{ scale: 1.01 }}
           >
             <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto">

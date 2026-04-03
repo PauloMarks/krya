@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const Story = () => {
   return (
-    <section className="py-20 sm:py-32 bg-gradient-hero relative overflow-hidden">
+    <section className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
       <div className="absolute bottom-0 left-0 right-0 neon-line-animated" style={{ animationDelay: '1.5s' }} />
       
@@ -51,17 +51,17 @@ const Story = () => {
       />
 
       <div className="section-container relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-16 items-center">
           <ScrollReveal variant="slideLeft">
             <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
               Nossa História
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-8">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-6 sm:mb-8">
               Todo empreendedor
               <span className="text-gradient"> já passou por isso.</span>
             </h2>
             
-            <div className="space-y-6 text-lg text-muted-foreground">
+            <div className="space-y-4 sm:space-y-6 text-sm sm:text-lg text-muted-foreground">
               <motion.p
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}

@@ -26,15 +26,15 @@ const Mechanism = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-background relative particle-dots">
+    <section className="py-12 sm:py-20 md:py-32 bg-background relative particle-dots">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
-        <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O Mecanismo Único
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
             <AnimatedText text="Sistema KRYA" animation="glitch" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text=" 360°" animation="neon" triggerOnScroll delay={0.3} />
@@ -123,7 +123,7 @@ const Mechanism = () => {
 
         <ScrollReveal delay={0.4}>
           <motion.div 
-            className="mt-16 p-8 rounded-2xl bg-primary text-primary-foreground text-center relative overflow-hidden"
+            className="mt-8 sm:mt-16 p-4 sm:p-8 rounded-2xl bg-primary text-primary-foreground text-center relative overflow-hidden"
             animate={{ 
               boxShadow: [
                 "0 0 30px hsl(145 80% 42% / 0.3)",

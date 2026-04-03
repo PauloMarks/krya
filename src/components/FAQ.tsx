@@ -33,7 +33,7 @@ const FAQ = () => {
   ];
 
   return (
-    <section className="py-20 sm:py-32 bg-gradient-hero relative scan-line-overlay">
+    <section className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative scan-line-overlay">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
@@ -41,7 +41,7 @@ const FAQ = () => {
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             FAQ
           </span>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
             <AnimatedText text="Perguntas" animation="scan" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text=" Frequentes" animation="neon" triggerOnScroll delay={0.2} />

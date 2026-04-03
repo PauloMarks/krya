@@ -24,10 +24,10 @@ const Hero = () => {
 
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
-      <div className="relative z-10 section-container text-center py-20 overflow-hidden">
+      <div className="relative z-10 section-container text-center py-12 sm:py-20 overflow-hidden">
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
-          className="mb-8"
+          className="mb-4 sm:mb-8"
           initial={{ opacity: 0, y: -40, scale: 0.8 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
@@ -37,24 +37,24 @@ const Hero = () => {
             <img 
               src={kryaLogo} 
               alt="KRYA - Soluções de publicidade com IA" 
-              className="h-40 sm:h-52 md:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(145_80%_42%/0.25)]"
+              className="h-28 sm:h-44 md:h-56 lg:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(145_80%_42%/0.25)]"
             />
           </div>
         </motion.div>
 
         {/* Badge with scan effect */}
         <motion.div 
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/30 border border-primary/20 mb-8 glow-border scan-line-overlay"
+          className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-secondary/30 border border-primary/20 mb-4 sm:mb-8 glow-border scan-line-overlay"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
           <Zap className="w-4 h-4 text-primary" />
-          <span className="text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
+          <span className="text-xs sm:text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </motion.div>
 
         {/* Main headline with animated letters */}
-        <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6">
+        <h2 className="font-heading text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6">
           {/* Line 1 - dramatic entrance from left with glitch */}
           <motion.span
             className="inline-block relative overflow-visible"
@@ -121,7 +121,7 @@ const Hero = () => {
 
         {/* Subheadline - cascading word reveal */}
         <motion.div 
-          className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed"
+          className="text-sm sm:text-base md:text-xl text-muted-foreground max-w-3xl mx-auto mb-6 sm:mb-10 leading-relaxed px-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 2 }}
@@ -218,7 +218,7 @@ const Hero = () => {
 
         {/* Trust indicators with counter animation */}
         <motion.div 
-          className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-2xl mx-auto"
+          className="mt-8 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 max-w-2xl mx-auto"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1 }}
@@ -232,7 +232,7 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 1 + index * 0.15 }}
             >
               <motion.div 
-                className="text-2xl sm:text-3xl font-bold text-primary animate-number-glow"
+                className="text-xl sm:text-3xl font-bold text-primary animate-number-glow"
                 whileHover={{ scale: 1.15 }}
               >
                 {stat.value}

@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 const FinalCTA = () => {
   return (
-    <section id="contato" className="py-20 sm:py-32 bg-background relative overflow-hidden">
+    <section id="contato" className="py-12 sm:py-20 md:py-32 bg-background relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       {/* Animated background effects */}
@@ -35,7 +35,7 @@ const FinalCTA = () => {
       <div className="section-container relative z-10">
         <ScrollReveal variant="scale">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6">
               <span className="uppercase">
                 <AnimatedText text="Quero transformar" animation="cyber" triggerOnScroll />
               </span>

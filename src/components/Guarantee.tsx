@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 const Guarantee = () => {
   return (
-    <section className="py-20 sm:py-32 bg-background relative">
+    <section className="py-12 sm:py-20 md:py-32 bg-background relative">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
@@ -44,7 +44,7 @@ const Guarantee = () => {
               Garantia
             </span>
             
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
               Garantia KRYA
               <span className="text-gradient"> de Qualidade</span>
             </h2>
