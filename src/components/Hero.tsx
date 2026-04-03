@@ -219,7 +219,7 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 1 + index * 0.15 }}
             >
               <motion.div 
-                className="text-xl sm:text-3xl font-bold text-primary animate-number-glow"
+                className="text-xl sm:text-3xl font-bold text-primary"
                 whileHover={{ scale: 1.15 }}
               >
                 {stat.value}
