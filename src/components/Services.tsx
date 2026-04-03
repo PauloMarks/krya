@@ -830,9 +830,19 @@ const Services = () => {
                 "{currentService.testimonial.text}"
               </p>
               <div className="flex items-center justify-between flex-wrap gap-3">
-                <div>
-                  <p className="text-foreground text-sm font-semibold">{currentService.testimonial.name}</p>
-                  <p className="text-muted-foreground text-xs">{currentService.testimonial.role}</p>
+                <div className="flex items-center gap-3">
+                  <img
+                    src={currentService.testimonial.photo}
+                    alt={currentService.testimonial.name}
+                    className="w-12 h-12 rounded-full object-cover border-2 border-primary/30"
+                    loading="lazy"
+                    width={48}
+                    height={48}
+                  />
+                  <div>
+                    <p className="text-foreground text-sm font-semibold">{currentService.testimonial.name}</p>
+                    <p className="text-muted-foreground text-xs">{currentService.testimonial.role}</p>
+                  </div>
                 </div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/15 text-primary text-xs font-bold">
                   <TrendingUp className="w-3 h-3" />
