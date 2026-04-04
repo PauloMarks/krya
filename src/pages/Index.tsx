@@ -16,10 +16,12 @@ import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 const Index = () => {
   return (
     <main className="min-h-screen bg-background pb-16">
+      <LanguageSwitcher />
       <Hero />
       <PainPoints />
       <Story />
