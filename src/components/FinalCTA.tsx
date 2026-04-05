@@ -66,6 +66,30 @@ const FinalCTA = () => {
                 </RayBorder>
               </a>
             </motion.div>
+
+            <motion.div
+              className="flex justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.7 }}
+            >
+              <a
+                href="https://portfolio-paulomarks.lovable.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <motion.button
+                  className="group flex items-center gap-3 px-6 sm:px-8 py-3 sm:py-4 rounded-2xl border border-primary/30 bg-card/50 text-foreground font-heading font-semibold text-sm sm:text-base hover:bg-primary/10 transition-colors relative overflow-hidden"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.97 }}
+                >
+                  <User className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+                  Meu Currículo
+                  <ArrowRight className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform" />
+                </motion.button>
+              </a>
+            </motion.div>
           </div>
         </ScrollReveal>
       </div>
