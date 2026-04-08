@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, X, Sparkles, Zap, Globe } from "lucide-react";
+import { ArrowLeft, ArrowRight, X, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import MatrixBackground from "@/components/MatrixBackground";
+import RayBorder from "@/components/ui/ray-border";
 
 // Import images
 import carDealership from "@/assets/portfolio/car-dealership-new.jpg";
@@ -92,120 +94,260 @@ const segments: BusinessSegment[] = [
   { id: "broker", name: "Corretor", emoji: "🏢", image: broker, solutions: ["CRM de clientes", "Portal de imóveis", "Chatbot WhatsApp", "Gestão de leads", "Agendamento de visitas"], externalLink: "https://krya-shield-pro.lovable.app/" },
   { id: "project-mgmt", name: "Gestão de Projetos", emoji: "📊", image: projectMgmt, solutions: ["Kanban board", "Dashboard de projetos", "Gestão de tarefas", "Relatórios automáticos", "Colaboração em equipe"], externalLink: "https://turn-flow-hub.lovable.app/" },
 ];
+
+const PortfolioCard = ({ segment, index, onClick }: { segment: BusinessSegment; index: number; onClick: () => void }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.5, delay: index * 0.04 }}
+    className="group"
+  >
+    <RayBorder rounded="rounded-2xl">
+      <div
+        onClick={onClick}
+        className="cursor-pointer rounded-2xl bg-card overflow-hidden transition-all duration-300 group-hover:shadow-[0_0_30px_hsl(145_80%_42%/0.15)]"
+      >
+        <div className="relative aspect-[4/3] overflow-hidden">
+          <img
+            src={segment.image}
+            alt={segment.name}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/70 to-transparent" />
+          <div className="absolute top-3 left-3 text-2xl drop-shadow-lg">{segment.emoji}</div>
+          {segment.externalLink && (
+            <div className="absolute top-3 right-3">
+              <div className="w-7 h-7 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center backdrop-blur-sm">
+                <ExternalLink className="w-3.5 h-3.5 text-primary" />
+              </div>
+            </div>
+          )}
+        </div>
+        <div className="relative p-4">
+          <h3 className="font-heading font-semibold text-sm mb-1 group-hover:text-primary transition-colors line-clamp-1">
+            {segment.name}
+          </h3>
+          <p className="text-xs text-muted-foreground mb-3">
+            {segment.solutions.length} soluções
+          </p>
+          {segment.externalLink ? (
+            <a
+              href={segment.externalLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Button
+                size="sm"
+                className="w-full text-xs bg-primary/10 border border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+                variant="outline"
+              >
+                <ExternalLink className="w-3 h-3 mr-1" />
+                Ver Demo
+              </Button>
+            </a>
+          ) : (
+            <Button
+              size="sm"
+              variant="outline"
+              className="w-full text-xs border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
+              onClick={(e) => {
+                e.stopPropagation();
+                onClick();
+              }}
+            >
+              Ver detalhes
+            </Button>
+          )}
+        </div>
+      </div>
+    </RayBorder>
+  </motion.div>
+);
+
 const Portfolio = () => {
   const [selectedSegment, setSelectedSegment] = useState<BusinessSegment | null>(null);
 
   return (
     <main className="min-h-screen bg-background relative overflow-hidden">
-      {/* Futuristic Background Effects */}
-      <div className="fixed inset-0 pointer-events-none">
-        {/* Main gradient glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/20 rounded-full blur-[150px]" />
-        <div className="absolute top-1/3 right-0 w-[400px] h-[400px] bg-accent/15 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[150px]" />
+      {/* Hero Section with Matrix Background */}
+      <section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">
+        <MatrixBackground />
         
-        {/* Grid overlay */}
-        <div 
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)`,
-            backgroundSize: '50px 50px'
-          }}
-        />
-      </div>
-
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl">
-        <div className="section-container flex h-16 items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
-            <img src={kryaLogo} alt="KRYA" className="h-8 w-auto" />
-          </Link>
-          <Link to="/" className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            <span className="text-sm">Voltar</span>
-          </Link>
+        {/* Radial glow */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px]" />
         </div>
-      </header>
 
+        {/* Grid pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.02)_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
 
-      {/* Solutions by Segment */}
-      <section id="solucoes" className="relative py-20">
-        <div className="section-container">
+        <div className="relative z-10 section-container text-center py-12 sm:py-20">
+          {/* Logo */}
+          <motion.div
+            className="mb-6"
+            initial={{ opacity: 0, y: -30, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            <Link to="/" className="inline-block relative">
+              <div className="absolute -inset-6 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl" />
+              <img
+                src={kryaLogo}
+                alt="KRYA"
+                className="h-20 sm:h-28 md:h-36 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(145_80%_42%/0.25)]"
+              />
+            </Link>
+          </motion.div>
+
+          {/* Title */}
+          <motion.h1
+            className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold mb-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            Nosso{" "}
+            <span className="text-primary drop-shadow-[0_0_20px_hsl(145_80%_42%/0.5)]">
+              Portfólio
+            </span>
+          </motion.h1>
+
+          <motion.p
+            className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto mb-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+          >
+            Projetos reais criados pela KRYA para diversos segmentos
+          </motion.p>
+
+          {/* Back button */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            <Link to="/">
+              <RayBorder rounded="rounded-xl">
+                <Button variant="outline" size="sm" className="gap-2">
+                  <ArrowLeft className="w-4 h-4" />
+                  Voltar ao site
+                </Button>
+              </RayBorder>
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Bottom neon line */}
+        <div className="absolute bottom-0 left-0 right-0 neon-line-animated" />
+      </section>
+
+      {/* Stats bar */}
+      <motion.div
+        className="relative py-6 border-b border-border/30"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+      >
+        <div className="section-container grid grid-cols-3 gap-4 text-center">
+          {[
+            { value: `${segments.length}+`, label: "Projetos" },
+            { value: "15+", label: "Segmentos" },
+            { value: "100%", label: "Personalizados" },
+          ].map((stat, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+            >
+              <div className="text-xl sm:text-2xl font-bold text-primary drop-shadow-[0_0_10px_hsl(145_80%_42%/0.4)]">
+                {stat.value}
+              </div>
+              <div className="text-xs text-muted-foreground">{stat.label}</div>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* Portfolio Grid */}
+      <section className="relative py-12 sm:py-20">
+        {/* Background effects */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/4 right-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[150px]" />
+          <div className="absolute bottom-1/4 left-0 w-[300px] h-[300px] bg-accent/5 rounded-full blur-[120px]" />
+        </div>
+
+        <div className="section-container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-              Soluções por <span className="text-primary">Segmento</span>
+            <h2 className="font-heading text-xl sm:text-3xl md:text-4xl font-bold mb-3">
+              Soluções por{" "}
+              <span className="text-primary drop-shadow-[0_0_15px_hsl(145_80%_42%/0.4)]">
+                Segmento
+              </span>
             </h2>
-            <p className="text-muted-foreground text-lg max-w-xl mx-auto">
+            <p className="text-sm text-muted-foreground max-w-md mx-auto">
               Clique em um segmento para ver as soluções disponíveis
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
             {segments.map((segment, index) => (
-              <motion.div
+              <PortfolioCard
                 key={segment.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.03 }}
+                segment={segment}
+                index={index}
                 onClick={() => setSelectedSegment(segment)}
-                className="group cursor-pointer relative overflow-hidden rounded-2xl border border-border/50 bg-card/30 backdrop-blur-sm hover:border-primary/50 hover:bg-card/50 transition-all duration-300"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img 
-                    src={segment.image} 
-                    alt={segment.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/60 to-transparent" />
-                  <div className="absolute top-3 left-3 text-2xl">{segment.emoji}</div>
-                </div>
-                <div className="relative p-4">
-                  <h3 className="font-heading font-semibold text-sm mb-1 group-hover:text-primary transition-colors line-clamp-1">
-                    {segment.name}
-                  </h3>
-                  <p className="text-xs text-muted-foreground mb-3">
-                    {segment.solutions.length} soluções
-                  </p>
-                  {segment.externalLink ? (
-                    <a 
-                      href={segment.externalLink} 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <Button 
-                        size="sm" 
-                        variant="outline" 
-                        className="w-full text-xs border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
-                      >
-                        Ver site
-                      </Button>
-                    </a>
-                  ) : (
-                    <Button 
-                      size="sm" 
-                      variant="outline" 
-                      className="w-full text-xs border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedSegment(segment);
-                      }}
-                    >
-                      Ver site
-                    </Button>
-                  )}
-                </div>
-              </motion.div>
+              />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="relative py-12 sm:py-16">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/10 rounded-full blur-[120px]" />
+        </div>
+        <div className="section-container relative z-10 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="font-heading text-xl sm:text-2xl font-bold mb-4">
+              Quer um projeto como esses?
+            </h2>
+            <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
+              Entre em contato e transforme sua ideia em realidade
+            </p>
+            <a
+              href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20portf%C3%B3lio%20KRYA%20e%20gostaria%20de%20um%20or%C3%A7amento"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <RayBorder>
+                <Button
+                  size="lg"
+                  className="!bg-gradient-to-b !from-[hsl(145,40%,22%)] !via-[hsl(145,45%,16%)] !to-[hsl(145,50%,12%)] !shadow-[0_6px_0_hsl(145_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(145_80%_42%/0.4)]"
+                >
+                  <span className="flex flex-col items-center leading-tight">
+                    <span className="uppercase font-black text-orange-400">⚡ Solicitar Orçamento ⚡</span>
+                    <span className="text-sm font-semibold text-white/90">pelo WhatsApp</span>
+                  </span>
+                </Button>
+              </RayBorder>
+            </a>
+          </motion.div>
         </div>
       </section>
 
@@ -223,57 +365,75 @@ const Portfolio = () => {
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative w-full max-w-lg bg-card border border-border/50 rounded-3xl overflow-hidden shadow-2xl"
+              className="relative w-full max-w-lg overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Gradient glow behind modal */}
-              <div className="absolute -inset-4 bg-primary/20 rounded-3xl blur-3xl -z-10" />
-              
-              <div className="aspect-video relative">
-                <img 
-                  src={selectedSegment.image} 
-                  alt={selectedSegment.name}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-card via-card/80 to-transparent" />
-                <button
-                  onClick={() => setSelectedSegment(null)}
-                  className="absolute top-4 right-4 p-2 rounded-full bg-background/80 hover:bg-background border border-border/50 transition-colors"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-                <div className="absolute bottom-4 left-6">
-                  <span className="text-4xl mb-2 block">{selectedSegment.emoji}</span>
-                  <h3 className="font-heading text-2xl font-bold text-foreground">{selectedSegment.name}</h3>
+              <RayBorder rounded="rounded-3xl">
+                <div className="bg-card rounded-3xl overflow-hidden shadow-2xl shadow-primary/10">
+                  <div className="aspect-video relative">
+                    <img
+                      src={selectedSegment.image}
+                      alt={selectedSegment.name}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/80 to-transparent" />
+                    <button
+                      onClick={() => setSelectedSegment(null)}
+                      className="absolute top-4 right-4 p-2 rounded-full bg-background/80 hover:bg-background border border-primary/30 transition-colors"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                    <div className="absolute bottom-4 left-6">
+                      <span className="text-4xl mb-2 block">{selectedSegment.emoji}</span>
+                      <h3 className="font-heading text-2xl font-bold text-foreground">
+                        {selectedSegment.name}
+                      </h3>
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <h4 className="text-sm font-semibold mb-4 text-primary drop-shadow-[0_0_8px_hsl(145_80%_42%/0.4)]">
+                      Soluções disponíveis:
+                    </h4>
+                    <ul className="space-y-3 mb-6">
+                      {selectedSegment.solutions.map((solution, index) => (
+                        <motion.li
+                          key={index}
+                          className="flex items-center gap-3 text-foreground"
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.08 }}
+                        >
+                          <div className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_hsl(145_80%_42%/0.6)]" />
+                          <span className="text-sm">{solution}</span>
+                        </motion.li>
+                      ))}
+                    </ul>
+                    <a
+                      href="https://wa.me/5561993086986?text=Ol%C3%A1%20gostaria%20de%20um%20or%C3%A7amento"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block"
+                    >
+                      <RayBorder>
+                        <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-5 rounded-xl">
+                          Solicitar Orçamento
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Button>
+                      </RayBorder>
+                    </a>
+                  </div>
                 </div>
-              </div>
-              <div className="p-6">
-                <h4 className="text-sm font-semibold mb-4 text-primary">Soluções disponíveis:</h4>
-                <ul className="space-y-3 mb-6">
-                  {selectedSegment.solutions.map((solution, index) => (
-                    <li key={index} className="flex items-center gap-3 text-foreground">
-                      <div className="w-2 h-2 rounded-full bg-primary glow-primary" />
-                      <span>{solution}</span>
-                    </li>
-                  ))}
-                </ul>
-                <a href="https://contate.me/arkdiitall" target="_blank" rel="noopener noreferrer" className="block">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-6 rounded-xl glow-primary transition-all hover:glow-intense">
-                    Solicitar Orçamento
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </a>
-              </div>
+              </RayBorder>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Footer */}
-      <footer className="relative py-12 border-t border-border/50">
+      <footer className="relative py-10 border-t border-border/30">
         <div className="section-container text-center">
           <img src={kryaLogo} alt="KRYA" className="h-8 w-auto mx-auto mb-4 opacity-60" />
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-xs">
             © {new Date().getFullYear()} KRYA. Todos os direitos reservados.
           </p>
         </div>
