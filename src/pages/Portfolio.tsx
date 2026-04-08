@@ -33,6 +33,14 @@ import buffet from "@/assets/portfolio/buffet-new.jpg";
 import psychologist from "@/assets/portfolio/psychologist-new.jpg";
 import carWash from "@/assets/portfolio/car-wash-new.jpg";
 import pizzeria from "@/assets/portfolio/pizzeria.jpg";
+import barbershopPro from "@/assets/portfolio/barbershop-pro.jpg";
+import beautySalon2 from "@/assets/portfolio/beauty-salon-2.jpg";
+import manicure from "@/assets/portfolio/manicure.jpg";
+import bakery from "@/assets/portfolio/bakery.jpg";
+import chatbot from "@/assets/portfolio/chatbot.jpg";
+import broker from "@/assets/portfolio/broker.jpg";
+import projectMgmt from "@/assets/portfolio/project-management.jpg";
+import barbershop3 from "@/assets/portfolio/barbershop-3.jpg";
 import kryaLogo from "@/assets/krya-logo.png";
 
 interface BusinessSegment {
