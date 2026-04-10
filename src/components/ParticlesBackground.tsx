@@ -9,7 +9,11 @@ interface Particle {
   opacity: number;
   pulse: number;
   pulseSpeed: number;
+  color: [number, number, number];
 }
+
+const GREEN: [number, number, number] = [34, 197, 94];
+const ORANGE: [number, number, number] = [249, 115, 22];
 
 const ParticlesBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -20,7 +24,6 @@ const ParticlesBackground = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -39,71 +42,63 @@ const ParticlesBackground = () => {
     const createParticles = () => {
       const particles: Particle[] = [];
       const isMobile = window.innerWidth < 768;
-      const particleCount = isMobile ? 60 : Math.min(Math.floor((window.innerWidth * window.innerHeight) / 12000), 120);
+      const count = isMobile ? 40 : Math.min(Math.floor((window.innerWidth * window.innerHeight) / 16000), 80);
 
-      for (let i = 0; i < particleCount; i++) {
+      for (let i = 0; i < count; i++) {
         particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
           size: Math.random() * 2 + 0.5,
           speedX: (Math.random() - 0.5) * 0.3,
           speedY: (Math.random() - 0.5) * 0.3,
           opacity: Math.random() * 0.5 + 0.2,
           pulse: Math.random() * Math.PI * 2,
           pulseSpeed: Math.random() * 0.02 + 0.01,
+          color: Math.random() < 0.6 ? GREEN : ORANGE,
         });
       }
-
       particlesRef.current = particles;
     };
 
-    const drawParticle = (particle: Particle) => {
-      if (!ctx) return;
+    const drawParticle = (p: Particle) => {
+      const [r, g, b] = p.color;
+      const op = p.opacity * (0.5 + 0.5 * Math.sin(p.pulse));
 
-      const pulsingOpacity = particle.opacity * (0.5 + 0.5 * Math.sin(particle.pulse));
-      
-      // Glow effect
-      const gradient = ctx.createRadialGradient(
-        particle.x,
-        particle.y,
-        0,
-        particle.x,
-        particle.y,
-        particle.size * 3
-      );
-      gradient.addColorStop(0, `rgba(34, 197, 94, ${pulsingOpacity})`);
-      gradient.addColorStop(0.5, `rgba(34, 197, 94, ${pulsingOpacity * 0.3})`);
-      gradient.addColorStop(1, "rgba(34, 197, 94, 0)");
+      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 3);
+      grad.addColorStop(0, `rgba(${r},${g},${b},${op})`);
+      grad.addColorStop(0.5, `rgba(${r},${g},${b},${op * 0.3})`);
+      grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
 
       ctx.beginPath();
-      ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2);
-      ctx.fillStyle = gradient;
+      ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
       ctx.fill();
 
-      // Core
       ctx.beginPath();
-      ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${pulsingOpacity})`;
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${op})`;
       ctx.fill();
     };
 
     const drawConnections = () => {
-      if (!ctx) return;
       const particles = particlesRef.current;
-      const maxDistance = 120;
-
+      const maxDist = 120;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < maxDistance) {
-            const opacity = (1 - distance / maxDistance) * 0.15;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < maxDist) {
+            const opacity = (1 - dist / maxDist) * 0.15;
+            const [r1, g1, b1] = particles[i].color;
+            const [r2, g2, b2] = particles[j].color;
+            const r = (r1 + r2) >> 1;
+            const g = (g1 + g2) >> 1;
+            const b = (b1 + b2) >> 1;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(34, 197, 94, ${opacity})`;
+            ctx.strokeStyle = `rgba(${r},${g},${b},${opacity})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -111,78 +106,56 @@ const ParticlesBackground = () => {
       }
     };
 
-    const updateParticle = (particle: Particle) => {
-      // Mouse interaction
-      const dx = mouseRef.current.x - particle.x;
-      const dy = mouseRef.current.y - particle.y;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-      const maxMouseDistance = 150;
-
-      if (distance < maxMouseDistance && distance > 0) {
-        const force = (maxMouseDistance - distance) / maxMouseDistance;
-        particle.x -= (dx / distance) * force * 0.5;
-        particle.y -= (dy / distance) * force * 0.5;
+    const updateParticle = (p: Particle) => {
+      const dx = mouseRef.current.x - p.x;
+      const dy = mouseRef.current.y - p.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 150 && dist > 0) {
+        const force = (150 - dist) / 150;
+        p.x -= (dx / dist) * force * 0.5;
+        p.y -= (dy / dist) * force * 0.5;
       }
-
-      particle.x += particle.speedX;
-      particle.y += particle.speedY;
-      particle.pulse += particle.pulseSpeed;
-
-      // Wrap around edges
+      p.x += p.speedX;
+      p.y += p.speedY;
+      p.pulse += p.pulseSpeed;
       const w = window.innerWidth;
       const h = window.innerHeight;
-      if (particle.x < 0) particle.x = w;
-      if (particle.x > w) particle.x = 0;
-      if (particle.y < 0) particle.y = h;
-      if (particle.y > h) particle.y = 0;
+      if (p.x < 0) p.x = w;
+      if (p.x > w) p.x = 0;
+      if (p.y < 0) p.y = h;
+      if (p.y > h) p.y = 0;
     };
 
     let lastTime = 0;
-    const isMob = window.innerWidth < 768;
-    const fpsInterval = 1000 / (isMob ? 20 : 30);
+    const fpsInterval = 1000 / (window.innerWidth < 768 ? 20 : 30);
 
-    const animate = (timestamp: number) => {
+    const animate = (ts: number) => {
       animationRef.current = requestAnimationFrame(animate);
-      const delta = timestamp - lastTime;
-      if (delta < fpsInterval) return;
-      lastTime = timestamp - (delta % fpsInterval);
-
-      if (!ctx || !canvas) return;
+      if (ts - lastTime < fpsInterval) return;
+      lastTime = ts - ((ts - lastTime) % fpsInterval);
       const w = window.innerWidth;
       const h = window.innerHeight;
-
       ctx.clearRect(0, 0, w, h);
-
-      const particles = particlesRef.current;
       drawConnections();
-      particles.forEach((particle) => {
-        updateParticle(particle);
-        drawParticle(particle);
+      particlesRef.current.forEach((p) => {
+        updateParticle(p);
+        drawParticle(p);
       });
     };
 
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseRef.current = { x: e.clientX, y: e.clientY };
-    };
-
-    const handleResize = () => {
-      resizeCanvas();
-      createParticles();
-    };
+    const onMouse = (e: MouseEvent) => { mouseRef.current = { x: e.clientX, y: e.clientY }; };
+    const onResize = () => { resizeCanvas(); createParticles(); };
 
     resizeCanvas();
     createParticles();
     animationRef.current = requestAnimationFrame(animate);
-
-    window.addEventListener("resize", handleResize);
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("mousemove", onMouse);
 
     return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("mousemove", handleMouseMove);
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("mousemove", onMouse);
+      if (animationRef.current) cancelAnimationFrame(animationRef.current);
     };
   }, []);
 
