@@ -55,7 +55,7 @@ const Hero = () => {
         </motion.div>
 
         {/* Main headline with animated letters */}
-        <h2 className="font-heading text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6">
+        <h1 className="font-heading text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6">
           {/* Line 1 - dramatic entrance from left with glitch */}
           <motion.span
             className="inline-block relative overflow-visible"
