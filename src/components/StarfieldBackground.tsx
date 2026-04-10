@@ -17,7 +17,7 @@ const StarfieldBackground = () => {
 
     const resize = () => {
       const w = window.innerWidth;
-      const h = document.documentElement.scrollHeight;
+      const h = window.innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       canvas.style.width = w + "px";
@@ -34,7 +34,7 @@ const StarfieldBackground = () => {
       const color = isGreen ? GREEN : ORANGE;
       return {
         x: Math.random() * window.innerWidth,
-        y: Math.random() * document.documentElement.scrollHeight,
+        y: Math.random() * window.innerHeight,
         size: Math.random() * 1.8 + 0.4,
         opacity: Math.random() * 0.7 + 0.15,
         speed: Math.random() * 0.15 + 0.02,
