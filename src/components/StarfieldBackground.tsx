@@ -97,7 +97,7 @@ const StarfieldBackground = () => {
         const isGreen = Math.random() < 0.6;
         shootingStars.push({
           x: Math.random() * w * 0.8,
-          y: scrollY + Math.random() * window.innerHeight * 0.4,
+          y: Math.random() * h * 0.4,
           length: Math.random() * 80 + 40,
           speed: Math.random() * 5 + 4,
           opacity: 1,
