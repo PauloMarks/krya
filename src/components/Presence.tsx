@@ -38,7 +38,7 @@ const sections = [
 
 const Presence = () => {
   return (
-    <section className="py-12 sm:py-20 md:py-32 bg-background relative">
+    <section className="py-12 sm:py-20 md:py-32 bg-background/85 relative z-[2]">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container space-y-16 sm:space-y-24">

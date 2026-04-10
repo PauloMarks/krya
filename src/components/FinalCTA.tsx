@@ -6,7 +6,7 @@ import RayBorder from "@/components/ui/ray-border";
 
 const FinalCTA = () => {
   return (
-    <section id="contato" className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative overflow-hidden">
+    <section id="contato" className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative z-[2] overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div
