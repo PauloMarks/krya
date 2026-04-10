@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, X, ExternalLink, Filter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import StarfieldBackground from "@/components/StarfieldBackground";
+import ParticlesBackground from "@/components/ParticlesBackground";
 import RayBorder from "@/components/ui/ray-border";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
@@ -223,7 +223,7 @@ const Portfolio = () => {
   return (
     <main className="min-h-screen bg-background relative overflow-hidden pb-16">
       {/* Global starfield */}
-      <StarfieldBackground />
+      <ParticlesBackground />
       <LanguageSwitcher />
 
       {/* Ambient glow orbs */}

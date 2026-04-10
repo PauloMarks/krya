@@ -24,14 +24,22 @@ const ParticlesBackground = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     const createParticles = () => {
       const particles: Particle[] = [];
-      const particleCount = Math.floor((window.innerWidth * window.innerHeight) / 8000);
+      const isMobile = window.innerWidth < 768;
+      const particleCount = isMobile ? 60 : Math.min(Math.floor((window.innerWidth * window.innerHeight) / 12000), 120);
 
       for (let i = 0; i < particleCount; i++) {
         particles.push({
@@ -121,29 +129,36 @@ const ParticlesBackground = () => {
       particle.pulse += particle.pulseSpeed;
 
       // Wrap around edges
-      if (particle.x < 0) particle.x = canvas.width;
-      if (particle.x > canvas.width) particle.x = 0;
-      if (particle.y < 0) particle.y = canvas.height;
-      if (particle.y > canvas.height) particle.y = 0;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (particle.x < 0) particle.x = w;
+      if (particle.x > w) particle.x = 0;
+      if (particle.y < 0) particle.y = h;
+      if (particle.y > h) particle.y = 0;
     };
 
-    const animate = () => {
-      if (!ctx || !canvas) return;
+    let lastTime = 0;
+    const isMob = window.innerWidth < 768;
+    const fpsInterval = 1000 / (isMob ? 20 : 30);
 
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const animate = (timestamp: number) => {
+      animationRef.current = requestAnimationFrame(animate);
+      const delta = timestamp - lastTime;
+      if (delta < fpsInterval) return;
+      lastTime = timestamp - (delta % fpsInterval);
+
+      if (!ctx || !canvas) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      ctx.clearRect(0, 0, w, h);
 
       const particles = particlesRef.current;
-
-      // Draw connections first
       drawConnections();
-
-      // Update and draw particles
       particles.forEach((particle) => {
         updateParticle(particle);
         drawParticle(particle);
       });
-
-      animationRef.current = requestAnimationFrame(animate);
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -157,7 +172,7 @@ const ParticlesBackground = () => {
 
     resizeCanvas();
     createParticles();
-    animate();
+    animationRef.current = requestAnimationFrame(animate);
 
     window.addEventListener("resize", handleResize);
     window.addEventListener("mousemove", handleMouseMove);
@@ -174,8 +189,8 @@ const ParticlesBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 pointer-events-none"
-      style={{ zIndex: 1 }}
+      className="fixed inset-0 pointer-events-none"
+      style={{ zIndex: 0 }}
     />
   );
 };
