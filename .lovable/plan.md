@@ -1,36 +1,49 @@
 
 
-## Plan: Add "Análise de Sites" Service
+## Plan: SEO, Security & Quality Fixes for KRYA
 
-### What changes
+### Analysis
 
-**1. `src/data/servicesData.ts` -- Add new service entry**
+Many "critical" findings (title, viewport, description) are **false positives** -- they already exist in `index.html`. The scanner likely analyzed the JS-rendered DOM instead of the raw HTML. However, several issues are real and need fixing.
 
-Add a new `ServiceCategory` at the end of the `servicesData` array with:
+### Real Issues to Fix
 
-- **Icon**: `SearchCheck` from lucide-react (or `ScanSearch`)
-- **Slug**: `analise-de-sites`
-- **Name**: `Análise de Sites`
-- **Tagline**: "Descubra o que está travando seu site — e transforme falhas em resultados"
-- **Benefit**: Focused on the 4 pillars: Segurança (SSL), Performance (mobile load), SEO (keywords/structure), UX (navigability)
-- **Audience**: Businesses with existing sites that want to improve security, speed, visibility and user experience
-- **Results**: Metrics around improved PageSpeed, SSL fixes, SEO ranking improvements
-- **3 Modules**:
-  1. **Auditoria Técnica** -- SSL analysis, performance profiling, Core Web Vitals
-  2. **SEO & Conteúdo** -- Keyword analysis, on-page structure, meta tags, sitemap
-  3. **UX & Recomendações** -- Navigability evaluation, mobile usability, detailed report with action items
-- **2 Pricing Plans**:
-  - **Análise Única**: R$ 500 – R$ 1.500 (one-time comprehensive audit with detailed report)
-  - **Manutenção Mensal**: R$ 500 – R$ 3.000/mês (ongoing monitoring, fixes, optimization) -- marked as `popular`
-- **Testimonial**: New fictional testimonial consistent with existing style
-- **ROI, Guarantee, Deadline**: Consistent with other services
+**1. `index.html` -- Add JSON-LD, improve OG tags, add CSP, fix canonical**
 
-**2. `src/data/servicesData.ts` -- Add import**
+- Add `<script type="application/ld+json">` with Organization + WebSite schema
+- Add missing OG tags: `og:url`, `og:locale`
+- Update `og:image` and `twitter:image` to a KRYA-specific URL (currently points to lovable.dev placeholder)
+- Update canonical URL to `https://krya.lovable.app`
+- Add CSP meta tag (permissive enough for the site's external resources)
+- Add Twitter title/description cards
 
-Add a new testimonial image import (reuse an existing one like `testimonialMarcos` to avoid missing asset errors).
+**2. `src/components/Hero.tsx` -- Add H1 tag**
 
-Add `ScanSearch` (or similar) to the lucide-react import.
+- The hero section has no `<h1>`. Wrap the main headline text in an `<h1>` tag for SEO.
+
+**3. `index.html` -- Add analytics placeholder (Microsoft Clarity)**
+
+- Add Clarity script tag (free analytics/heatmap tool -- solves both analytics and heatmap issues at once)
+- Note: requires user to create a Clarity account and provide project ID; we'll add a placeholder comment
+
+**4. Improve CTA accessibility**
+
+- Add `aria-label` attributes to main CTA buttons for better identification
+
+### Items NOT fixable in code (informational)
+
+- **X-Frame-Options / CSP headers**: These are server-level headers. CSP meta tag is a partial solution. Full headers require server/hosting config.
+- **HTML size (195KB)**: This is the rendered SPA output. Vite already minifies in production. Compression (gzip/brotli) is a hosting concern.
+- **A/B Testing**: Requires external tool integration (not a code fix)
+- **Color contrast**: Would need a full audit of all color combinations
+- **OG Image 1200x630**: Requires creating an actual image asset
 
 ### Files Modified
-- `src/data/servicesData.ts` -- new service entry + icon import
+
+- `index.html` -- JSON-LD, CSP, OG improvements, Clarity placeholder
+- `src/components/Hero.tsx` -- Add `<h1>` tag
+
+### Post-implementation
+
+- Generate a PDF report summarizing all fixes and updated scores
 
