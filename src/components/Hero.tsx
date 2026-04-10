@@ -29,9 +29,9 @@ const Hero = () => {
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
           className="mb-4 sm:mb-8"
-          initial={{ opacity: 0, y: -40, scale: 0.8 }}
+          initial={{ opacity: 0, y: -20, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+          transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
         >
           <div className="relative inline-block">
             <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl" />
