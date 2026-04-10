@@ -5,6 +5,10 @@ import { ArrowLeft, ArrowRight, X, ExternalLink, Filter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import StarfieldBackground from "@/components/StarfieldBackground";
 import RayBorder from "@/components/ui/ray-border";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import BottomNav from "@/components/BottomNav";
+import Footer from "@/components/Footer";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 // Import images
 import carDealership from "@/assets/portfolio/car-dealership-new.jpg";
@@ -206,10 +210,15 @@ const Portfolio = () => {
   const [selectedSegment, setSelectedSegment] = useState<BusinessSegment | null>(null);
   const [activeCategory, setActiveCategory] = useState("all");
 
-  const filteredSegments = useMemo(
-    () => activeCategory === "all" ? segments : segments.filter((s) => s.category === activeCategory),
-    [activeCategory]
-  );
+  const filteredSegments = useMemo(() => {
+    const filtered = activeCategory === "all" ? segments : segments.filter((s) => s.category === activeCategory);
+    // Sort: demo (externalLink) cards first
+    return [...filtered].sort((a, b) => {
+      if (a.externalLink && !b.externalLink) return -1;
+      if (!a.externalLink && b.externalLink) return 1;
+      return 0;
+    });
+  }, [activeCategory]);
 
   return (
     <main className="min-h-screen bg-background relative overflow-hidden">
