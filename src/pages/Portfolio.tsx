@@ -223,7 +223,7 @@ const Portfolio = () => {
   return (
     <main className="min-h-screen bg-background relative overflow-hidden pb-16">
       {/* Global starfield */}
-      <StarfieldBackground />
+      <ParticlesBackground />
       <LanguageSwitcher />
 
       {/* Ambient glow orbs */}
