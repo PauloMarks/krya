@@ -1,34 +1,36 @@
 
 
-## Plan: Replace Particles with Starfield Sky Effect
+## Plan: Add "Análise de Sites" Service
 
-### Problem
-The current `ParticlesBackground` renders particles that float randomly with connection lines, but they're not visible because content sections have opaque backgrounds covering them (z-index issue). The user wants a **starry sky** effect -- stars drifting upward behind all text, with shooting stars.
+### What changes
 
-### Solution
-Replace `ParticlesBackground` with an enhanced `StarfieldBackground` that uses green/orange colored stars, shooting stars, and ensure it renders **above** section backgrounds by setting `z-index: 1` on the canvas while keeping `pointer-events-none`. All content sections need their backgrounds to remain but allow the starfield to show through by making section backgrounds slightly transparent or by layering the canvas above backgrounds but below text.
+**1. `src/data/servicesData.ts` -- Add new service entry**
 
-### Changes
+Add a new `ServiceCategory` at the end of the `servicesData` array with:
 
-**1. Index.tsx & Portfolio.tsx -- Switch to StarfieldBackground**
-- Replace `ParticlesBackground` import/usage with `StarfieldBackground`
-- Set canvas z-index to 1 so it renders above section backgrounds but below text (text containers use relative positioning with higher z)
+- **Icon**: `SearchCheck` from lucide-react (or `ScanSearch`)
+- **Slug**: `analise-de-sites`
+- **Name**: `Análise de Sites`
+- **Tagline**: "Descubra o que está travando seu site — e transforme falhas em resultados"
+- **Benefit**: Focused on the 4 pillars: Segurança (SSL), Performance (mobile load), SEO (keywords/structure), UX (navigability)
+- **Audience**: Businesses with existing sites that want to improve security, speed, visibility and user experience
+- **Results**: Metrics around improved PageSpeed, SSL fixes, SEO ranking improvements
+- **3 Modules**:
+  1. **Auditoria Técnica** -- SSL analysis, performance profiling, Core Web Vitals
+  2. **SEO & Conteúdo** -- Keyword analysis, on-page structure, meta tags, sitemap
+  3. **UX & Recomendações** -- Navigability evaluation, mobile usability, detailed report with action items
+- **2 Pricing Plans**:
+  - **Análise Única**: R$ 500 – R$ 1.500 (one-time comprehensive audit with detailed report)
+  - **Manutenção Mensal**: R$ 500 – R$ 3.000/mês (ongoing monitoring, fixes, optimization) -- marked as `popular`
+- **Testimonial**: New fictional testimonial consistent with existing style
+- **ROI, Guarantee, Deadline**: Consistent with other services
 
-**2. StarfieldBackground.tsx -- Enhance with green/orange colors + more stars**
-- Mix green `(34, 197, 94)` and orange `(249, 115, 22)` stars (~60% green, 40% orange)
-- Increase star count: 100 mobile, 200 desktop for a denser sky
-- Keep shooting stars with green trails
-- Add occasional orange shooting stars
-- Set `z-index: 1` so stars float above section backgrounds
-- Keep `pointer-events-none` so clicks pass through
+**2. `src/data/servicesData.ts` -- Add import**
 
-**3. Ensure text stays above stars**
-- Add `relative z-10` to all major section wrapper `<section>` elements so text content renders above the starfield canvas
-- This ensures stars visually pass "behind" the text
+Add a new testimonial image import (reuse an existing one like `testimonialMarcos` to avoid missing asset errors).
+
+Add `ScanSearch` (or similar) to the lucide-react import.
 
 ### Files Modified
-- `src/components/StarfieldBackground.tsx` -- enhance colors and density
-- `src/pages/Index.tsx` -- swap ParticlesBackground for StarfieldBackground
-- `src/pages/Portfolio.tsx` -- same swap
-- Multiple section components -- add `relative z-10` to section wrappers if not already present
+- `src/data/servicesData.ts` -- new service entry + icon import
 
