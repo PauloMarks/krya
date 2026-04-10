@@ -73,10 +73,10 @@ const Mechanism = () => {
               <StaggerItem key={index} variant="scale">
                 <motion.div 
                   className="relative group h-full"
-                  whileHover={{ y: -8 }}
+                  whileHover={{ y: -8, scale: 1.02 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="p-8 rounded-2xl bg-gradient-card border border-border hover:border-primary/40 transition-all duration-300 h-full card-holographic hover:glow-border">
+                  <div className="p-8 rounded-2xl bg-gradient-card border border-border hover:border-primary/40 transition-all duration-300 h-full card-holographic hover:glow-border hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]">
                     {/* Animated number badge */}
                     <motion.div 
                       className="absolute -top-4 left-8 px-3 py-1 rounded-full bg-primary text-primary-foreground text-sm font-bold"
