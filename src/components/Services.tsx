@@ -169,7 +169,68 @@ const Services = () => {
               </p>
             </div>
 
-            {/* Audience & Results */}
+            {/* Pricing cards */}
+            {/* Mobile carousel */}
+            <div className="sm:hidden relative mb-8">
+              <motion.div
+                key={currentPlanIndex}
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -50 }}
+                transition={{ duration: 0.3 }}
+              >
+                {plans[currentPlanIndex] && (
+                  <PricingCard
+                    plan={plans[currentPlanIndex]}
+                    serviceName={currentService.name}
+                    whatsappLink={whatsappLink}
+                  />
+                )}
+              </motion.div>
+
+              {plans.length > 1 && (
+                <>
+                  <button
+                    onClick={prevPlan}
+                    disabled={currentPlanIndex === 0}
+                    className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 w-8 h-8 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground disabled:opacity-30 transition-opacity z-10"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={nextPlan}
+                    disabled={currentPlanIndex === plans.length - 1}
+                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 w-8 h-8 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground disabled:opacity-30 transition-opacity z-10"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
+
+              <div className="flex justify-center gap-2 mt-6">
+                {plans.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrentPlanIndex(i)}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      i === currentPlanIndex ? "w-6 bg-primary" : "bg-muted-foreground/30"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Desktop grid */}
+            <div className="hidden sm:grid sm:grid-cols-2 gap-6 mb-8">
+              {plans.map((plan) => (
+                <PricingCard
+                  key={plan.name}
+                  plan={plan}
+                  serviceName={currentService.name}
+                  whatsappLink={whatsappLink}
+                />
+              ))}
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -323,68 +384,6 @@ const Services = () => {
               </motion.div>
             </div>
 
-            {/* Pricing cards */}
-            {/* Mobile carousel */}
-            <div className="sm:hidden relative">
-              <motion.div
-                key={currentPlanIndex}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -50 }}
-                transition={{ duration: 0.3 }}
-              >
-                {plans[currentPlanIndex] && (
-                  <PricingCard
-                    plan={plans[currentPlanIndex]}
-                    serviceName={currentService.name}
-                    whatsappLink={whatsappLink}
-                  />
-                )}
-              </motion.div>
-
-              {plans.length > 1 && (
-                <>
-                  <button
-                    onClick={prevPlan}
-                    disabled={currentPlanIndex === 0}
-                    className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 w-8 h-8 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground disabled:opacity-30 transition-opacity z-10"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={nextPlan}
-                    disabled={currentPlanIndex === plans.length - 1}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 w-8 h-8 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground disabled:opacity-30 transition-opacity z-10"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </>
-              )}
-
-              <div className="flex justify-center gap-2 mt-6">
-                {plans.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentPlanIndex(i)}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      i === currentPlanIndex ? "w-6 bg-primary" : "bg-muted-foreground/30"
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
-
-            {/* Desktop grid */}
-            <div className="hidden sm:grid sm:grid-cols-2 gap-6">
-              {plans.map((plan) => (
-                <PricingCard
-                  key={plan.name}
-                  plan={plan}
-                  serviceName={currentService.name}
-                  whatsappLink={whatsappLink}
-                />
-              ))}
-            </div>
 
             {/* Link to full page */}
             <div className="mt-8 text-center">
