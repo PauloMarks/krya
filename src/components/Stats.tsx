@@ -99,7 +99,7 @@ const Stats = () => {
               whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
             >
               <StatCard stat={stat} index={index} />
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
