@@ -10,7 +10,7 @@ const Hero = () => {
   const stats = [
     { value: "100+", label: "Projetos entregues" },
     { value: "50+", label: "Clientes satisfeitos" },
-    { value: "12", label: "Tipos de serviços" },
+    { value: "10", label: "Tipos de serviços" },
     { value: "24h", label: "Resposta rápida" },
   ];
 
@@ -128,7 +128,7 @@ const Hero = () => {
           transition={{ duration: 0.2, delay: 0.35 }}
         >
           <span>Você agora tem uma agência que entrega </span>
-          {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards"].map((word, i) => {
+          {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards", "análise de sistemas"].map((word, i) => {
             const isOrange = i % 2 === 0;
             return (
               <motion.span
@@ -150,7 +150,7 @@ const Hero = () => {
                   transition: { duration: 0.2 }
                 }}
               >
-                {word}{i < 8 ? <span className="text-muted-foreground font-normal">, </span> : " "}
+                {word}{i < 9 ? <span className="text-muted-foreground font-normal">, </span> : " "}
               </motion.span>
             );
           })}
