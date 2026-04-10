@@ -10,7 +10,7 @@ const Hero = () => {
   const stats = [
     { value: "100+", label: "Projetos entregues" },
     { value: "50+", label: "Clientes satisfeitos" },
-    { value: "12", label: "Tipos de serviços" },
+    { value: "10", label: "Tipos de serviços" },
     { value: "24h", label: "Resposta rápida" },
   ];
 
