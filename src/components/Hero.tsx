@@ -170,7 +170,7 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.2 }}
         >
-          <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group" aria-label="Entrar em contato via WhatsApp para transformar sua ideia em lucro">
+          <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group" aria-label="Entrar em contato via WhatsApp para transformar sua ideia em lucro" data-cta="primary">
             <RayBorder>
               <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,40%,22%)] !via-[hsl(145,45%,16%)] !to-[hsl(145,50%,12%)] !shadow-[0_6px_0_hsl(145_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(145_80%_42%/0.4),0_0_80px_hsl(145_80%_42%/0.2)] w-full">
                 <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
@@ -180,7 +180,7 @@ const Hero = () => {
               </Button>
             </RayBorder>
           </a>
-          <a href="#servicos">
+          <a href="#servicos" data-cta="secondary" aria-label="Ver nossos serviços">
             <RayBorder>
               <Button variant="heroOutline" size="xl" className="w-full">
                 <span className="flex flex-col items-center leading-tight">
