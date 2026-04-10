@@ -93,9 +93,10 @@ const Stats = () => {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
           {statsData.map((stat, index) => (
-            <div
+            <motion.div
               key={index}
-              className="rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all"
+              className="rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+              whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
             >
               <StatCard stat={stat} index={index} />
             </div>

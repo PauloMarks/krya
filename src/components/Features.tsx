@@ -96,8 +96,8 @@ const Features = () => {
             return (
               <StaggerItem key={index} variant="slideUp">
                 <motion.div
-                  className="group p-5 sm:p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/40 transition-all duration-300 h-full text-center"
-                  whileHover={{ y: -6, transition: { duration: 0.3 } }}
+                  className="group p-5 sm:p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/40 transition-all duration-300 h-full text-center hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+                  whileHover={{ y: -6, scale: 1.03, transition: { duration: 0.3 } }}
                 >
                   <motion.div
                     className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors"
