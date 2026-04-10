@@ -118,7 +118,7 @@ const Hero = () => {
               delay={0.5}
             />
           </motion.span>
-        </h2>
+        </h1>
 
         {/* Subheadline - cascading word reveal */}
         <motion.div 
