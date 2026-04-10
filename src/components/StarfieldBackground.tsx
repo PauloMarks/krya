@@ -146,12 +146,8 @@ const StarfieldBackground = () => {
     animationRef.current = requestAnimationFrame(draw);
     window.addEventListener("resize", resize);
 
-    const resizeObserver = new ResizeObserver(() => resize());
-    resizeObserver.observe(document.body);
-
     return () => {
       window.removeEventListener("resize", resize);
-      resizeObserver.disconnect();
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
     };
   }, []);
@@ -159,7 +155,7 @@ const StarfieldBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute top-0 left-0 w-full pointer-events-none"
+      className="fixed inset-0 pointer-events-none"
       style={{ zIndex: 1 }}
     />
   );
