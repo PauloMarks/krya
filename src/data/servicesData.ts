@@ -7,6 +7,7 @@ import {
   Bot,
   FileCode2,
   Target,
+  ScanSearch,
 } from "lucide-react";
 import testimonialCarlos from "@/assets/testimonial-carlos.jpg";
 import testimonialAna from "@/assets/testimonial-ana.jpg";
@@ -238,6 +239,29 @@ export const servicesData: ServiceCategory[] = [
     plans: [
       { name: "Essencial", price: "R$ 300", features: ["Vídeo até 30 segundos", "Roteiro + edição profissional", "Trilha sonora licenciada", "Legendas em português", "2 formatos (Feed + Stories)", "2 revisões inclusas", "Entrega em 5 dias úteis"] },
       { name: "Impacto", price: "R$ 700", popular: true, features: ["Tudo do plano Essencial", "Vídeo até 60 segundos", "Motion graphics animado", "4 formatos (todas as redes)", "Locução profissional", "Thumbnail personalizada", "4 revisões inclusas"] },
+    ],
+  },
+  {
+    icon: ScanSearch,
+    slug: "analise-de-sites",
+    name: "Análise de Sites",
+    tagline: "Descubra o que está travando seu site — e transforme falhas em resultados",
+    benefit: "Avaliação completa em 4 pilares: Segurança (SSL e vulnerabilidades), Performance (velocidade mobile), SEO (palavras-chave e estrutura) e Experiência do Usuário (navegabilidade e usabilidade). Relatório detalhado com recomendações práticas.",
+    audience: "Empresas e profissionais que já possuem um site no ar mas não sabem por que não gera resultados — problemas de segurança, lentidão, baixo ranqueamento no Google ou alta taxa de rejeição.",
+    results: "Melhoria média de 45 pontos no PageSpeed, correção de falhas SSL em 100% dos casos, aumento de 60% no tráfego orgânico e redução de 35% na taxa de rejeição após implementação das recomendações.",
+    modules: [
+      { title: "Auditoria Técnica", scope: "Análise completa do certificado SSL e vulnerabilidades, profiling de performance com Core Web Vitals (LCP, FID, CLS), teste de carregamento mobile e desktop, verificação de infraestrutura e hospedagem.", deliverables: ["Relatório SSL/Segurança", "Score Core Web Vitals", "Diagnóstico de performance"] },
+      { title: "SEO & Conteúdo", scope: "Pesquisa de palavras-chave do nicho, análise de estrutura on-page (headings, meta tags, alt text), verificação de sitemap e robots.txt, auditoria de links internos e externos, análise de concorrentes.", deliverables: ["Mapa de keywords", "Checklist SEO on-page", "Análise de concorrentes"] },
+      { title: "UX & Recomendações", scope: "Avaliação de navegabilidade e usabilidade em mobile e desktop, análise de fluxo do usuário, identificação de pontos de atrito, relatório final consolidado com priorização de correções e roadmap de melhorias.", deliverables: ["Relatório UX completo", "Roadmap de melhorias", "Plano de ação priorizado"] },
+    ],
+    deadline: "5 a 7 dias úteis (análise única) / Relatório mensal contínuo",
+    testimonial: { name: "Marcos R.", role: "Dono de e-commerce de moda", text: "Descobrimos que nosso site demorava 8 segundos para carregar no celular e o SSL estava mal configurado. Após as correções da KRYA, o PageSpeed foi de 32 para 91 e as vendas orgânicas dobraram em 2 meses.", result: "+184% vendas orgânicas", photo: testimonialMarcos },
+    roiJustification: "Um site lento perde 53% dos visitantes mobile. Corrigir performance e SEO transforma tráfego desperdiçado em clientes reais — sem gastar mais em anúncios.",
+    roiMetric: "Até 3x mais conversões sem aumentar investimento em ads",
+    guarantee: "Se a análise não identificar pelo menos 10 pontos de melhoria acionáveis, devolvemos 100% do valor",
+    plans: [
+      { name: "Análise Única", price: "R$ 500 – R$ 1.500", features: ["Auditoria completa dos 4 pilares", "Relatório detalhado com 20+ páginas", "Teste SSL e vulnerabilidades", "Score PageSpeed mobile e desktop", "Pesquisa de palavras-chave", "Análise de concorrentes SEO", "Avaliação UX com heatmap", "Roadmap priorizado de melhorias", "Reunião de apresentação dos resultados"] },
+      { name: "Manutenção Mensal", price: "R$ 500 – R$ 3.000/mês", popular: true, features: ["Tudo da Análise Única", "Monitoramento contínuo de segurança", "Relatório mensal de performance", "Correções técnicas inclusas", "Otimização SEO on-page mensal", "Acompanhamento de Core Web Vitals", "Testes A/B de usabilidade", "Suporte prioritário via WhatsApp", "Reunião mensal de resultados"] },
     ],
   },
 ];
