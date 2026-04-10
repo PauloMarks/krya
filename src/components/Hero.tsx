@@ -128,27 +128,32 @@ const Hero = () => {
           transition={{ duration: 0.2, delay: 0.35 }}
         >
           <span>Você agora tem uma agência que entrega </span>
-          {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards"].map((word, i) => (
-            <motion.span
-              key={i}
-              className="text-primary font-semibold inline-block relative"
-              initial={{ opacity: 0, scale: 0.5, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ 
-                delay: 0.4 + i * 0.03, 
-                duration: 0.2, 
-                type: "spring", 
-                stiffness: 200 
-              }}
-              whileHover={{ 
-                scale: 1.15, 
-                textShadow: "0 0 20px hsl(145 80% 42% / 0.8)",
-                transition: { duration: 0.2 }
-              }}
-            >
-              {word}{i < 8 ? <span className="text-muted-foreground font-normal">, </span> : " "}
-            </motion.span>
-          ))}
+          {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards"].map((word, i) => {
+            const isOrange = i % 2 === 0;
+            return (
+              <motion.span
+                key={i}
+                className={`${isOrange ? "text-orange-400" : "text-primary"} font-semibold inline-block relative`}
+                initial={{ opacity: 0, scale: 0.5, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ 
+                  delay: 0.4 + i * 0.03, 
+                  duration: 0.2, 
+                  type: "spring", 
+                  stiffness: 200 
+                }}
+                whileHover={{ 
+                  scale: 1.15, 
+                  textShadow: isOrange
+                    ? "0 0 20px rgba(249, 115, 22, 0.8)"
+                    : "0 0 20px hsl(145 80% 42% / 0.8)",
+                  transition: { duration: 0.2 }
+                }}
+              >
+                {word}{i < 8 ? <span className="text-muted-foreground font-normal">, </span> : " "}
+              </motion.span>
+            );
+          })}
           <motion.span
             initial={{ opacity: 0, filter: "blur(5px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
