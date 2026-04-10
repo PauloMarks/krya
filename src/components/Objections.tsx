@@ -28,7 +28,7 @@ const Objections = () => {
   ];
 
   return (
-    <section className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative particle-dots">
+    <section className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative z-[2] particle-dots">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">

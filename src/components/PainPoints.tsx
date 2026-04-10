@@ -28,7 +28,7 @@ const PainPoints = () => {
   ];
 
   return (
-    <section className="py-12 sm:py-20 md:py-32 bg-background relative scan-line-overlay particle-dots">
+    <section className="py-12 sm:py-20 md:py-32 bg-background relative z-[2] scan-line-overlay particle-dots">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">

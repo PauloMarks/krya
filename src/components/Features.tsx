@@ -72,7 +72,7 @@ const features = [
 
 const Features = () => {
   return (
-    <section className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative overflow-hidden">
+    <section className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative z-[2] overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
       <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.01)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.01)_1px,transparent_1px)] bg-[size:40px_40px]" />
 
