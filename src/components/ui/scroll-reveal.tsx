@@ -16,23 +16,23 @@ const variants: Record<string, Variants> = {
     visible: { opacity: 1 },
   },
   slideUp: {
-    hidden: { opacity: 0, y: 60 },
+    hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0 },
   },
   slideLeft: {
-    hidden: { opacity: 0, x: -60 },
+    hidden: { opacity: 0, x: -30 },
     visible: { opacity: 1, x: 0 },
   },
   slideRight: {
-    hidden: { opacity: 0, x: 60 },
+    hidden: { opacity: 0, x: 30 },
     visible: { opacity: 1, x: 0 },
   },
   scale: {
-    hidden: { opacity: 0, scale: 0.8 },
+    hidden: { opacity: 0, scale: 0.9 },
     visible: { opacity: 1, scale: 1 },
   },
   blur: {
-    hidden: { opacity: 0, filter: "blur(10px)" },
+    hidden: { opacity: 0, filter: "blur(6px)" },
     visible: { opacity: 1, filter: "blur(0px)" },
   },
 };
@@ -42,11 +42,11 @@ export const ScrollReveal = ({
   className,
   variant = "slideUp",
   delay = 0,
-  duration = 0.6,
+  duration = 0.4,
   once = true,
 }: ScrollRevealProps) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once, margin: "-100px" });
+  const isInView = useInView(ref, { once, margin: "-50px" });
 
   return (
     <motion.div
@@ -76,11 +76,11 @@ interface StaggerContainerProps {
 export const StaggerContainer = ({
   children,
   className,
-  staggerDelay = 0.1,
+  staggerDelay = 0.06,
   once = true,
 }: StaggerContainerProps) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once, margin: "-100px" });
+  const isInView = useInView(ref, { once, margin: "-50px" });
 
   return (
     <motion.div
@@ -114,7 +114,7 @@ export const StaggerItem = ({
     <motion.div
       variants={variants[variant]}
       transition={{
-        duration: 0.5,
+        duration: 0.35,
         ease: [0.25, 0.1, 0.25, 1],
       }}
       className={className}

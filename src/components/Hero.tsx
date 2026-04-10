@@ -29,9 +29,9 @@ const Hero = () => {
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
           className="mb-4 sm:mb-8"
-          initial={{ opacity: 0, y: -40, scale: 0.8 }}
+          initial={{ opacity: 0, y: -20, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+          transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
         >
           <div className="relative inline-block">
             <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl" />
@@ -46,9 +46,9 @@ const Hero = () => {
         {/* Badge with scan effect */}
         <motion.div 
           className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-secondary/30 border border-primary/20 mb-4 sm:mb-8 glow-border scan-line-overlay"
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.3, delay: 0.15 }}
         >
           <Zap className="w-4 h-4 text-primary" />
           <span className="text-xs sm:text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
@@ -59,21 +59,21 @@ const Hero = () => {
           {/* Line 1 - dramatic entrance from left with glitch */}
           <motion.span
             className="inline-block relative overflow-visible"
-            initial={{ opacity: 0, x: -100, rotateZ: -3 }}
-            animate={{ opacity: 1, x: 0, rotateZ: 0 }}
-            transition={{ duration: 0.9, delay: 0.3, type: "spring", stiffness: 60, damping: 12 }}
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
           >
             <AnimatedText 
               text="Pare de depender de freelancers." 
               animation="glitch" 
-              delay={0.2}
+              delay={0.1}
             />
             {/* Animated strike-through line */}
             <motion.span
               className="absolute left-0 top-1/2 h-[3px] rounded-full bg-gradient-to-r from-primary via-primary to-transparent"
               initial={{ scaleX: 0, transformOrigin: "left" }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.6, delay: 2, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.4, delay: 1, ease: [0.22, 1, 0.36, 1] }}
               style={{ width: "100%" }}
             />
             {/* Flash effect on strike */}
@@ -81,7 +81,7 @@ const Hero = () => {
               className="absolute inset-0 bg-primary/20 rounded"
               initial={{ opacity: 0 }}
               animate={{ opacity: [0, 0.4, 0] }}
-              transition={{ duration: 0.4, delay: 2 }}
+              transition={{ duration: 0.3, delay: 1 }}
             />
           </motion.span>
           <br />
@@ -89,16 +89,16 @@ const Hero = () => {
           {/* Line 2 - explosive scale-in with neon glow */}
           <motion.span
             className="inline-block mt-2 relative"
-            initial={{ opacity: 0, scale: 0.3, filter: "blur(20px)", y: 40 }}
+            initial={{ opacity: 0, scale: 0.5, filter: "blur(10px)", y: 20 }}
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
-            transition={{ duration: 1.2, delay: 1, type: "spring", stiffness: 60, damping: 10 }}
+            transition={{ duration: 0.5, delay: 0.4, type: "spring", stiffness: 100, damping: 15 }}
           >
             <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl" />
             <span className="relative text-primary drop-shadow-[0_0_30px_hsl(145_80%_42%/0.6)]">
               <AnimatedText 
                 text="A KRYA constrói tudo" 
                 animation="neon" 
-                delay={0.8}
+                delay={0.3}
               />
             </span>
             <div className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent" />
@@ -108,14 +108,14 @@ const Hero = () => {
           {/* Line 3 - slide up with typewriter scan */}
           <motion.span
             className="inline-block mt-1"
-            initial={{ opacity: 0, y: 50, clipPath: "inset(100% 0 0 0)" }}
-            animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" }}
-            transition={{ duration: 0.8, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <AnimatedText 
               text="que seu negócio precisa." 
               animation="cyber" 
-              delay={1.4}
+              delay={0.5}
             />
           </motion.span>
         </h2>
@@ -125,7 +125,7 @@ const Hero = () => {
           className="text-sm sm:text-base md:text-xl text-muted-foreground max-w-3xl mx-auto mb-6 sm:mb-10 leading-relaxed px-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 2 }}
+          transition={{ duration: 0.3, delay: 0.7 }}
         >
           <span>Você agora tem uma agência que entrega </span>
           {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards"].map((word, i) => (
@@ -135,8 +135,8 @@ const Hero = () => {
               initial={{ opacity: 0, scale: 0.5, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ 
-                delay: 2.3 + i * 0.15, 
-                duration: 0.5, 
+                delay: 0.8 + i * 0.06, 
+                duration: 0.3, 
                 type: "spring", 
                 stiffness: 150 
               }}
@@ -152,7 +152,7 @@ const Hero = () => {
           <motion.span
             initial={{ opacity: 0, filter: "blur(5px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ delay: 4, duration: 1 }}
+            transition={{ delay: 1.5, duration: 0.5 }}
           >
             com qualidade de empresa grande — mesmo que você esteja começando pequeno.
           </motion.span>
@@ -163,7 +163,7 @@ const Hero = () => {
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
+          transition={{ duration: 0.4, delay: 0.4 }}
         >
           <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group">
             <RayBorder>
@@ -192,7 +192,7 @@ const Hero = () => {
           className="mt-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.9 }}
+          transition={{ duration: 0.4, delay: 0.5 }}
         >
           <a href="/portfolio">
             <RayBorder rounded="rounded-xl">
@@ -208,7 +208,7 @@ const Hero = () => {
           className="mt-8 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 max-w-2xl mx-auto"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
+          transition={{ duration: 0.4, delay: 0.6 }}
         >
           {stats.map((stat, index) => (
             <motion.div 
@@ -216,7 +216,7 @@ const Hero = () => {
               className="text-center group"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1 + index * 0.15 }}
+              transition={{ duration: 0.3, delay: 0.7 + index * 0.08 }}
             >
               <motion.div 
                 className="text-xl sm:text-3xl font-bold text-primary"
