@@ -192,7 +192,7 @@ const Hero = () => {
           className="mt-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.9 }}
+          transition={{ duration: 0.4, delay: 0.5 }}
         >
           <a href="/portfolio">
             <RayBorder rounded="rounded-xl">
@@ -208,7 +208,7 @@ const Hero = () => {
           className="mt-8 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-8 max-w-2xl mx-auto"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1 }}
+          transition={{ duration: 0.4, delay: 0.6 }}
         >
           {stats.map((stat, index) => (
             <motion.div 
@@ -216,7 +216,7 @@ const Hero = () => {
               className="text-center group"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1 + index * 0.15 }}
+              transition={{ duration: 0.3, delay: 0.7 + index * 0.08 }}
             >
               <motion.div 
                 className="text-xl sm:text-3xl font-bold text-primary"
