@@ -46,9 +46,21 @@ const StarfieldBackground = () => {
     let lastTime = 0;
     const fps = isMobile ? 20 : 30;
     const frameInterval = 1000 / fps;
+    let paused = false;
+
+    const handleVisibility = () => {
+      paused = document.hidden;
+      if (!paused) {
+        lastTime = 0;
+        animationRef.current = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
 
     const draw = (timestamp: number) => {
+      if (paused) return;
       animationRef.current = requestAnimationFrame(draw);
+      if (!lastTime) { lastTime = timestamp; return; }
       const delta = timestamp - lastTime;
       if (delta < frameInterval) return;
       lastTime = timestamp - (delta % frameInterval);
