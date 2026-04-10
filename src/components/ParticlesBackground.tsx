@@ -129,10 +129,12 @@ const ParticlesBackground = () => {
       particle.pulse += particle.pulseSpeed;
 
       // Wrap around edges
-      if (particle.x < 0) particle.x = canvas.width;
-      if (particle.x > canvas.width) particle.x = 0;
-      if (particle.y < 0) particle.y = canvas.height;
-      if (particle.y > canvas.height) particle.y = 0;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (particle.x < 0) particle.x = w;
+      if (particle.x > w) particle.x = 0;
+      if (particle.y < 0) particle.y = h;
+      if (particle.y > h) particle.y = 0;
     };
 
     let lastTime = 0;
