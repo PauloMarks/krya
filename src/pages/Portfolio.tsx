@@ -225,6 +225,9 @@ const Portfolio = () => {
       {/* Global starfield */}
       <StarfieldBackground />
       <LanguageSwitcher />
+
+      {/* Ambient glow orbs */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[10%] left-[20%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[180px] animate-pulse" />
         <div className="absolute bottom-[20%] right-[10%] w-[400px] h-[400px] bg-accent/5 rounded-full blur-[150px]" style={{ animationDelay: "1s" }} />
       </div>
@@ -506,20 +509,9 @@ const Portfolio = () => {
         )}
       </AnimatePresence>
 
-      {/* Footer */}
-      <footer className="relative py-8 border-t border-border/20">
-        <div className="section-container flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <img src={kryaLogo} alt="KRYA" className="h-6 w-auto opacity-50" />
-            <span className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} KRYA
-            </span>
-          </div>
-          <p className="text-[10px] text-muted-foreground/60">
-            Feito com 💚 em Brasília
-          </p>
-        </div>
-      </footer>
+      <Footer />
+      <WhatsAppButton />
+      <BottomNav />
     </main>
   );
 };
