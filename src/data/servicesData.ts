@@ -243,11 +243,11 @@ export const servicesData: ServiceCategory[] = [
   },
   {
     icon: ScanSearch,
-    slug: "analise-de-sites",
-    name: "Análise de Sites",
-    tagline: "Descubra o que está travando seu site — e transforme falhas em resultados",
-    benefit: "Avaliação completa em 4 pilares: Segurança (SSL e vulnerabilidades), Performance (velocidade mobile), SEO (palavras-chave e estrutura) e Experiência do Usuário (navegabilidade e usabilidade). Relatório detalhado com recomendações práticas.",
-    audience: "Empresas e profissionais que já possuem um site no ar mas não sabem por que não gera resultados — problemas de segurança, lentidão, baixo ranqueamento no Google ou alta taxa de rejeição.",
+    slug: "analise-de-sistemas",
+    name: "Análise de Sistemas e Sites",
+    tagline: "Descubra o que está travando sua presença digital — e transforme falhas em resultados",
+    benefit: "Análise completa de sistemas e sites, abrangendo dashboards, lojas virtuais, microsites e todo tipo de presença digital. Focamos em quatro pilares: segurança, performance, SEO e experiência do usuário. Realizamos uma auditoria completa, identificando falhas de segurança, otimizando o tempo de carregamento, analisando palavras-chave e a usabilidade do site.",
+    audience: "Empresas e profissionais com qualquer tipo de presença digital — sites, sistemas, dashboards, e-commerces ou microsites — que precisam identificar por que não geram resultados esperados.",
     results: "Melhoria média de 45 pontos no PageSpeed, correção de falhas SSL em 100% dos casos, aumento de 60% no tráfego orgânico e redução de 35% na taxa de rejeição após implementação das recomendações.",
     modules: [
       { title: "Auditoria Técnica", scope: "Análise completa do certificado SSL e vulnerabilidades, profiling de performance com Core Web Vitals (LCP, FID, CLS), teste de carregamento mobile e desktop, verificação de infraestrutura e hospedagem.", deliverables: ["Relatório SSL/Segurança", "Score Core Web Vitals", "Diagnóstico de performance"] },
@@ -256,7 +256,7 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "5 a 7 dias úteis (análise única) / Relatório mensal contínuo",
     testimonial: { name: "Marcos R.", role: "Dono de e-commerce de moda", text: "Descobrimos que nosso site demorava 8 segundos para carregar no celular e o SSL estava mal configurado. Após as correções da KRYA, o PageSpeed foi de 32 para 91 e as vendas orgânicas dobraram em 2 meses.", result: "+184% vendas orgânicas", photo: testimonialMarcos },
-    roiJustification: "Um site lento perde 53% dos visitantes mobile. Corrigir performance e SEO transforma tráfego desperdiçado em clientes reais — sem gastar mais em anúncios.",
+    roiJustification: "Ao corrigir falhas e otimizar, sua presença digital se torna mais segura, rápida, visível e eficaz — sem gastar mais em anúncios.",
     roiMetric: "Até 3x mais conversões sem aumentar investimento em ads",
     guarantee: "Se a análise não identificar pelo menos 10 pontos de melhoria acionáveis, devolvemos 100% do valor",
     plans: [
