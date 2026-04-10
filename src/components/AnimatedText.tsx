@@ -12,12 +12,12 @@ interface AnimatedTextProps {
 
 const animationVariants: Record<string, Variants> = {
   wave: {
-    hidden: { y: 20, opacity: 0 },
+    hidden: { y: 15, opacity: 0 },
     visible: (i: number) => ({
       y: 0,
       opacity: 1,
       transition: {
-        delay: i * 0.03,
+        delay: i * 0.015,
         type: "spring" as const,
         damping: 12,
         stiffness: 200,
@@ -30,13 +30,13 @@ const animationVariants: Record<string, Variants> = {
     },
   },
   bounce: {
-    hidden: { y: 50, opacity: 0, scale: 0.5 },
+    hidden: { y: 30, opacity: 0, scale: 0.5 },
     visible: (i: number) => ({
       y: 0,
       opacity: 1,
       scale: 1,
       transition: {
-        delay: i * 0.04,
+        delay: i * 0.02,
         type: "spring" as const,
         damping: 10,
         stiffness: 150,
@@ -54,7 +54,7 @@ const animationVariants: Record<string, Variants> = {
       opacity: 1,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.03,
+        delay: i * 0.015,
         duration: 0.4,
       },
     }),
@@ -70,7 +70,7 @@ const animationVariants: Record<string, Variants> = {
       x: 0,
       opacity: 1,
       transition: {
-        delay: i * 0.02,
+        delay: i * 0.01,
         type: "spring" as const,
         damping: 15,
         stiffness: 200,
@@ -88,7 +88,7 @@ const animationVariants: Record<string, Variants> = {
       scale: 1,
       opacity: 1,
       transition: {
-        delay: i * 0.04,
+        delay: i * 0.02,
         type: "spring" as const,
         damping: 8,
         stiffness: 200,
@@ -111,7 +111,7 @@ const animationVariants: Record<string, Variants> = {
       x: 0,
       skewX: 0,
       transition: {
-        delay: i * 0.02,
+        delay: i * 0.01,
         duration: 0.3,
         ease: [0.25, 0.1, 0.25, 1],
       },
@@ -139,8 +139,8 @@ const animationVariants: Record<string, Variants> = {
       y: 0,
       rotateX: 0,
       transition: {
-        delay: i * 0.05,
-        duration: 0.5,
+        delay: i * 0.02,
+        duration: 0.3,
         ease: [0.25, 0.1, 0.25, 1],
       },
     }),
@@ -161,8 +161,8 @@ const animationVariants: Record<string, Variants> = {
       y: 0,
       filter: "blur(0px)",
       transition: {
-        delay: i * 0.03,
-        duration: 0.6,
+        delay: i * 0.015,
+        duration: 0.3,
         ease: [0.25, 0.1, 0.25, 1],
       },
     }),
@@ -183,8 +183,8 @@ const animationVariants: Record<string, Variants> = {
       scale: 1,
       filter: "brightness(1)",
       transition: {
-        delay: i * 0.04,
-        duration: 0.4,
+        delay: i * 0.02,
+        duration: 0.25,
         ease: "easeOut",
       },
     }),
@@ -204,7 +204,7 @@ const animationVariants: Record<string, Variants> = {
       opacity: 1,
       clipPath: "inset(0 0% 0 0)",
       transition: {
-        delay: i * 0.02,
+        delay: i * 0.01,
         duration: 0.4,
         ease: [0.25, 0.1, 0.25, 1],
       },
@@ -221,7 +221,7 @@ const AnimatedText = ({
   text,
   className = "",
   delay = 0,
-  staggerDelay = 0.03,
+  staggerDelay = 0.015,
   animation = "wave",
   triggerOnScroll = false,
 }: AnimatedTextProps) => {

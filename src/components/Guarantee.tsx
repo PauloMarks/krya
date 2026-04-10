@@ -54,7 +54,7 @@ const Guarantee = () => {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.3 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
             >
               Se a entrega não parecer nível "empresa grande", você exige ajustes até ficar impecável.
             </motion.p>
@@ -64,7 +64,7 @@ const Guarantee = () => {
               initial={{ scale: 0.8, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.5, type: "spring" }}
+              transition={{ duration: 0.3, delay: 0.2, type: "spring" }}
             >
               Simples assim.
             </motion.p>
