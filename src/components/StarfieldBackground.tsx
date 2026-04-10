@@ -61,23 +61,11 @@ const StarfieldBackground = () => {
       lastTime = timestamp - (delta % frameInterval);
 
       const w = window.innerWidth;
-      const h = document.documentElement.scrollHeight;
+      const h = window.innerHeight;
 
       ctx.clearRect(0, 0, w, h);
 
-      const scrollY = window.scrollY;
-      const viewTop = scrollY - 50;
-      const viewBottom = scrollY + window.innerHeight + 50;
-
       for (const star of stars) {
-        if (star.y < viewTop || star.y > viewBottom) {
-          star.y -= star.speed;
-          if (star.y < -10) {
-            star.y = h + 10;
-            star.x = Math.random() * w;
-          }
-          continue;
-        }
 
         star.pulse += star.pulseSpeed;
         const a = star.opacity * (0.4 + 0.6 * Math.sin(star.pulse));
