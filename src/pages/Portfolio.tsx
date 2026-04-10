@@ -214,9 +214,7 @@ const Portfolio = () => {
   return (
     <main className="min-h-screen bg-background relative overflow-hidden">
       {/* Global starfield */}
-      <div className="fixed inset-0 pointer-events-none">
-        <StarfieldBackground />
-      </div>
+      <StarfieldBackground />
 
       {/* Ambient glow orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
