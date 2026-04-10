@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, X, ExternalLink, Filter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import ParticlesBackground from "@/components/ParticlesBackground";
+import StarfieldBackground from "@/components/StarfieldBackground";
 import RayBorder from "@/components/ui/ray-border";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";

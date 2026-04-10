@@ -17,12 +17,12 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import ParticlesBackground from "@/components/ParticlesBackground";
+import StarfieldBackground from "@/components/StarfieldBackground";
 
 const Index = () => {
   return (
     <main className="min-h-screen bg-background pb-16 relative">
-      <ParticlesBackground />
+      <StarfieldBackground />
 
       {/* Ambient glow orbs — same as Portfolio */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
