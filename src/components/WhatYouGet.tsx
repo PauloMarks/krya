@@ -69,7 +69,7 @@ const WhatYouGet = () => {
                     ? "bg-gradient-card border-primary/40 glow-border-intense"
                     : "bg-card border-border hover:border-primary/20 transition-all"
                 }`}
-                whileHover={{ y: -6, transition: { duration: 0.3 } }}
+                whileHover={{ y: -6, scale: 1.02, transition: { duration: 0.3 } }}
               >
                 {pkg.featured && (
                   <motion.div 

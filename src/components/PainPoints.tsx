@@ -51,8 +51,8 @@ const PainPoints = () => {
           {pains.map((pain, index) => (
             <StaggerItem key={index}>
               <motion.div 
-                className="group p-6 rounded-2xl bg-gradient-card border border-border hover:border-destructive/40 transition-all duration-500 h-full card-holographic"
-                whileHover={{ y: -8, transition: { duration: 0.3 } }}
+                className="group p-6 rounded-2xl bg-gradient-card border border-border hover:border-destructive/40 transition-all duration-500 h-full card-holographic hover:shadow-[0_0_40px_hsl(0_80%_50%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+                whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3 } }}
               >
                 <motion.div 
                   className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 transition-colors"

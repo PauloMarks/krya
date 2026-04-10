@@ -48,7 +48,7 @@ const Transformation = () => {
           <ScrollReveal variant="slideLeft" delay={0.1}>
             <motion.div 
               className="p-8 rounded-3xl bg-destructive/5 border border-destructive/20 h-full relative overflow-hidden"
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: 1.02, boxShadow: "0 0 40px hsl(0 80% 50% / 0.12), 0 8px 32px rgba(0,0,0,0.4)" }}
             >
               {/* Red scan line */}
               <motion.div
@@ -88,7 +88,7 @@ const Transformation = () => {
           <ScrollReveal variant="slideRight" delay={0.2}>
             <motion.div 
               className="p-8 rounded-3xl bg-primary/5 border border-primary/30 glow-border-intense h-full relative overflow-hidden card-holographic"
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: 1.02, boxShadow: "0 0 40px hsl(145 80% 42% / 0.15), 0 8px 32px rgba(0,0,0,0.4)" }}
             >
               <div className="flex items-center gap-3 mb-6">
                 <motion.div 

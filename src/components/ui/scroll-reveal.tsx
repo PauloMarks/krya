@@ -16,24 +16,24 @@ const variants: Record<string, Variants> = {
     visible: { opacity: 1 },
   },
   slideUp: {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0 },
+    hidden: { opacity: 0, y: 30, scale: 0.95 },
+    visible: { opacity: 1, y: 0, scale: 1 },
   },
   slideLeft: {
-    hidden: { opacity: 0, x: -30 },
-    visible: { opacity: 1, x: 0 },
+    hidden: { opacity: 0, x: -30, scale: 0.95 },
+    visible: { opacity: 1, x: 0, scale: 1 },
   },
   slideRight: {
-    hidden: { opacity: 0, x: 30 },
-    visible: { opacity: 1, x: 0 },
+    hidden: { opacity: 0, x: 30, scale: 0.95 },
+    visible: { opacity: 1, x: 0, scale: 1 },
   },
   scale: {
     hidden: { opacity: 0, scale: 0.9 },
     visible: { opacity: 1, scale: 1 },
   },
   blur: {
-    hidden: { opacity: 0, filter: "blur(6px)" },
-    visible: { opacity: 1, filter: "blur(0px)" },
+    hidden: { opacity: 0, filter: "blur(6px)", scale: 0.95 },
+    visible: { opacity: 1, filter: "blur(0px)", scale: 1 },
   },
 };
 
