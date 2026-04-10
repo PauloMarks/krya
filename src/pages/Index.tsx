@@ -17,10 +17,12 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import StarfieldBackground from "@/components/StarfieldBackground";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background pb-16">
+    <main className="min-h-screen bg-background pb-16 relative">
+      <StarfieldBackground />
       <LanguageSwitcher />
       <Hero />
       <PainPoints />
