@@ -42,7 +42,7 @@ export const ScrollReveal = ({
   className,
   variant = "slideUp",
   delay = 0,
-  duration = 0.4,
+  duration = 0.3,
   once = true,
 }: ScrollRevealProps) => {
   const ref = useRef(null);
@@ -76,7 +76,7 @@ interface StaggerContainerProps {
 export const StaggerContainer = ({
   children,
   className,
-  staggerDelay = 0.06,
+  staggerDelay = 0.04,
   once = true,
 }: StaggerContainerProps) => {
   const ref = useRef(null);
@@ -114,7 +114,7 @@ export const StaggerItem = ({
     <motion.div
       variants={variants[variant]}
       transition={{
-        duration: 0.35,
+        duration: 0.25,
         ease: [0.25, 0.1, 0.25, 1],
       }}
       className={className}
