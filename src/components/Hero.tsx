@@ -125,7 +125,7 @@ const Hero = () => {
           className="text-sm sm:text-base md:text-xl text-muted-foreground max-w-3xl mx-auto mb-6 sm:mb-10 leading-relaxed px-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 2 }}
+          transition={{ duration: 0.3, delay: 0.7 }}
         >
           <span>Você agora tem uma agência que entrega </span>
           {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards"].map((word, i) => (
@@ -135,8 +135,8 @@ const Hero = () => {
               initial={{ opacity: 0, scale: 0.5, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ 
-                delay: 2.3 + i * 0.15, 
-                duration: 0.5, 
+                delay: 0.8 + i * 0.06, 
+                duration: 0.3, 
                 type: "spring", 
                 stiffness: 150 
               }}
@@ -152,7 +152,7 @@ const Hero = () => {
           <motion.span
             initial={{ opacity: 0, filter: "blur(5px)" }}
             animate={{ opacity: 1, filter: "blur(0px)" }}
-            transition={{ delay: 4, duration: 1 }}
+            transition={{ delay: 1.5, duration: 0.5 }}
           >
             com qualidade de empresa grande — mesmo que você esteja começando pequeno.
           </motion.span>
@@ -163,7 +163,7 @@ const Hero = () => {
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
+          transition={{ duration: 0.4, delay: 0.4 }}
         >
           <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group">
             <RayBorder>
