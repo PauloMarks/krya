@@ -159,6 +159,7 @@ const StarfieldBackground = () => {
     window.addEventListener("resize", resize);
 
     return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("resize", resize);
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
     };
