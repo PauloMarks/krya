@@ -49,7 +49,7 @@ const Testimonials = () => {
 
         <StaggerContainer className="grid md:grid-cols-3 gap-8" staggerDelay={0.15}>
           {testimonials.map((testimonial, index) => (
-            <StaggerItem key={index} variant="blur">
+            <StaggerItem key={index} variant="zoomBlur">
               <TiltCard>
                 <motion.div 
                   className="group p-5 sm:p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"

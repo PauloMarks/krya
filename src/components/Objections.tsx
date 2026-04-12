@@ -45,7 +45,7 @@ const Objections = () => {
 
         <StaggerContainer className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto" staggerDelay={0.1}>
           {objections.map((objection, index) => (
-            <StaggerItem key={index} variant="slideUp">
+            <StaggerItem key={index} variant={index % 2 === 0 ? "flipUp" : "slideUpFar"}>
               <SpotlightCard className="rounded-2xl h-full">
                 <motion.div 
                   className="p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all duration-300 h-full border-trace hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
