@@ -1,49 +1,65 @@
 
 
-## Plan: SEO, Security & Quality Fixes for KRYA
+## Plan: Upgrade Visual -- Layout Espetacular com Efeitos e Transições
 
-### Analysis
+### Diagnóstico Atual
 
-Many "critical" findings (title, viewport, description) are **false positives** -- they already exist in `index.html`. The scanner likely analyzed the JS-rendered DOM instead of the raw HTML. However, several issues are real and need fixing.
+O site já possui uma base sólida de animações (scroll-reveal, framer-motion, efeitos neon, starfield, cometas, matrix). Porém, após análise completa de todas as seções, identifiquei oportunidades concretas para elevar o visual a um nível espetacular:
 
-### Real Issues to Fix
+### Melhorias Planejadas
 
-**1. `index.html` -- Add JSON-LD, improve OG tags, add CSP, fix canonical**
+**1. Transições entre seções -- Separadores visuais dinâmicos**
+- Substituir as `neon-line-animated` repetitivas por separadores SVG ondulados/angulares com gradiente animado
+- Adicionar um componente `SectionDivider` reutilizável com variações (wave, angle, circuit) que cria transições fluidas entre seções, eliminando a sensação de "blocos empilhados"
 
-- Add `<script type="application/ld+json">` with Organization + WebSite schema
-- Add missing OG tags: `og:url`, `og:locale`
-- Update `og:image` and `twitter:image` to a KRYA-specific URL (currently points to lovable.dev placeholder)
-- Update canonical URL to `https://krya.lovable.app`
-- Add CSP meta tag (permissive enough for the site's external resources)
-- Add Twitter title/description cards
+**2. Hero -- Upgrade visual de impacto**
+- Adicionar efeito de partículas flutuantes ao redor do logo (micro-dots verdes e laranjas com movimento orbital)
+- Melhorar o badge "Transformamos Ideias em Sistemas" com efeito de borda animada tipo "typing border"
+- Adicionar um efeito de "glowing pulse ring" atrás do logo que expande e desaparece periodicamente
 
-**2. `src/components/Hero.tsx` -- Add H1 tag**
+**3. Cards com efeito de luz que segue o mouse (Spotlight Effect)**
+- Criar um componente `SpotlightCard` que aplica um gradiente radial transparente que acompanha o cursor sobre cards (PainPoints, Features, Objections, WhatYouGet)
+- Efeito sutil, apenas em hover, usando CSS `radial-gradient` posicionado via `onMouseMove`
 
-- The hero section has no `<h1>`. Wrap the main headline text in an `<h1>` tag for SEO.
+**4. Seção de Transformação -- Upgrade visual dramático**
+- Adicionar uma animação de "energia fluindo" do card vermelho (Sem KRYA) para o card verde (Com KRYA) -- uma linha de partículas que cruza de um lado ao outro
+- Efeito de "reveal progressivo" nos itens do lado verde, como se a energia os ativasse
 
-**3. `index.html` -- Add analytics placeholder (Microsoft Clarity)**
+**5. Stats -- Efeito de barra de progresso circular**
+- Adicionar anéis SVG animados ao redor de cada número estatístico que preenchem conforme o contador sobe
+- Efeito visual tipo "gauge" futurista com brilho neon
 
-- Add Clarity script tag (free analytics/heatmap tool -- solves both analytics and heatmap issues at once)
-- Note: requires user to create a Clarity account and provide project ID; we'll add a placeholder comment
+**6. Testimonials -- Efeito de card flutuante 3D (tilt)**
+- Adicionar efeito de perspectiva 3D nos cards de depoimento que reage ao movimento do mouse (tilt suave)
+- Brilho na borda que acompanha a direção do tilt
 
-**4. Improve CTA accessibility**
+**7. FinalCTA -- Upgrade épico**
+- Adicionar "raios de luz" animados irradiando do botão principal
+- Efeito de ondas de energia pulsante expandindo do centro
+- Texto com efeito de "reveal" letra por letra ao entrar na viewport
 
-- Add `aria-label` attributes to main CTA buttons for better identification
+**8. Micro-interações globais**
+- Efeito de "magnetic hover" nos botões CTA -- o botão se move sutilmente na direção do cursor antes do clique
+- Adicionar `cursor: pointer` customizado com um círculo neon que segue o mouse (apenas desktop)
 
-### Items NOT fixable in code (informational)
+### Considerações de Performance
+- Todos os efeitos de mouse tracking usarão `requestAnimationFrame` e `will-change: transform`
+- Efeitos de partículas limitados a desktop (desativados em mobile via `useIsMobile`)
+- CSS-first sempre que possível, JS apenas quando necessário
 
-- **X-Frame-Options / CSP headers**: These are server-level headers. CSP meta tag is a partial solution. Full headers require server/hosting config.
-- **HTML size (195KB)**: This is the rendered SPA output. Vite already minifies in production. Compression (gzip/brotli) is a hosting concern.
-- **A/B Testing**: Requires external tool integration (not a code fix)
-- **Color contrast**: Would need a full audit of all color combinations
-- **OG Image 1200x630**: Requires creating an actual image asset
-
-### Files Modified
-
-- `index.html` -- JSON-LD, CSP, OG improvements, Clarity placeholder
-- `src/components/Hero.tsx` -- Add `<h1>` tag
-
-### Post-implementation
-
-- Generate a PDF report summarizing all fixes and updated scores
+### Arquivos a criar/modificar
+- **Criar** `src/components/SectionDivider.tsx` -- separadores visuais entre seções
+- **Criar** `src/components/SpotlightCard.tsx` -- card com efeito spotlight
+- **Criar** `src/components/TiltCard.tsx` -- card com efeito 3D tilt
+- **Criar** `src/components/MagneticButton.tsx` -- botão com efeito magnético
+- **Modificar** `src/pages/Index.tsx` -- adicionar dividers entre seções
+- **Modificar** `src/components/Hero.tsx` -- pulse ring, partículas orbitais
+- **Modificar** `src/components/PainPoints.tsx` -- usar SpotlightCard
+- **Modificar** `src/components/Transformation.tsx` -- energia fluindo
+- **Modificar** `src/components/Stats.tsx` -- anéis SVG animados
+- **Modificar** `src/components/Testimonials.tsx` -- usar TiltCard
+- **Modificar** `src/components/FinalCTA.tsx` -- raios de luz e ondas
+- **Modificar** `src/components/Features.tsx` -- usar SpotlightCard
+- **Modificar** `src/components/Objections.tsx` -- usar SpotlightCard
+- **Modificar** `src/index.css` -- novas keyframes e classes utilitárias
 
