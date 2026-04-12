@@ -62,7 +62,7 @@ const WhatYouGet = () => {
 
         <StaggerContainer className="grid lg:grid-cols-3 gap-8" staggerDelay={0.15}>
           {packages.map((pkg, index) => (
-            <StaggerItem key={index} variant="slideUp">
+            <StaggerItem key={index} variant={index === 1 ? "zoomBlur" : "flipUp"}>
               <motion.div
                 className={`relative p-8 rounded-3xl border h-full card-holographic ${
                   pkg.featured

@@ -70,7 +70,7 @@ const Mechanism = () => {
 
           <StaggerContainer className="grid lg:grid-cols-3 gap-8" staggerDelay={0.15}>
             {steps.map((step, index) => (
-              <StaggerItem key={index} variant="scale">
+              <StaggerItem key={index} variant="flipUp">
                 <motion.div 
                   className="relative group h-full"
                   whileHover={{ y: -8, scale: 1.02 }}

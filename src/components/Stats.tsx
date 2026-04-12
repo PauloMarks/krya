@@ -89,10 +89,10 @@ function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number })
     <motion.div
       ref={ref}
       className="text-center p-6 sm:p-8 relative"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 40, scale: 0.85, filter: "blur(8px)" }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.15, duration: 0.5 }}
+      transition={{ delay: index * 0.15, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="relative inline-block">
         <GaugeRing progress={progress} size={100} strokeWidth={3} />
