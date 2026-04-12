@@ -1,65 +1,52 @@
 
 
-## Plan: Upgrade Visual -- Layout Espetacular com Efeitos e Transições
+## Plan: Otimização de Conversão -- Corrigir Erros que Matam Vendas
 
-### Diagnóstico Atual
+### Diagnóstico
 
-O site já possui uma base sólida de animações (scroll-reveal, framer-motion, efeitos neon, starfield, cometas, matrix). Porém, após análise completa de todas as seções, identifiquei oportunidades concretas para elevar o visual a um nível espetacular:
+A auditoria de conversão identificou 3 problemas principais: promessa genérica no Hero, CTAs fracos sem reforço de benefício, e prova social sem resultados numéricos concretos. A garantia também é vaga.
 
-### Melhorias Planejadas
+### Correções Planejadas
 
-**1. Transições entre seções -- Separadores visuais dinâmicos**
-- Substituir as `neon-line-animated` repetitivas por separadores SVG ondulados/angulares com gradiente animado
-- Adicionar um componente `SectionDivider` reutilizável com variações (wave, angle, circuit) que cria transições fluidas entre seções, eliminando a sensação de "blocos empilhados"
+**1. Hero -- Promessa específica com resultado mensurável**
 
-**2. Hero -- Upgrade visual de impacto**
-- Adicionar efeito de partículas flutuantes ao redor do logo (micro-dots verdes e laranjas com movimento orbital)
-- Melhorar o badge "Transformamos Ideias em Sistemas" com efeito de borda animada tipo "typing border"
-- Adicionar um efeito de "glowing pulse ring" atrás do logo que expande e desaparece periodicamente
+Substituir headline atual ("Pare de depender de freelancers / A KRYA constrói tudo / que seu negócio precisa") por uma promessa com resultado e prazo:
+- Linha 1 (tachada): "Pare de depender de freelancers."  (manter)
+- Linha 2: "Seu sistema pronto em até 30 dias" (resultado + prazo)
+- Linha 3: "sem dor de cabeça, sem surpresas." (objeção eliminada)
 
-**3. Cards com efeito de luz que segue o mouse (Spotlight Effect)**
-- Criar um componente `SpotlightCard` que aplica um gradiente radial transparente que acompanha o cursor sobre cards (PainPoints, Features, Objections, WhatYouGet)
-- Efeito sutil, apenas em hover, usando CSS `radial-gradient` posicionado via `onMouseMove`
+Adicionar microcopy de segurança abaixo do CTA principal: "✓ Sem compromisso · ✓ Resposta em até 2h · ✓ Orçamento gratuito"
 
-**4. Seção de Transformação -- Upgrade visual dramático**
-- Adicionar uma animação de "energia fluindo" do card vermelho (Sem KRYA) para o card verde (Com KRYA) -- uma linha de partículas que cruza de um lado ao outro
-- Efeito de "reveal progressivo" nos itens do lado verde, como se a energia os ativasse
+**2. CTAs com alta intenção de ação**
 
-**5. Stats -- Efeito de barra de progresso circular**
-- Adicionar anéis SVG animados ao redor de cada número estatístico que preenchem conforme o contador sobe
-- Efeito visual tipo "gauge" futurista com brilho neon
+- Hero CTA principal: "⚡ Quero transformar minha ideia em lucro" → "⚡ Sim, quero começar agora" + microcopy abaixo: "Fale com um especialista no WhatsApp — sem compromisso"
+- Hero CTA secundário: manter "Ver nossos serviços"
+- FinalCTA: "Falar Conosco" → "Sim, quero meu projeto agora" + microcopy: "Resposta em até 2 horas · Orçamento gratuito"
+- Adicionar CTA intermediário após a seção Testimonials (mini-CTA banner)
 
-**6. Testimonials -- Efeito de card flutuante 3D (tilt)**
-- Adicionar efeito de perspectiva 3D nos cards de depoimento que reage ao movimento do mouse (tilt suave)
-- Brilho na borda que acompanha a direção do tilt
+**3. Prova social com resultados numéricos (antes/depois)**
 
-**7. FinalCTA -- Upgrade épico**
-- Adicionar "raios de luz" animados irradiando do botão principal
-- Efeito de ondas de energia pulsante expandindo do centro
-- Texto com efeito de "reveal" letra por letra ao entrar na viewport
+Atualizar os 3 depoimentos para incluir contexto + resultado mensurável:
+- Marcos L.: "Vendeu R$47k em 10 dias após a entrega (antes: R$3k/mês)"
+- Ana Ribeiro: "Triplicou o número de alunos em 60 dias com o novo site"
+- Daniel M.: "App lançado em 21 dias, 500+ downloads no primeiro mês"
 
-**8. Micro-interações globais**
-- Efeito de "magnetic hover" nos botões CTA -- o botão se move sutilmente na direção do cursor antes do clique
-- Adicionar `cursor: pointer` customizado com um círculo neon que segue o mouse (apenas desktop)
+**4. Garantia forte e específica**
 
-### Considerações de Performance
-- Todos os efeitos de mouse tracking usarão `requestAnimationFrame` e `will-change: transform`
-- Efeitos de partículas limitados a desktop (desativados em mobile via `useIsMobile`)
-- CSS-first sempre que possível, JS apenas quando necessário
+Substituir o texto vago por garantia com compromisso real:
+- "Garantia de satisfação: revisões ilimitadas até aprovação final. Se não ficar 100% satisfeito com a entrega, ajustamos sem custo adicional até você aprovar."
+- Adicionar bullet points: "✓ Revisões ilimitadas · ✓ Suporte pós-entrega · ✓ Prazo garantido em contrato"
 
-### Arquivos a criar/modificar
-- **Criar** `src/components/SectionDivider.tsx` -- separadores visuais entre seções
-- **Criar** `src/components/SpotlightCard.tsx` -- card com efeito spotlight
-- **Criar** `src/components/TiltCard.tsx` -- card com efeito 3D tilt
-- **Criar** `src/components/MagneticButton.tsx` -- botão com efeito magnético
-- **Modificar** `src/pages/Index.tsx` -- adicionar dividers entre seções
-- **Modificar** `src/components/Hero.tsx` -- pulse ring, partículas orbitais
-- **Modificar** `src/components/PainPoints.tsx` -- usar SpotlightCard
-- **Modificar** `src/components/Transformation.tsx` -- energia fluindo
-- **Modificar** `src/components/Stats.tsx` -- anéis SVG animados
-- **Modificar** `src/components/Testimonials.tsx` -- usar TiltCard
-- **Modificar** `src/components/FinalCTA.tsx` -- raios de luz e ondas
-- **Modificar** `src/components/Features.tsx` -- usar SpotlightCard
-- **Modificar** `src/components/Objections.tsx` -- usar SpotlightCard
-- **Modificar** `src/index.css` -- novas keyframes e classes utilitárias
+**5. Mini-CTA Banner entre seções**
+
+Criar um componente `MiniCTA` (banner horizontal compacto) para inserir após Testimonials e após Features, quebrando a monotonia e criando mais pontos de conversão ao longo da página.
+
+### Arquivos a modificar
+
+- `src/components/Hero.tsx` -- headline, CTA text, microcopy
+- `src/components/FinalCTA.tsx` -- CTA text, microcopy
+- `src/components/Testimonials.tsx` -- resultados numéricos nos depoimentos
+- `src/components/Guarantee.tsx` -- garantia específica com bullet points
+- **Criar** `src/components/MiniCTA.tsx` -- banner CTA intermediário
+- `src/pages/Index.tsx` -- inserir MiniCTA após Testimonials e Features
 
