@@ -1,6 +1,12 @@
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Check } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { motion } from "framer-motion";
+
+const guaranteePoints = [
+  "Revisões ilimitadas até aprovação final",
+  "Suporte pós-entrega incluso",
+  "Prazo garantido em contrato",
+];
 
 const Guarantee = () => {
   return (
@@ -22,20 +28,11 @@ const Guarantee = () => {
               }}
               transition={{ duration: 3, repeat: Infinity }}
             >
-              {/* Orbiting dot */}
               <motion.div
                 className="absolute w-2 h-2 bg-primary rounded-full"
-                animate={{ 
-                  rotate: 360,
-                }}
+                animate={{ rotate: 360 }}
                 transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                style={{ 
-                  transformOrigin: "0 0",
-                  top: "50%",
-                  left: "50%",
-                  marginTop: -4,
-                  marginLeft: 44,
-                }}
+                style={{ transformOrigin: "0 0", top: "50%", left: "50%", marginTop: -4, marginLeft: 44 }}
               />
               <ShieldCheck className="w-12 h-12 text-primary icon-breathe" />
             </motion.div>
@@ -46,28 +43,42 @@ const Guarantee = () => {
             
             <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
               Garantia KRYA
-              <span className="text-gradient"> de Qualidade</span>
+              <span className="text-gradient"> de Satisfação</span>
             </h2>
             
             <motion.p 
-              className="text-xl text-muted-foreground mb-8"
+              className="text-lg sm:text-xl text-muted-foreground mb-6"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.1 }}
             >
-              Se a entrega não parecer nível "empresa grande", você exige ajustes até ficar impecável.
+              Se não ficar 100% satisfeito com a entrega, ajustamos sem custo adicional até você aprovar.{" "}
+              <span className="text-foreground font-semibold">Simples assim.</span>
             </motion.p>
-            
-            <motion.p 
-              className="text-2xl font-heading font-bold text-shimmer"
-              initial={{ scale: 0.8, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
+
+            {/* Guarantee bullet points */}
+            <motion.div
+              className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mt-6"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: 0.2, type: "spring" }}
+              transition={{ duration: 0.4, delay: 0.2 }}
             >
-              Simples assim.
-            </motion.p>
+              {guaranteePoints.map((point, i) => (
+                <motion.div
+                  key={i}
+                  className="flex items-center gap-2 text-sm sm:text-base text-foreground"
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.3 + i * 0.1 }}
+                >
+                  <Check className="w-5 h-5 text-primary shrink-0" />
+                  <span>{point}</span>
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
         </ScrollReveal>
       </div>

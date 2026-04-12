@@ -93,14 +93,17 @@ const FinalCTA = () => {
                 >
                   <RayBorder>
                     <motion.button
-                      className="group flex items-center gap-3 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl bg-primary text-primary-foreground font-heading font-bold text-base sm:text-lg shadow-lg shadow-primary/30 relative overflow-hidden w-full justify-center"
+                      className="group flex flex-col items-center gap-1 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl bg-primary text-primary-foreground font-heading font-bold text-base sm:text-lg shadow-lg shadow-primary/30 relative overflow-hidden w-full justify-center"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.97 }}
                     >
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                      <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
-                      Falar Conosco
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <span className="flex items-center gap-3">
+                        <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
+                        Sim, quero meu projeto agora
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                      <span className="text-xs font-normal text-primary-foreground/70">Resposta em até 2 horas · Orçamento gratuito</span>
                     </motion.button>
                   </RayBorder>
                 </a>

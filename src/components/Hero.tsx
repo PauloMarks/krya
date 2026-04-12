@@ -123,7 +123,7 @@ const Hero = () => {
             <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl" />
             <span className="relative text-primary drop-shadow-[0_0_30px_hsl(145_80%_42%/0.6)]">
               <AnimatedText 
-                text="A KRYA constrói tudo" 
+                text="Seu sistema pronto em até 30 dias" 
                 animation="neon" 
                 delay={0.3}
               />
@@ -140,7 +140,7 @@ const Hero = () => {
             transition={{ duration: 0.3, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
             <AnimatedText 
-              text="que seu negócio precisa." 
+              text="sem dor de cabeça, sem surpresas." 
               animation="cyber" 
               delay={0.5}
             />
@@ -202,9 +202,9 @@ const Hero = () => {
               <RayBorder>
                 <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,40%,22%)] !via-[hsl(145,45%,16%)] !to-[hsl(145,50%,12%)] !shadow-[0_6px_0_hsl(145_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(145_80%_42%/0.4),0_0_80px_hsl(145_80%_42%/0.2)] w-full">
                   <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
-                    <span className="uppercase font-black text-base text-orange-400 tracking-wider">⚡ Quero transformar ⚡</span>
-                    <span className="text-sm font-semibold text-white/90">minha ideia em lucro</span>
-                  </span>
+                     <span className="uppercase font-black text-base text-orange-400 tracking-wider">⚡ SIM, QUERO COMEÇAR ⚡</span>
+                     <span className="text-sm font-semibold text-white/90">agora mesmo</span>
+                   </span>
                 </Button>
               </RayBorder>
             </a>
@@ -220,6 +220,18 @@ const Hero = () => {
             </RayBorder>
           </a>
         </motion.div>
+
+        {/* Microcopy de segurança */}
+        <motion.p
+          className="text-xs sm:text-sm text-muted-foreground mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4, duration: 0.3 }}
+        >
+          <span>✓ Sem compromisso</span>
+          <span>✓ Resposta em até 2h</span>
+          <span>✓ Orçamento gratuito</span>
+        </motion.p>
 
         {/* Portfolio Button */}
         <motion.div 

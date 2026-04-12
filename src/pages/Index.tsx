@@ -19,6 +19,7 @@ import BottomNav from "@/components/BottomNav";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import StarfieldBackground from "@/components/StarfieldBackground";
 import SectionDivider from "@/components/SectionDivider";
+import MiniCTA from "@/components/MiniCTA";
 
 const Index = () => {
   return (
@@ -50,12 +51,14 @@ const Index = () => {
       <Transformation />
       <SectionDivider variant="wave" />
       <Testimonials />
+      <MiniCTA headline="Gostou dos resultados?" subtext="Converse com a gente e descubra o que podemos fazer pelo seu negócio" />
       <SectionDivider variant="circuit" flip />
       <Objections />
       <SectionDivider variant="angle" />
       <Guarantee />
       <SectionDivider variant="wave" flip />
       <Features />
+      <MiniCTA headline="Quer ver seu projeto sair do papel?" subtext="Orçamento gratuito — resposta em até 2 horas" />
       <SectionDivider variant="circuit" />
       <Presence />
       <SectionDivider variant="angle" flip />
