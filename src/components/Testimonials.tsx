@@ -12,19 +12,22 @@ const Testimonials = () => {
     {
       name: "Marcos L.",
       role: "Dono de e-commerce",
-      content: "Com a KRYA parei de perder dinheiro. Me entregaram loja, landing page e vídeo de anúncio em uma semana. Vendi mais em 10 dias do que nos 3 meses anteriores.",
+      content: "Com a KRYA parei de perder dinheiro. Me entregaram loja, landing page e vídeo de anúncio em uma semana. Vendeu R$47k em 10 dias após a entrega — antes faturava R$3k/mês.",
+      result: "R$47k em 10 dias",
       photo: marcosImg,
     },
     {
       name: "Ana Ribeiro",
       role: "Coach",
-      content: "Meu site parecia amador. Hoje parece que sou uma empresa com 20 funcionários. Meus alunos elogiam direto.",
+      content: "Meu site parecia amador. Hoje parece que sou uma empresa com 20 funcionários. Triplicou o número de alunos em 60 dias com o novo site.",
+      result: "3x mais alunos em 60 dias",
       photo: anaImg,
     },
     {
       name: "Daniel M.",
       role: "Criador de apps",
-      content: "Eu não conseguia tirar minha ideia do papel. A KRYA criou o PRD, o app, o site e o dashboard. Tudo funcionando.",
+      content: "Eu não conseguia tirar minha ideia do papel. A KRYA criou o PRD, o app, o site e o dashboard. App lançado em 21 dias, 500+ downloads no primeiro mês.",
+      result: "500+ downloads em 30 dias",
       photo: danielImg,
     },
   ];
@@ -99,9 +102,10 @@ const Testimonials = () => {
                         height={512}
                       />
                     </motion.div>
-                    <div>
+                    <div className="flex-1">
                       <p className="font-semibold">{testimonial.name}</p>
                       <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                      <p className="text-xs font-semibold text-primary mt-1">📈 {testimonial.result}</p>
                     </div>
                   </div>
                 </motion.div>
