@@ -6,21 +6,26 @@ const BottomNav = () => {
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      const sections = ["home", "servicos", "contato"];
-      const scrollPos = window.scrollY + window.innerHeight / 2;
-
-      for (const id of sections) {
-        const el = document.getElementById(id === "home" ? "hero" : id);
-        if (el) {
-          const top = el.offsetTop;
-          const bottom = top + el.offsetHeight;
-          if (scrollPos >= top && scrollPos < bottom) {
-            setActiveSection(id);
-            break;
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const sections = ["home", "servicos", "contato"];
+        const scrollPos = window.scrollY + window.innerHeight / 2;
+        for (const id of sections) {
+          const el = document.getElementById(id === "home" ? "hero" : id);
+          if (el) {
+            const top = el.offsetTop;
+            const bottom = top + el.offsetHeight;
+            if (scrollPos >= top && scrollPos < bottom) {
+              setActiveSection(id);
+              break;
+            }
           }
         }
-      }
+        ticking = false;
+      });
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
