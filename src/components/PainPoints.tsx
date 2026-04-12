@@ -2,6 +2,7 @@ import { AlertTriangle, Clock, DollarSign, Users } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
+import SpotlightCard from "./SpotlightCard";
 
 const PainPoints = () => {
   const pains = [
@@ -29,8 +30,6 @@ const PainPoints = () => {
 
   return (
     <section className="py-12 sm:py-20 md:py-32 bg-background/85 relative z-[2] scan-line-overlay particle-dots">
-      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
-
       <div className="section-container">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
@@ -50,20 +49,22 @@ const PainPoints = () => {
         <StaggerContainer className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {pains.map((pain, index) => (
             <StaggerItem key={index}>
-              <motion.div 
-                className="group p-6 rounded-2xl bg-gradient-card border border-border hover:border-destructive/40 transition-all duration-500 h-full card-holographic hover:shadow-[0_0_40px_hsl(0_80%_50%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
-                whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3 } }}
-              >
+              <SpotlightCard className="rounded-2xl h-full" spotlightColor="hsl(0 80% 50% / 0.06)">
                 <motion.div 
-                  className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 transition-colors"
-                  whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
-                  transition={{ duration: 0.4 }}
+                  className="group p-6 rounded-2xl bg-gradient-card border border-border hover:border-destructive/40 transition-all duration-500 h-full card-holographic hover:shadow-[0_0_40px_hsl(0_80%_50%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+                  whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3 } }}
                 >
-                  <pain.icon className="w-6 h-6 text-destructive icon-breathe" />
+                  <motion.div 
+                    className="w-12 h-12 rounded-xl bg-destructive/10 flex items-center justify-center mb-4 group-hover:bg-destructive/20 transition-colors"
+                    whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
+                    transition={{ duration: 0.4 }}
+                  >
+                    <pain.icon className="w-6 h-6 text-destructive icon-breathe" />
+                  </motion.div>
+                  <h3 className="font-heading text-lg font-semibold mb-2">{pain.title}</h3>
+                  <p className="text-muted-foreground text-sm">{pain.description}</p>
                 </motion.div>
-                <h3 className="font-heading text-lg font-semibold mb-2">{pain.title}</h3>
-                <p className="text-muted-foreground text-sm">{pain.description}</p>
-              </motion.div>
+              </SpotlightCard>
             </StaggerItem>
           ))}
         </StaggerContainer>

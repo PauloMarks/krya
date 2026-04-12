@@ -2,6 +2,7 @@ import { Star, Quote } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
+import TiltCard from "./TiltCard";
 import marcosImg from "@/assets/testimonial-marcos.jpg";
 import anaImg from "@/assets/testimonial-ana.jpg";
 import danielImg from "@/assets/testimonial-daniel.jpg";
@@ -30,8 +31,6 @@ const Testimonials = () => {
 
   return (
     <section className="py-12 sm:py-20 md:py-32 bg-background/85 relative z-[2] scan-line-overlay">
-      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
-
       <div className="section-container">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
@@ -48,64 +47,65 @@ const Testimonials = () => {
         <StaggerContainer className="grid md:grid-cols-3 gap-8" staggerDelay={0.15}>
           {testimonials.map((testimonial, index) => (
             <StaggerItem key={index} variant="blur">
-              <motion.div 
-                className="group p-5 sm:p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
-                whileHover={{ y: -8, scale: 1.02, transition: { duration: 0.3 } }}
-              >
-                <motion.div
-                  initial={{ rotate: 0 }}
-                  whileInView={{ rotate: [0, -5, 0] }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.5 + index * 0.2 }}
+              <TiltCard>
+                <motion.div 
+                  className="group p-5 sm:p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
                 >
-                  <Quote className="w-10 h-10 text-primary/30 mb-6" />
-                </motion.div>
-                
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, scale: 0 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.3 + i * 0.1, type: "spring", stiffness: 300 }}
-                    >
-                      <Star className="w-4 h-4 fill-primary text-primary" />
-                    </motion.div>
-                  ))}
-                </div>
-
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  "{testimonial.content}"
-                </p>
-
-                <div className="flex items-center gap-4">
-                  <motion.div 
-                    className="w-14 h-14 rounded-full overflow-hidden border-2 border-primary/30 shrink-0"
-                    animate={{ 
-                      boxShadow: [
-                        "0 0 10px hsl(145 80% 42% / 0.3)",
-                        "0 0 20px hsl(145 80% 42% / 0.5)",
-                        "0 0 10px hsl(145 80% 42% / 0.3)",
-                      ]
-                    }}
-                    transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
+                  <motion.div
+                    initial={{ rotate: 0 }}
+                    whileInView={{ rotate: [0, -5, 0] }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.5 + index * 0.2 }}
                   >
-                    <img 
-                      src={testimonial.photo} 
-                      alt={testimonial.name}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      width={512}
-                      height={512}
-                    />
+                    <Quote className="w-10 h-10 text-primary/30 mb-6" />
                   </motion.div>
-                  <div>
-                    <p className="font-semibold">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                  
+                  <div className="flex gap-1 mb-4">
+                    {[...Array(5)].map((_, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, scale: 0 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.3 + i * 0.1, type: "spring", stiffness: 300 }}
+                      >
+                        <Star className="w-4 h-4 fill-primary text-primary" />
+                      </motion.div>
+                    ))}
                   </div>
-                </div>
-              </motion.div>
+
+                  <p className="text-muted-foreground mb-6 leading-relaxed">
+                    "{testimonial.content}"
+                  </p>
+
+                  <div className="flex items-center gap-4">
+                    <motion.div 
+                      className="w-14 h-14 rounded-full overflow-hidden border-2 border-primary/30 shrink-0"
+                      animate={{ 
+                        boxShadow: [
+                          "0 0 10px hsl(145 80% 42% / 0.3)",
+                          "0 0 20px hsl(145 80% 42% / 0.5)",
+                          "0 0 10px hsl(145 80% 42% / 0.3)",
+                        ]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
+                    >
+                      <img 
+                        src={testimonial.photo} 
+                        alt={testimonial.name}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                        width={512}
+                        height={512}
+                      />
+                    </motion.div>
+                    <div>
+                      <p className="font-semibold">{testimonial.name}</p>
+                      <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              </TiltCard>
             </StaggerItem>
           ))}
         </StaggerContainer>

@@ -5,6 +5,7 @@ import AnimatedText from "./AnimatedText";
 import kryaLogo from "@/assets/krya-logo.png";
 import { motion } from "framer-motion";
 import RayBorder from "@/components/ui/ray-border";
+import MagneticButton from "./MagneticButton";
 
 const Hero = () => {
   const stats = [
@@ -34,7 +35,33 @@ const Hero = () => {
           transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
         >
           <div className="relative inline-block">
+            {/* Pulse ring effect */}
+            <motion.div
+              className="absolute inset-0 rounded-full border border-primary/30"
+              style={{ margin: "-2rem" }}
+              animate={{ scale: [1, 1.4, 1.4], opacity: [0.6, 0, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeOut" }}
+            />
+            <motion.div
+              className="absolute inset-0 rounded-full border border-primary/20"
+              style={{ margin: "-2rem" }}
+              animate={{ scale: [1, 1.6, 1.6], opacity: [0.4, 0, 0] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeOut", delay: 1 }}
+            />
             <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl" />
+            {/* Orbital particles */}
+            {[0, 60, 120, 180, 240, 300].map((deg, i) => (
+              <motion.div
+                key={deg}
+                className={`absolute w-1.5 h-1.5 rounded-full ${i % 2 === 0 ? "bg-primary/60" : "bg-orange-400/60"}`}
+                style={{
+                  top: "50%", left: "50%",
+                  transformOrigin: `0 ${80 + i * 5}px`,
+                }}
+                animate={{ rotate: [deg, deg + 360] }}
+                transition={{ duration: 12 + i * 2, repeat: Infinity, ease: "linear" }}
+              />
+            ))}
             <img 
               src={kryaLogo} 
               alt="KRYA - Soluções de publicidade com IA" 
@@ -170,16 +197,18 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.2 }}
         >
-          <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group" aria-label="Entrar em contato via WhatsApp para transformar sua ideia em lucro" data-cta="primary">
-            <RayBorder>
-              <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,40%,22%)] !via-[hsl(145,45%,16%)] !to-[hsl(145,50%,12%)] !shadow-[0_6px_0_hsl(145_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(145_80%_42%/0.4),0_0_80px_hsl(145_80%_42%/0.2)] w-full">
-                <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
-                  <span className="uppercase font-black text-base text-orange-400 tracking-wider">⚡ Quero transformar ⚡</span>
-                  <span className="text-sm font-semibold text-white/90">minha ideia em lucro</span>
-                </span>
-              </Button>
-            </RayBorder>
-          </a>
+          <MagneticButton>
+            <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group" aria-label="Entrar em contato via WhatsApp para transformar sua ideia em lucro" data-cta="primary">
+              <RayBorder>
+                <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,40%,22%)] !via-[hsl(145,45%,16%)] !to-[hsl(145,50%,12%)] !shadow-[0_6px_0_hsl(145_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(145_80%_42%/0.4),0_0_80px_hsl(145_80%_42%/0.2)] w-full">
+                  <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+                    <span className="uppercase font-black text-base text-orange-400 tracking-wider">⚡ Quero transformar ⚡</span>
+                    <span className="text-sm font-semibold text-white/90">minha ideia em lucro</span>
+                  </span>
+                </Button>
+              </RayBorder>
+            </a>
+          </MagneticButton>
           <a href="#servicos" data-cta="secondary" aria-label="Ver nossos serviços">
             <RayBorder>
               <Button variant="heroOutline" size="xl" className="w-full">
