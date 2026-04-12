@@ -2,6 +2,7 @@ import { DollarSign, Lightbulb, ThumbsUp, Clock } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { motion } from "framer-motion";
 import AnimatedText from "./AnimatedText";
+import SpotlightCard from "./SpotlightCard";
 
 const Objections = () => {
   const objections = [
@@ -29,8 +30,6 @@ const Objections = () => {
 
   return (
     <section className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative z-[2] particle-dots">
-      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
-
       <div className="section-container">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
@@ -47,24 +46,26 @@ const Objections = () => {
         <StaggerContainer className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto" staggerDelay={0.1}>
           {objections.map((objection, index) => (
             <StaggerItem key={index} variant="slideUp">
-              <motion.div 
-                className="p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all duration-300 h-full border-trace hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
-                whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.3 } }}
-              >
-                <div className="flex items-start gap-4">
-                  <motion.div 
-                    className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/10"
-                    whileHover={{ rotate: 360, scale: 1.1 }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <objection.icon className="w-5 h-5 text-primary icon-breathe" />
-                  </motion.div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-lg mb-2">{objection.question}</h3>
-                    <p className="text-muted-foreground">{objection.answer}</p>
+              <SpotlightCard className="rounded-2xl h-full">
+                <motion.div 
+                  className="p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all duration-300 h-full border-trace hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+                  whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.3 } }}
+                >
+                  <div className="flex items-start gap-4">
+                    <motion.div 
+                      className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 border border-primary/10"
+                      whileHover={{ rotate: 360, scale: 1.1 }}
+                      transition={{ duration: 0.5 }}
+                    >
+                      <objection.icon className="w-5 h-5 text-primary icon-breathe" />
+                    </motion.div>
+                    <div>
+                      <h3 className="font-heading font-semibold text-lg mb-2">{objection.question}</h3>
+                      <p className="text-muted-foreground">{objection.answer}</p>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
+                </motion.div>
+              </SpotlightCard>
             </StaggerItem>
           ))}
         </StaggerContainer>

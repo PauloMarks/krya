@@ -32,6 +32,41 @@ const statsData = [
   { value: 5000, suffix: "+", label: "Xícaras de café", sublabel: "e contando..." },
 ];
 
+function GaugeRing({ progress, size = 90, strokeWidth = 4 }: { progress: number; size?: number; strokeWidth?: number }) {
+  const radius = (size - strokeWidth) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference * (1 - progress);
+
+  return (
+    <svg width={size} height={size} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90">
+      <circle
+        cx={size / 2} cy={size / 2} r={radius}
+        fill="none"
+        stroke="hsl(145 80% 42% / 0.1)"
+        strokeWidth={strokeWidth}
+      />
+      <motion.circle
+        cx={size / 2} cy={size / 2} r={radius}
+        fill="none"
+        stroke="url(#gauge-gradient)"
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeDasharray={circumference}
+        initial={{ strokeDashoffset: circumference }}
+        animate={{ strokeDashoffset: offset }}
+        transition={{ duration: 2, ease: "easeOut" }}
+        style={{ filter: "drop-shadow(0 0 6px hsl(145 80% 42% / 0.5))" }}
+      />
+      <defs>
+        <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="hsl(145 80% 42%)" />
+          <stop offset="100%" stopColor="hsl(160 70% 38%)" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
 function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number }) {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -48,18 +83,23 @@ function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number })
     return () => observer.disconnect();
   }, []);
 
+  const progress = visible ? 1 : 0;
+
   return (
     <motion.div
       ref={ref}
-      className="text-center p-6 sm:p-8"
+      className="text-center p-6 sm:p-8 relative"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.15, duration: 0.5 }}
     >
-      <div className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl text-primary mb-2">
-        <span className="text-muted-foreground text-2xl sm:text-3xl mr-1">+</span>
-        {count.toLocaleString("pt-BR")}
+      <div className="relative inline-block">
+        <GaugeRing progress={progress} size={100} strokeWidth={3} />
+        <div className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-primary py-5">
+          <span className="text-muted-foreground text-xl sm:text-2xl mr-1">+</span>
+          {count.toLocaleString("pt-BR")}
+        </div>
       </div>
       <p className="font-heading font-semibold text-foreground text-sm sm:text-base">{stat.label}</p>
       <p className="text-xs sm:text-sm text-muted-foreground">{stat.sublabel}</p>
@@ -70,8 +110,6 @@ function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number })
 const Stats = () => {
   return (
     <section className="py-12 sm:py-20 md:py-28 bg-background/85 relative z-[2] overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
-      
       <motion.div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 rounded-full blur-3xl"
         animate={{ opacity: [0.2, 0.4, 0.2] }}

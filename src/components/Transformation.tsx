@@ -3,6 +3,29 @@ import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
 
+const EnergyFlow = () => (
+  <div className="hidden md:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
+    {[0, 1, 2].map((i) => (
+      <motion.div
+        key={i}
+        className="absolute w-2 h-2 rounded-full bg-primary"
+        style={{ filter: "blur(1px)", boxShadow: "0 0 8px hsl(145 80% 42% / 0.8)" }}
+        animate={{
+          x: [-60, 60],
+          opacity: [0, 1, 1, 0],
+          scale: [0.5, 1.2, 1.2, 0.5],
+        }}
+        transition={{
+          duration: 2,
+          repeat: Infinity,
+          delay: i * 0.6,
+          ease: "easeInOut",
+        }}
+      />
+    ))}
+  </div>
+);
+
 const Transformation = () => {
   const before = [
     "Você perde tempo explicando mil vezes para freelancer",
@@ -21,9 +44,6 @@ const Transformation = () => {
 
   return (
     <section className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative z-[2] overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 neon-line-animated" />
-      <div className="absolute bottom-0 left-0 right-0 neon-line-animated" />
-      
       {/* Animated center glow */}
       <motion.div 
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl"
@@ -44,7 +64,9 @@ const Transformation = () => {
           </h2>
         </ScrollReveal>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto relative">
+          <EnergyFlow />
+
           <ScrollReveal variant="slideLeft" delay={0.1}>
             <motion.div 
               className="p-8 rounded-3xl bg-destructive/5 border border-destructive/20 h-full relative overflow-hidden"
