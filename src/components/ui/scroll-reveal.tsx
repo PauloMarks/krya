@@ -4,7 +4,7 @@ import { useRef, ReactNode } from "react";
 interface ScrollRevealProps {
   children: ReactNode;
   className?: string;
-  variant?: "fade" | "slideUp" | "slideLeft" | "slideRight" | "scale" | "blur";
+  variant?: "fade" | "slideUp" | "slideLeft" | "slideRight" | "scale" | "blur" | "flipUp" | "zoomBlur" | "slideUpFar";
   delay?: number;
   duration?: number;
   once?: boolean;
@@ -67,9 +67,9 @@ export const ScrollReveal = ({
       animate={isInView ? "visible" : "hidden"}
       variants={variants[variant]}
       transition={{
-        duration,
+        duration: duration,
         delay,
-        ease: [0.25, 0.1, 0.25, 1],
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
     >
@@ -120,14 +120,14 @@ export const StaggerItem = ({
 }: {
   children: ReactNode;
   className?: string;
-  variant?: "fade" | "slideUp" | "slideLeft" | "slideRight" | "scale" | "blur";
+  variant?: "fade" | "slideUp" | "slideLeft" | "slideRight" | "scale" | "blur" | "flipUp" | "zoomBlur" | "slideUpFar";
 }) => {
   return (
     <motion.div
       variants={variants[variant]}
       transition={{
-        duration: 0.25,
-        ease: [0.25, 0.1, 0.25, 1],
+        duration: 0.4,
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
     >
