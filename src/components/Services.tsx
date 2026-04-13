@@ -81,16 +81,39 @@ const Services = () => {
       <div className="section-container relative z-10">
         {/* Section header */}
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
-            // Serviços
-          </span>
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4">
+          {/* Glowing badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-6"
+          >
+            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <span className="text-primary text-xs sm:text-sm font-semibold tracking-widest uppercase">
+              Serviços
+            </span>
+          </motion.div>
+
+          {/* Main title — bigger, bolder */}
+          <h2 className="font-heading text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black mb-6 leading-[1.1]">
             <AnimatedText text="Soluções " animation="cyber" triggerOnScroll />
-            <span className="text-gradient">
-              <AnimatedText text="sob medida" animation="neon" triggerOnScroll delay={0.3} />
+            <br className="hidden sm:block" />
+            <span className="relative inline-block">
+              <span className="text-gradient">
+                <AnimatedText text="sob medida" animation="neon" triggerOnScroll delay={0.3} />
+              </span>
+              {/* Underline glow */}
+              <motion.span
+                className="absolute -bottom-2 left-0 right-0 h-1 rounded-full bg-gradient-to-r from-transparent via-primary to-transparent"
+                initial={{ scaleX: 0, opacity: 0 }}
+                whileInView={{ scaleX: 1, opacity: 0.7 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.8, duration: 0.8 }}
+              />
             </span>
           </h2>
-          <p className="text-muted-foreground text-base sm:text-lg">
+
+          <p className="text-muted-foreground text-base sm:text-lg md:text-xl max-w-xl mx-auto">
             Cada serviço é projetado para gerar resultado real. Escolha o ideal para o seu negócio.
           </p>
         </ScrollReveal>
