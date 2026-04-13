@@ -19,13 +19,11 @@ const HashScrollHandler = () => {
 
     if (tryScroll()) return;
 
-    const t1 = setTimeout(tryScroll, 100);
-    const t2 = setTimeout(tryScroll, 300);
+    const timers = [100, 300, 600, 1000, 1500].map((ms) =>
+      setTimeout(tryScroll, ms)
+    );
 
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
+    return () => timers.forEach(clearTimeout);
   }, [pathname, hash]);
 
   return null;
