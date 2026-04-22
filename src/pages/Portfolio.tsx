@@ -47,6 +47,8 @@ import chatbot from "@/assets/portfolio/chatbot.jpg";
 import broker from "@/assets/portfolio/broker.jpg";
 import projectMgmt from "@/assets/portfolio/project-management.jpg";
 import barbershop3 from "@/assets/portfolio/barbershop-3.jpg";
+import divinoReligious from "@/assets/portfolio/divino-religious.jpg";
+import faImobiliaria from "@/assets/portfolio/fa-imobiliaria.jpg";
 import kryaLogo from "@/assets/krya-logo.png";
 
 interface BusinessSegment {
@@ -110,6 +112,8 @@ const segments: BusinessSegment[] = [
   { id: "chatbot", name: "Bot KRYA", emoji: "🤖", image: chatbot, solutions: ["Chatbot inteligente", "Atendimento automatizado", "Integração WhatsApp", "Dashboard de métricas", "IA conversacional"], externalLink: "https://krya-support-buddy.lovable.app/", category: "tech" },
   { id: "broker", name: "Corretor", emoji: "🏢", image: broker, solutions: ["CRM de clientes", "Portal de imóveis", "Chatbot WhatsApp", "Gestão de leads", "Agendamento de visitas"], externalLink: "https://krya-shield-pro.lovable.app/", category: "imoveis" },
   { id: "project-mgmt", name: "Gestão de Projetos", emoji: "📊", image: projectMgmt, solutions: ["Kanban board", "Dashboard de projetos", "Gestão de tarefas", "Relatórios automáticos", "Colaboração em equipe"], externalLink: "https://turn-flow-hub.lovable.app/", category: "tech" },
+  { id: "divino-religious", name: "Divino - Artigos Religiosos", emoji: "✝️", image: divinoReligious, solutions: ["E-commerce", "Catálogo digital", "Chatbot WhatsApp", "Pagamento online", "Gestão de pedidos"], externalLink: "https://fenixsistemasia.com.br/demo/divino-oh4yr3", category: "servicos" },
+  { id: "fa-imobiliaria", name: "FA Escritório Imobiliário", emoji: "🏢", image: faImobiliaria, solutions: ["Portal de imóveis", "CRM imobiliário", "Chatbot WhatsApp", "Gestão de leads", "Landing page"], externalLink: "https://fenixsistemasia.com.br/demo/fa-escritorio-imobiliario-w6x0o0", category: "imoveis" },
 ];
 
 const PortfolioCard = ({ segment, index, onClick }: { segment: BusinessSegment; index: number; onClick: () => void }) => (
