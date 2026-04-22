@@ -49,6 +49,8 @@ import projectMgmt from "@/assets/portfolio/project-management.jpg";
 import barbershop3 from "@/assets/portfolio/barbershop-3.jpg";
 import divinoReligious from "@/assets/portfolio/divino-religious.jpg";
 import faImobiliaria from "@/assets/portfolio/fa-imobiliaria.jpg";
+import pesquePague from "@/assets/portfolio/pesque-pague.jpg";
+import pesquePagueMansao from "@/assets/portfolio/pesque-pague-mansao.jpg";
 import kryaLogo from "@/assets/krya-logo.png";
 
 interface BusinessSegment {
@@ -114,6 +116,8 @@ const segments: BusinessSegment[] = [
   { id: "project-mgmt", name: "Gestão de Projetos", emoji: "📊", image: projectMgmt, solutions: ["Kanban board", "Dashboard de projetos", "Gestão de tarefas", "Relatórios automáticos", "Colaboração em equipe"], externalLink: "https://turn-flow-hub.lovable.app/", category: "tech" },
   { id: "divino-religious", name: "Divino - Artigos Religiosos", emoji: "✝️", image: divinoReligious, solutions: ["E-commerce", "Catálogo digital", "Chatbot WhatsApp", "Pagamento online", "Gestão de pedidos"], externalLink: "https://fenixsistemasia.com.br/demo/divino-oh4yr3", category: "servicos" },
   { id: "fa-imobiliaria", name: "FA Escritório Imobiliário", emoji: "🏢", image: faImobiliaria, solutions: ["Portal de imóveis", "CRM imobiliário", "Chatbot WhatsApp", "Gestão de leads", "Landing page"], externalLink: "https://fenixsistemasia.com.br/demo/fa-escritorio-imobiliario-w6x0o0", category: "imoveis" },
+  { id: "pesque-pague-flow", name: "Pesque e Pague - Sistema de Reservas", emoji: "🎣", image: pesquePague, solutions: ["Sistema de reservas", "Gestão de pesqueiros", "Chatbot WhatsApp", "Controle de pescaria", "Dashboard"], externalLink: "https://pesque-ped-flow.lovable.app/", category: "servicos" },
+  { id: "pesque-pague-mansao", name: "Pesque e Pague Mansão dos Coqueiros", emoji: "🌴", image: pesquePagueMansao, solutions: ["Site institucional", "Reservas online", "Chatbot WhatsApp", "Cardápio digital", "Eventos"], externalLink: "https://fenixsistemasia.com.br/demo/pesque-e-pague-mansao-dos-coqueiros-k5kj3y", category: "servicos" },
 ];
 
 const PortfolioCard = ({ segment, index, onClick }: { segment: BusinessSegment; index: number; onClick: () => void }) => (
