@@ -497,10 +497,10 @@ const Portfolio = () => {
                         rel="noopener noreferrer"
                         className="flex-1"
                       >
-                        <Button variant="outline" className="w-full border-primary/30 text-primary hover:bg-primary/10 rounded-xl py-5">
-                          <ExternalLink className="w-4 h-4 mr-2" />
+                        <button className="btn-metallic-3d w-full rounded-xl py-3 px-4 font-bold text-sm uppercase tracking-wide flex items-center justify-center gap-2">
+                          <ExternalLink className="w-4 h-4" />
                           Ver Demo
-                        </Button>
+                        </button>
                       </a>
                     )}
                     <a
