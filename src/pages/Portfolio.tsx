@@ -1,14 +1,16 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, X, ExternalLink, Filter } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft, ArrowRight, X, ExternalLink, Filter, Sparkles } from "lucide-react";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import StarfieldBackground from "@/components/StarfieldBackground";
 import RayBorder from "@/components/ui/ray-border";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import PortfolioCard3D from "@/components/PortfolioCard3D";
+import CountUp from "@/components/CountUp";
 
 // Import images
 import carDealership from "@/assets/portfolio/car-dealership-new.jpg";
