@@ -131,9 +131,11 @@ const Portfolio = () => {
   const [selectedSegment, setSelectedSegment] = useState<BusinessSegment | null>(null);
   const [activeCategory, setActiveCategory] = useState("all");
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+
   const filteredSegments = useMemo(() => {
     const filtered = activeCategory === "all" ? segments : segments.filter((s) => s.category === activeCategory);
-    // Sort: demo (externalLink) cards first
     return [...filtered].sort((a, b) => {
       if (a.externalLink && !b.externalLink) return -1;
       if (!a.externalLink && b.externalLink) return 1;
@@ -141,8 +143,16 @@ const Portfolio = () => {
     });
   }, [activeCategory]);
 
+  const liveDemos = segments.filter((s) => s.externalLink).length;
+
   return (
     <main className="min-h-screen bg-background relative overflow-hidden pb-16">
+      {/* Scroll progress bar */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-accent to-primary origin-left z-[60] shadow-[0_0_15px_hsl(145_80%_42%/0.6)]"
+        style={{ scaleX }}
+      />
+
       {/* Global starfield */}
       <StarfieldBackground />
       <LanguageSwitcher />
@@ -171,10 +181,22 @@ const Portfolio = () => {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="relative py-16 sm:py-24 overflow-hidden">
+      {/* Hero — Cinematic monumental */}
+      <section className="relative py-16 sm:py-28 overflow-hidden">
         {/* Grid pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.015)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.015)_1px,transparent_1px)] bg-[size:80px_80px] pointer-events-none" />
+        <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.025)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.025)_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] pointer-events-none" />
+
+        {/* Floating accent orbs */}
+        <motion.div
+          className="absolute top-10 left-1/4 w-32 h-32 rounded-full bg-primary/10 blur-3xl"
+          animate={{ y: [0, -20, 0], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <motion.div
+          className="absolute bottom-10 right-1/4 w-40 h-40 rounded-full bg-accent/10 blur-3xl"
+          animate={{ y: [0, 20, 0], opacity: [0.4, 0.8, 0.4] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        />
 
         <div className="relative z-10 section-container text-center">
           {/* Chip */}
@@ -182,52 +204,59 @@ const Portfolio = () => {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm mb-6"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm mb-6 shadow-[0_0_20px_hsl(145_80%_42%/0.15)]"
           >
+            <Sparkles className="w-3 h-3 text-primary animate-pulse" />
+            <span className="text-xs font-medium text-primary uppercase tracking-widest">Portfólio Premium</span>
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-xs font-medium text-primary">Portfólio de Projetos</span>
           </motion.div>
 
+          {/* Monumental headline */}
           <motion.h1
-            className="font-heading text-3xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight"
-            initial={{ opacity: 0, y: 20 }}
+            className="font-heading font-black mb-4 leading-[0.9] tracking-tight"
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           >
-            Projetos que{" "}
-            <span className="text-primary drop-shadow-[0_0_30px_hsl(145_80%_42%/0.5)]">
+            <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-8xl">
+              Projetos que
+            </span>
+            <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-[9rem] bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent drop-shadow-[0_0_40px_hsl(145_80%_42%/0.4)] animate-[shimmer_8s_linear_infinite] bg-[length:200%_auto]">
               transformam
             </span>
-            <br />
-            negócios
+            <span className="block text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-foreground/80">
+              negócios reais
+            </span>
           </motion.h1>
 
           <motion.p
-            className="text-sm sm:text-base text-muted-foreground max-w-lg mx-auto mb-8"
+            className="text-sm sm:text-lg text-muted-foreground max-w-xl mx-auto mb-10 mt-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
           >
-            Conheça as soluções digitais que criamos para diversos segmentos. Cada projeto é feito sob medida.
+            Cada projeto é uma <span className="text-primary font-semibold">obra sob medida</span>. Explore demos ao vivo e veja a KRYA em ação.
           </motion.p>
 
-          {/* Stats inline */}
+          {/* Animated stats with count-up */}
           <motion.div
-            className="flex items-center justify-center gap-6 sm:gap-10"
-            initial={{ opacity: 0, y: 15 }}
+            className="flex items-center justify-center gap-4 sm:gap-12"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.45 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
           >
             {[
-              { value: `${segments.length}+`, label: "Projetos" },
-              { value: "15+", label: "Segmentos" },
-              { value: "100%", label: "Customizados" },
+              { end: segments.length, suffix: "+", label: "Projetos" },
+              { end: liveDemos, suffix: "", label: "Demos ao vivo" },
+              { end: 100, suffix: "%", label: "Customizados" },
             ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-2xl sm:text-3xl font-extrabold text-primary drop-shadow-[0_0_15px_hsl(145_80%_42%/0.4)] font-heading">
-                  {stat.value}
-                </div>
-                <div className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">{stat.label}</div>
+              <div key={i} className="text-center group">
+                <CountUp
+                  end={stat.end}
+                  suffix={stat.suffix}
+                  className="block text-3xl sm:text-5xl font-black text-primary drop-shadow-[0_0_20px_hsl(145_80%_42%/0.5)] font-heading group-hover:scale-110 transition-transform duration-300"
+                />
+                <div className="text-[10px] sm:text-xs text-muted-foreground mt-1 uppercase tracking-widest">{stat.label}</div>
               </div>
             ))}
           </motion.div>
@@ -237,25 +266,33 @@ const Portfolio = () => {
         <div className="absolute bottom-0 left-0 right-0 neon-line-animated" />
       </section>
 
-      {/* Category filter */}
-      <section className="relative z-10 py-4 border-b border-border/20 bg-background/40 backdrop-blur-md sticky top-[52px] sm:top-[53px]">
+      {/* Category filter — sliding pill indicator */}
+      <section className="relative z-30 py-4 border-b border-border/20 bg-background/70 backdrop-blur-xl sticky top-[52px] sm:top-[53px]">
         <div className="section-container">
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-1">
             <Filter className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 border ${
-                  activeCategory === cat.id
-                    ? "bg-primary/15 border-primary/50 text-primary shadow-[0_0_15px_hsl(145_80%_42%/0.15)]"
-                    : "border-border/30 text-muted-foreground hover:border-primary/30 hover:text-foreground bg-card/30"
-                }`}
-              >
-                <span>{cat.emoji}</span>
-                <span>{cat.label}</span>
-              </button>
-            ))}
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`relative flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-300 ${
+                    isActive ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeCategoryPill"
+                      className="absolute inset-0 rounded-full bg-primary shadow-[0_0_25px_hsl(145_80%_42%/0.5)] border border-primary/60"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10">{cat.emoji}</span>
+                  <span className="relative z-10">{cat.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -266,14 +303,14 @@ const Portfolio = () => {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeCategory}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
-              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4"
+              transition={{ duration: 0.4 }}
+              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-5"
             >
               {filteredSegments.map((segment, index) => (
-                <PortfolioCard
+                <PortfolioCard3D
                   key={segment.id}
                   segment={segment}
                   index={index}
