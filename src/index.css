@@ -647,3 +647,63 @@
     z-index: -9999 !important;
   }
 }
+
+/* 3D Metallic Button - Portfolio Demo CTAs */
+.btn-metallic-3d {
+  background: linear-gradient(180deg, #bda4f5 0%, #8b5cf6 40%, #7c3aed 100%);
+  color: #ffffff;
+  box-shadow:
+    0 4px 0px 0px #5b21b6,
+    0 10px 30px -5px rgba(124, 58, 237, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  transition: all 0.1s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-metallic-3d:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 0px 0px #5b21b6,
+    0 15px 40px -5px rgba(124, 58, 237, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  filter: brightness(1.1);
+}
+.btn-metallic-3d:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 0px 0px 0px #5b21b6,
+    inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.btn-metallic-3d::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: rotate(30deg);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.btn-metallic-3d:hover::after {
+  opacity: 1;
+  animation: btn-shimmer 0.8s forwards;
+}
+@keyframes btn-shimmer {
+  from { transform: translateX(-100%) rotate(30deg); }
+  to { transform: translateX(100%) rotate(30deg); }
+}
+
+/* Concentric Arcs (Portal Effect) */
+.arc-glow {
+  position: absolute;
+  border-radius: 50%;
+  border-top: 1px solid rgba(161, 122, 240, 0.3);
+  background: linear-gradient(180deg, rgba(161, 122, 240, 0.05) 0%, transparent 60%);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
