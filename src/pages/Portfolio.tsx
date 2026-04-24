@@ -55,6 +55,7 @@ import pesquePague from "@/assets/portfolio/pesque-pague.jpg";
 import pesquePagueMansao from "@/assets/portfolio/pesque-pague-mansao.jpg";
 import jnManutencao from "@/assets/portfolio/jn-manutencao.jpg";
 import ricardoReforma from "@/assets/portfolio/ricardo-reforma.jpg";
+import cidaclubChurrasqueira from "@/assets/portfolio/cidaclub-churrasqueira.jpg";
 import kryaLogo from "@/assets/krya-logo.png";
 
 interface BusinessSegment {
@@ -123,6 +124,7 @@ const segments: BusinessSegment[] = [
   { id: "fa-imobiliaria", name: "FA Escritório Imobiliário", emoji: "🏢", image: faImobiliaria, solutions: ["Portal de imóveis", "CRM imobiliário", "Chatbot WhatsApp", "Gestão de leads", "Landing page"], externalLink: "https://fenixsistemasia.com.br/demo/fa-escritorio-imobiliario-w6x0o0", category: "imoveis" },
   { id: "pesque-pague-flow", name: "Pesque e Pague - Sistema de Reservas", emoji: "🎣", image: pesquePague, solutions: ["Sistema de reservas", "Gestão de pesqueiros", "Chatbot WhatsApp", "Controle de pescaria", "Dashboard"], externalLink: "https://pesque-ped-flow.lovable.app/", category: "servicos" },
   { id: "pesque-pague-mansao", name: "Pesque e Pague Mansão dos Coqueiros", emoji: "🌴", image: pesquePagueMansao, solutions: ["Site institucional", "Reservas online", "Chatbot WhatsApp", "Cardápio digital", "Eventos"], externalLink: "https://fenixsistemasia.com.br/demo/pesque-e-pague-mansao-dos-coqueiros-k5kj3y", category: "servicos" },
+  { id: "cidaclub-churrasqueira", name: "Cida Club Churrasqueira", emoji: "🥩", image: cidaclubChurrasqueira, solutions: ["Reservas online", "Cardápio digital", "Chatbot WhatsApp", "Galeria de eventos", "Sistema de pedidos"], externalLink: "https://cidaclub-app.lovable.app/", category: "alimentacao" },
   { id: "jn-manutencao", name: "JN Manutenções Residenciais", emoji: "🔧", image: jnManutencao, solutions: ["Landing page", "Orçamento online", "Chatbot WhatsApp", "Galeria de serviços", "Agendamento"], externalLink: "https://jn-manutencaos.lovable.app/", category: "construcao" },
   { id: "ricardo-reforma", name: "Ricardo Reformando", emoji: "🏗️", image: ricardoReforma, solutions: ["Landing page", "Portfólio de obras", "Chatbot WhatsApp", "Orçamento online", "Antes e depois"], externalLink: "https://ricardo-reformando-magico.lovable.app/", category: "construcao" },
 ];
