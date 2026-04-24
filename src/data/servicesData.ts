@@ -72,12 +72,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "5 a 10 dias úteis",
     testimonial: { name: "Carlos M.", role: "Dono de clínica odontológica", text: "Antes da landing page, eu gastava R$ 2.000 em anúncios e recebia 10 leads. Agora, com o mesmo investimento, recebo 45 leads qualificados por mês.", result: "+350% em leads qualificados", photo: testimonialCarlos },
-    roiJustification: "Uma landing page de R$ 350 que gera 50 leads/mês a R$ 7 cada — enquanto a média do mercado é R$ 25 por lead. O investimento se paga na primeira semana.",
+    roiJustification: "Uma landing page de R$ 750 que gera 50 leads/mês a R$ 15 cada — enquanto a média do mercado é R$ 25 por lead. O investimento se paga rapidamente.",
     roiMetric: "ROI de 5x no primeiro mês",
     guarantee: "Ajustes ilimitados nos primeiros 15 dias até sua aprovação total",
     plans: [
-      { name: "Essencial", price: "R$ 350", features: ["Página de alta conversão", "Copy persuasiva profissional", "Botão WhatsApp integrado", "Design responsivo", "Pixel de rastreamento", "Domínio incluso por 1 ano", "Entrega em 5 dias úteis"] },
-      { name: "Performance", price: "R$ 500", popular: true, features: ["Tudo do plano Essencial", "Estrutura avançada multi-seção", "Vídeo e galeria integrados", "Formulário com automação", "SEO avançado + Schema", "Teste A/B configurado", "Suporte 30 dias pós-entrega"] },
+      { name: "Essencial", price: "R$ 750", features: ["Página de alta conversão", "Copy persuasiva profissional", "Botão WhatsApp integrado", "Design responsivo", "Pixel de rastreamento", "Domínio incluso por 1 ano", "Entrega em 5 dias úteis"] },
+      { name: "Performance", price: "R$ 1.200", popular: true, features: ["Tudo do plano Essencial", "Estrutura avançada multi-seção", "Vídeo e galeria integrados", "Formulário com automação", "SEO avançado + Schema", "Teste A/B configurado", "Suporte 30 dias pós-entrega"] },
     ],
   },
   {
