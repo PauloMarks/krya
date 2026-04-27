@@ -110,7 +110,7 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
               {segment.name}
             </h3>
           </div>
-          <div className="flex flex-wrap gap-1 mb-3">
+          <div className="flex flex-wrap gap-1">
             {segment.solutions.slice(0, 3).map((s, i) => (
               <span
                 key={i}
