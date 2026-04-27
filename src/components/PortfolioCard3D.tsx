@@ -103,10 +103,10 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
         </div>
 
         {/* Title + Tags + CTA */}
-        <div className="p-3 pt-3 relative z-10" style={{ transform: "translateZ(15px)" }}>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="text-lg leading-none">{segment.emoji}</span>
-            <h3 className="font-heading font-bold text-sm text-foreground leading-tight group-hover:text-primary transition-colors duration-300">
+        <div className="p-4 pt-4 relative z-10 flex flex-col gap-3" style={{ transform: "translateZ(15px)" }}>
+          <div className="flex items-start gap-2 min-h-[3rem]">
+            <span className="text-xl leading-none mt-0.5">{segment.emoji}</span>
+            <h3 className="font-heading font-bold text-base text-foreground leading-snug group-hover:text-primary transition-colors duration-300 break-words">
               {segment.name}
             </h3>
           </div>
