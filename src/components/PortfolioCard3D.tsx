@@ -77,26 +77,18 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
           }}
         />
 
-        {/* Image */}
+        {/* Image - clean, no overlays on top of artwork */}
         <div className="relative aspect-[16/10] overflow-hidden" style={{ transform: "translateZ(20px)" }}>
           <img
             src={segment.image}
             alt={segment.name}
-            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
+            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent opacity-90" />
 
-          {/* Scanline shimmer */}
+          {/* Scanline shimmer (subtle, hover only) */}
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
             <div className="absolute -inset-y-full left-0 w-1/3 bg-gradient-to-r from-transparent via-primary/15 to-transparent skew-x-12 animate-[shimmer_1.5s_ease-in-out_infinite]" />
-          </div>
-
-          {/* Emoji badge */}
-          <div className="absolute top-3 left-3" style={{ transform: "translateZ(40px)" }}>
-            <div className="w-9 h-9 rounded-xl bg-background/70 backdrop-blur-sm border border-border/50 flex items-center justify-center text-lg shadow-lg group-hover:border-primary/60 group-hover:scale-110 transition-all duration-300">
-              {segment.emoji}
-            </div>
           </div>
 
           {/* Live badge */}
@@ -108,14 +100,31 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
               </div>
             </div>
           )}
+        </div>
 
-          {/* Title overlay */}
-          <div className="absolute bottom-0 left-0 right-0 p-3" style={{ transform: "translateZ(30px)" }}>
-            <h3 className="font-heading font-bold text-sm text-foreground leading-tight drop-shadow-lg group-hover:text-primary transition-colors duration-300">
+        {/* Title + Tags + CTA */}
+        <div className="p-3 pt-3 relative z-10" style={{ transform: "translateZ(15px)" }}>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-lg leading-none">{segment.emoji}</span>
+            <h3 className="font-heading font-bold text-sm text-foreground leading-tight group-hover:text-primary transition-colors duration-300">
               {segment.name}
             </h3>
           </div>
-        </div>
+          <div className="flex flex-wrap gap-1 mb-3">
+            {segment.solutions.slice(0, 3).map((s, i) => (
+              <span
+                key={i}
+                className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary/10 text-primary border border-primary/20"
+              >
+                {s}
+              </span>
+            ))}
+            {segment.solutions.length > 3 && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted text-muted-foreground">
+                +{segment.solutions.length - 3}
+              </span>
+            )}
+          </div>
 
         {/* Tags + CTA */}
         <div className="p-3 pt-2 relative z-10" style={{ transform: "translateZ(15px)" }}>
