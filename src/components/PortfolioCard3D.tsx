@@ -126,23 +126,6 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
             )}
           </div>
 
-        {/* Tags + CTA */}
-        <div className="p-3 pt-2 relative z-10" style={{ transform: "translateZ(15px)" }}>
-          <div className="flex flex-wrap gap-1 mb-3">
-            {segment.solutions.slice(0, 3).map((s, i) => (
-              <span
-                key={i}
-                className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary/10 text-primary border border-primary/20"
-              >
-                {s}
-              </span>
-            ))}
-            {segment.solutions.length > 3 && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted text-muted-foreground">
-                +{segment.solutions.length - 3}
-              </span>
-            )}
-          </div>
 
           {segment.externalLink ? (
             <a
