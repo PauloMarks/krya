@@ -57,6 +57,7 @@ import jnManutencao from "@/assets/portfolio/jn-manutencao.jpg";
 import ricardoReforma from "@/assets/portfolio/ricardo-reforma.jpg";
 import cidaclubChurrasqueira from "@/assets/portfolio/cidaclub-churrasqueira.jpg";
 import verdurao from "@/assets/portfolio/verdurao.jpg";
+import salaoClique from "@/assets/portfolio/salao-clique.jpg";
 import kryaLogo from "@/assets/krya-logo.png";
 
 interface BusinessSegment {
@@ -127,6 +128,7 @@ const segments: BusinessSegment[] = [
   { id: "pesque-pague-mansao", name: "Pesque e Pague Mansão dos Coqueiros", emoji: "🌴", image: pesquePagueMansao, solutions: ["Site institucional", "Reservas online", "Chatbot WhatsApp", "Cardápio digital", "Eventos"], externalLink: "https://fenixsistemasia.com.br/demo/pesque-e-pague-mansao-dos-coqueiros-k5kj3y", category: "servicos" },
   { id: "cidaclub-churrasqueira", name: "Cida Club Churrasqueira", emoji: "🥩", image: cidaclubChurrasqueira, solutions: ["Reservas online", "Cardápio digital", "Chatbot WhatsApp", "Galeria de eventos", "Sistema de pedidos"], externalLink: "https://cidaclub-app.lovable.app/", category: "alimentacao" },
   { id: "verdurao", name: "Verdurão", emoji: "🥬", image: verdurao, solutions: ["E-commerce de hortifruti", "Catálogo digital", "Chatbot WhatsApp", "Pedidos online", "Delivery"], externalLink: "https://verdura-cidrox.lovable.app/", category: "alimentacao" },
+  { id: "salao-clique", name: "Salão Clique", emoji: "💇", image: salaoClique, solutions: ["Site institucional", "Agendamento online", "Catálogo de serviços", "Branding premium", "Integração WhatsApp"], externalLink: "https://multi-media-narrate.lovable.app/", category: "servicos" },
   { id: "jn-manutencao", name: "JN Manutenções Residenciais", emoji: "🔧", image: jnManutencao, solutions: ["Landing page", "Orçamento online", "Chatbot WhatsApp", "Galeria de serviços", "Agendamento"], externalLink: "https://jn-manutencaos.lovable.app/", category: "construcao" },
   { id: "ricardo-reforma", name: "Ricardo Reformando", emoji: "🏗️", image: ricardoReforma, solutions: ["Landing page", "Portfólio de obras", "Chatbot WhatsApp", "Orçamento online", "Antes e depois"], externalLink: "https://ricardo-reformando-magico.lovable.app/", category: "construcao" },
 ];
