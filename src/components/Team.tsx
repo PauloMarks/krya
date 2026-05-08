@@ -1,8 +1,11 @@
-import { Code2, Palette, Search, Target } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import SpotlightCard from "@/components/SpotlightCard";
 import TiltCard from "@/components/TiltCard";
 import AnimatedText from "@/components/AnimatedText";
+import pauloPhoto from "@/assets/team/paulo-marks.png";
+import felipePhoto from "@/assets/team/felipe-marques.png";
+import fidaPhoto from "@/assets/team/fida-mary.png";
+import erickPhoto from "@/assets/team/erick-fonseca.png";
 
 const team = [
   {
@@ -10,32 +13,28 @@ const team = [
     role: "Desenvolvedor",
     description:
       "Arquiteta sistemas web rápidos e escaláveis. Especialista em React, TypeScript e integrações que entregam produtos sólidos e prontos para crescer.",
-    Icon: Code2,
-    accent: "from-primary/30 to-primary/5",
+    photo: pauloPhoto,
   },
   {
     name: "Felipe Marques",
     role: "Head de Design",
     description:
       "Transforma ideias em interfaces memoráveis. Lidera a identidade visual com foco em UX, branding e experiências que convertem.",
-    Icon: Palette,
-    accent: "from-orange-400/30 to-orange-400/5",
+    photo: felipePhoto,
   },
   {
     name: "Fida Mary",
     role: "Especialista em SEO",
     description:
       "Coloca seu negócio no topo do Google. Domina SEO técnico, conteúdo estratégico e otimizações que geram tráfego orgânico qualificado.",
-    Icon: Search,
-    accent: "from-primary/30 to-primary/5",
+    photo: fidaPhoto,
   },
   {
     name: "Erick Fonseca",
     role: "Especialista em Tráfego Pago",
     description:
       "Cria campanhas de alta performance no Google e Meta Ads. Foca em ROI, segmentação precisa e escala previsível de leads.",
-    Icon: Target,
-    accent: "from-orange-400/30 to-orange-400/5",
+    photo: erickPhoto,
   },
 ];
 
@@ -69,26 +68,40 @@ const Team = () => {
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6"
           staggerDelay={0.08}
         >
-          {team.map((member) => {
-            const Icon = member.Icon;
-            return (
-              <StaggerItem key={member.name} variant="slideUp">
-                <TiltCard className="h-full">
-                  <SpotlightCard className="h-full rounded-2xl border border-primary/20 bg-background/85 backdrop-blur-sm p-6 group transition-colors hover:border-primary/50">
-                    <div
-                      className={`relative w-16 h-16 rounded-xl bg-gradient-to-br ${member.accent} border border-primary/30 flex items-center justify-center mb-5 group-hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)] transition-shadow`}
-                    >
-                      <Icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
-                      <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-primary animate-pulse" />
+          {team.map((member) => (
+            <StaggerItem key={member.name} variant="slideUp">
+              <TiltCard className="h-full">
+                <SpotlightCard className="h-full rounded-2xl border border-primary/20 bg-background/85 backdrop-blur-sm group transition-colors hover:border-primary/50 flex flex-col">
+                  {/* Photo */}
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-t-2xl bg-gradient-to-b from-primary/10 to-background">
+                    <img
+                      src={member.photo}
+                      alt={`${member.name} - ${member.role}`}
+                      loading="lazy"
+                      width={1024}
+                      height={1024}
+                      className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                    {/* Gradient overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent pointer-events-none" />
+                    {/* Scan line accent */}
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-primary px-2 py-1 rounded bg-background/70 border border-primary/30 backdrop-blur-sm">
+                        {member.role}
+                      </span>
+                      <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                     </div>
+                  </div>
 
+                  {/* Info */}
+                  <div className="p-5 flex flex-col flex-1">
                     <h3 className="font-heading font-bold text-lg text-foreground leading-tight mb-1">
                       {member.name}
                     </h3>
                     <p className="text-xs font-mono uppercase tracking-wider text-orange-400 mb-3">
                       {member.role}
                     </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                    <p className="text-sm text-muted-foreground leading-relaxed flex-1">
                       {member.description}
                     </p>
 
@@ -102,11 +115,11 @@ const Team = () => {
                         <span className="w-1 h-1 rounded-full bg-primary/20" />
                       </div>
                     </div>
-                  </SpotlightCard>
-                </TiltCard>
-              </StaggerItem>
-            );
-          })}
+                  </div>
+                </SpotlightCard>
+              </TiltCard>
+            </StaggerItem>
+          ))}
         </StaggerContainer>
       </div>
     </section>
