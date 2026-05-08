@@ -11,6 +11,7 @@ import Guarantee from "@/components/Guarantee";
 import Features from "@/components/Features";
 import Presence from "@/components/Presence";
 import Stats from "@/components/Stats";
+import Team from "@/components/Team";
 import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
@@ -64,6 +65,8 @@ const Index = () => {
       <SectionDivider variant="angle" flip />
       <Stats />
       <SectionDivider variant="wave" />
+      <Team />
+      <SectionDivider variant="circuit" />
       <FAQ />
       <SectionDivider variant="circuit" flip />
       <FinalCTA />
