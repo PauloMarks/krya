@@ -95,12 +95,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "10 a 20 dias úteis",
     testimonial: { name: "Ana Paula R.", role: "Advogada tributarista", text: "Desde que lancei o site, recebo em média 8 consultas orgânicas por semana sem gastar nada em anúncios. Minha autoridade na área aumentou significativamente.", result: "+32 consultas orgânicas/mês", photo: testimonialAna },
-    roiJustification: "Um site de R$ 600 que aparece no Google e gera 30+ contatos orgânicos por mês substitui R$ 1.500/mês em anúncios. Payback em menos de 15 dias.",
+    roiJustification: "Um site de R$ 1.000 que aparece no Google e gera 30+ contatos orgânicos por mês substitui R$ 1.500/mês em anúncios. Payback em menos de 1 mês.",
     roiMetric: "Economia de R$ 18.000/ano em ads",
     guarantee: "Revisões ilimitadas no design até aprovação + 90 dias de suporte técnico",
     plans: [
-      { name: "Essencial", price: "R$ 600", features: ["Até 5 páginas otimizadas", "Design responsivo exclusivo", "Formulário de contato inteligente", "SEO técnico completo", "Domínio + hospedagem 1 ano", "Google Analytics configurado", "Entrega em 10 dias úteis"] },
-      { name: "Autoridade", price: "R$ 1.200", popular: true, features: ["Tudo do plano Essencial", "Até 10 páginas + Blog", "Painel administrativo completo", "SEO avançado + Schema Markup", "Integração redes sociais", "Chat online integrado", "Suporte 90 dias pós-entrega"] },
+      { name: "Essencial", price: "R$ 1.000", features: ["Até 5 páginas otimizadas", "Design responsivo exclusivo", "Formulário de contato inteligente", "SEO técnico completo", "Domínio + hospedagem 1 ano", "Google Analytics configurado", "Entrega em 10 dias úteis"] },
+      { name: "Autoridade", price: "R$ 1.800", popular: true, features: ["Tudo do plano Essencial", "Até 10 páginas + Blog", "Painel administrativo completo", "SEO avançado + Schema Markup", "Integração redes sociais", "Chat online integrado", "Suporte 90 dias pós-entrega"] },
     ],
   },
   {
