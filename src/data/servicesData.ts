@@ -99,8 +99,8 @@ export const servicesData: ServiceCategory[] = [
     roiMetric: "Economia de R$ 18.000/ano em ads",
     guarantee: "Revisões ilimitadas no design até aprovação + 90 dias de suporte técnico",
     plans: [
-      { name: "Essencial", price: "R$ 600", features: ["Até 5 páginas otimizadas", "Design responsivo exclusivo", "Formulário de contato inteligente", "SEO técnico completo", "Domínio + hospedagem 1 ano", "Google Analytics configurado", "Entrega em 10 dias úteis"] },
-      { name: "Autoridade", price: "R$ 1.200", popular: true, features: ["Tudo do plano Essencial", "Até 10 páginas + Blog", "Painel administrativo completo", "SEO avançado + Schema Markup", "Integração redes sociais", "Chat online integrado", "Suporte 90 dias pós-entrega"] },
+      { name: "Essencial", price: "R$ 1.000", features: ["Até 5 páginas otimizadas", "Design responsivo exclusivo", "Formulário de contato inteligente", "SEO técnico completo", "Domínio + hospedagem 1 ano", "Google Analytics configurado", "Entrega em 10 dias úteis"] },
+      { name: "Autoridade", price: "R$ 1.800", popular: true, features: ["Tudo do plano Essencial", "Até 10 páginas + Blog", "Painel administrativo completo", "SEO avançado + Schema Markup", "Integração redes sociais", "Chat online integrado", "Suporte 90 dias pós-entrega"] },
     ],
   },
   {
