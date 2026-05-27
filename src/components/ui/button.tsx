@@ -40,17 +40,19 @@ export interface ButtonProps
   asChild?: boolean;
 }
 
+const REWIND_VARIANTS = new Set(["default", "destructive", "outline", "secondary", "hero", "heroOutline", "hero3d"]);
+
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, onClick, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, onClick, children, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
-    
+
     const createRipple = (event: React.MouseEvent<HTMLButtonElement>) => {
       const button = event.currentTarget;
       const rect = button.getBoundingClientRect();
       const size = Math.max(rect.width, rect.height);
       const x = event.clientX - rect.left - size / 2;
       const y = event.clientY - rect.top - size / 2;
-      
+
       const ripple = document.createElement("span");
       ripple.style.cssText = `
         position: absolute;
@@ -65,23 +67,32 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         pointer-events: none;
         z-index: 10;
       `;
-      
+
       button.appendChild(ripple);
-      
+
       setTimeout(() => {
         ripple.remove();
       }, 600);
-      
+
       onClick?.(event);
     };
-    
+
+    // Auto-wrap plain string children with the rewind glitch span
+    const variantKey = (variant ?? "default") as string;
+    const wrappedChildren =
+      !asChild && typeof children === "string" && REWIND_VARIANTS.has(variantKey)
+        ? <span className="btn-rewind-text" data-text={children}>{children}</span>
+        : children;
+
     return (
-      <Comp 
-        className={cn(buttonVariants({ variant, size, className }))} 
-        ref={ref} 
+      <Comp
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
         onClick={createRipple}
-        {...props} 
-      />
+        {...props}
+      >
+        {wrappedChildren}
+      </Comp>
     );
   },
 );
