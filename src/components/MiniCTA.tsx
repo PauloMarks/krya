@@ -32,12 +32,12 @@ const MiniCTA = ({
               rel="noopener noreferrer"
             >
               <motion.button
-                className="flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-sm sm:text-base shadow-lg shadow-primary/20 whitespace-nowrap"
+                className="btn-rewind flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-sm sm:text-base shadow-lg shadow-primary/20 whitespace-nowrap"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
               >
                 <MessageCircle className="w-4 h-4" />
-                Quero começar agora
+                <span className="btn-rewind-text" data-text="Quero começar agora">Quero começar agora</span>
                 <ArrowRight className="w-4 h-4" />
               </motion.button>
             </a>
