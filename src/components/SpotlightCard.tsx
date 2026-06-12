@@ -7,7 +7,7 @@ interface SpotlightCardProps {
   spotlightColor?: string;
 }
 
-const SpotlightCard = ({ children, className = "", spotlightColor = "hsl(145 80% 42% / 0.08)" }: SpotlightCardProps) => {
+const SpotlightCard = ({ children, className = "", spotlightColor = "hsl(217  91%  60% / 0.08)" }: SpotlightCardProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [hovering, setHovering] = useState(false);

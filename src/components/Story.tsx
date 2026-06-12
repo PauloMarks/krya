@@ -121,7 +121,7 @@ const Story = () => {
                   <StaggerItem key={index} variant="scale">
                     <motion.div 
                       className="text-center p-4 rounded-xl bg-secondary/50 border border-primary/10"
-                      whileHover={{ y: -4, borderColor: "hsl(145 80% 42% / 0.4)" }}
+                      whileHover={{ y: -4, borderColor: "hsl(217  91%  60% / 0.4)" }}
                     >
                       <item.icon className="w-6 h-6 text-primary mx-auto mb-2 icon-breathe" />
                       <span className="text-sm font-medium">{item.label}</span>

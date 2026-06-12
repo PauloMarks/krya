@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const GREEN: [number, number, number] = [34, 197, 94];
+const GREEN: [number, number, number] = [59, 130, 246];
 const ORANGE: [number, number, number] = [249, 115, 22];
 
 const StarfieldBackground = () => {

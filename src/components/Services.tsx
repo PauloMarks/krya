@@ -76,7 +76,7 @@ const Services = () => {
   return (
     <section id="servicos" className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative z-[2] overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line" />
-      <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.015)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.015)_1px,transparent_1px)] bg-[size:32px_32px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(hsl(217_91%_60%/0.015)_1px,transparent_1px),linear-gradient(90deg,hsl(217_91%_60%/0.015)_1px,transparent_1px)] bg-[size:32px_32px]" />
 
       <div className="section-container relative z-10">
         {/* Section header */}

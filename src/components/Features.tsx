@@ -26,7 +26,7 @@ const features = [
 const Features = () => {
   return (
     <section className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative z-[2] overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.01)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.01)_1px,transparent_1px)] bg-[size:40px_40px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(hsl(217_91%_60%/0.01)_1px,transparent_1px),linear-gradient(90deg,hsl(217_91%_60%/0.01)_1px,transparent_1px)] bg-[size:40px_40px]" />
 
       <div className="section-container relative z-10">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -49,7 +49,7 @@ const Features = () => {
               <StaggerItem key={index} variant={index % 3 === 0 ? "flipUp" : index % 3 === 1 ? "zoomBlur" : "slideUp"}>
                 <SpotlightCard className="rounded-2xl h-full">
                   <motion.div
-                    className="group p-5 sm:p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/40 transition-all duration-300 h-full text-center hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+                    className="group p-5 sm:p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/40 transition-all duration-300 h-full text-center hover:shadow-[0_0_40px_hsl(217_91%_60%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
                     whileHover={{ y: -6, scale: 1.03, transition: { duration: 0.3 } }}
                   >
                     <motion.div
