@@ -52,7 +52,7 @@ const Testimonials = () => {
             <StaggerItem key={index} variant="zoomBlur">
               <TiltCard>
                 <motion.div 
-                  className="group p-5 sm:p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic hover:shadow-[0_0_40px_hsl(145_80%_42%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+                  className="group p-5 sm:p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic hover:shadow-[0_0_40px_hsl(217_91%_60%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
                 >
                   <motion.div
                     initial={{ rotate: 0 }}
@@ -86,9 +86,9 @@ const Testimonials = () => {
                       className="w-14 h-14 rounded-full overflow-hidden border-2 border-primary/30 shrink-0"
                       animate={{ 
                         boxShadow: [
-                          "0 0 10px hsl(145 80% 42% / 0.3)",
-                          "0 0 20px hsl(145 80% 42% / 0.5)",
-                          "0 0 10px hsl(145 80% 42% / 0.3)",
+                          "0 0 10px hsl(217  91%  60% / 0.3)",
+                          "0 0 20px hsl(217  91%  60% / 0.5)",
+                          "0 0 10px hsl(217  91%  60% / 0.3)",
                         ]
                       }}
                       transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}

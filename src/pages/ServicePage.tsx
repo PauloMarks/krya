@@ -48,7 +48,7 @@ const ServicePage = () => {
     <main className="min-h-screen bg-background pb-16">
       {/* Hero */}
       <section className="relative py-12 sm:py-20 bg-gradient-hero overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.02)_1px,transparent_1px)] bg-[size:32px_32px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(hsl(217_91%_60%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(217_91%_60%/0.02)_1px,transparent_1px)] bg-[size:32px_32px]" />
         <div className="section-container relative z-10">
           <Link
             to="/#servicos"

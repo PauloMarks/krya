@@ -9,7 +9,7 @@ const EnergyFlow = () => (
       <motion.div
         key={i}
         className="absolute w-2 h-2 rounded-full bg-primary"
-        style={{ filter: "blur(1px)", boxShadow: "0 0 8px hsl(145 80% 42% / 0.8)" }}
+        style={{ filter: "blur(1px)", boxShadow: "0 0 8px hsl(217  91%  60% / 0.8)" }}
         animate={{
           x: [-60, 60],
           opacity: [0, 1, 1, 0],
@@ -110,16 +110,16 @@ const Transformation = () => {
           <ScrollReveal variant="slideRight" delay={0.2}>
             <motion.div 
               className="p-8 rounded-3xl bg-primary/5 border border-primary/30 glow-border-intense h-full relative overflow-hidden card-holographic"
-              whileHover={{ scale: 1.02, boxShadow: "0 0 40px hsl(145 80% 42% / 0.15), 0 8px 32px rgba(0,0,0,0.4)" }}
+              whileHover={{ scale: 1.02, boxShadow: "0 0 40px hsl(217  91%  60% / 0.15), 0 8px 32px rgba(0,0,0,0.4)" }}
             >
               <div className="flex items-center gap-3 mb-6">
                 <motion.div 
                   className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center"
                   animate={{ 
                     boxShadow: [
-                      "0 0 10px hsl(145 80% 42% / 0.3)",
-                      "0 0 25px hsl(145 80% 42% / 0.6)",
-                      "0 0 10px hsl(145 80% 42% / 0.3)",
+                      "0 0 10px hsl(217  91%  60% / 0.3)",
+                      "0 0 25px hsl(217  91%  60% / 0.6)",
+                      "0 0 10px hsl(217  91%  60% / 0.3)",
                     ]
                   }}
                   transition={{ duration: 2, repeat: Infinity }}

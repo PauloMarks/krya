@@ -25,7 +25,7 @@ const Hero = () => {
       </div>
 
       {/* Grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(hsl(145_80%_42%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(145_80%_42%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(hsl(217_91%_60%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(217_91%_60%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
       <div className="relative z-10 section-container text-center py-12 sm:py-20 overflow-hidden">
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
@@ -65,7 +65,7 @@ const Hero = () => {
             <img 
               src={kryaLogo} 
               alt="KRYA - Soluções de publicidade com IA" 
-              className="h-28 sm:h-44 md:h-56 lg:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(145_80%_42%/0.25)]"
+              className="h-28 sm:h-44 md:h-56 lg:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(217_91%_60%/0.25)]"
             />
           </div>
         </motion.div>
@@ -121,7 +121,7 @@ const Hero = () => {
             transition={{ duration: 0.3, delay: 0.2, type: "spring", stiffness: 150, damping: 15 }}
           >
             <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl" />
-            <span className="relative text-primary drop-shadow-[0_0_30px_hsl(145_80%_42%/0.6)]">
+            <span className="relative text-primary drop-shadow-[0_0_30px_hsl(217_91%_60%/0.6)]">
               <AnimatedText 
                 text="Seu sistema pronto em até 30 dias" 
                 animation="neon" 
@@ -173,7 +173,7 @@ const Hero = () => {
                   scale: 1.15, 
                   textShadow: isOrange
                     ? "0 0 20px rgba(249, 115, 22, 0.8)"
-                    : "0 0 20px hsl(145 80% 42% / 0.8)",
+                    : "0 0 20px hsl(217  91%  60% / 0.8)",
                   transition: { duration: 0.2 }
                 }}
               >
@@ -200,7 +200,7 @@ const Hero = () => {
           <MagneticButton>
             <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer" className="relative group" aria-label="Entrar em contato via WhatsApp para transformar sua ideia em lucro" data-cta="primary">
               <RayBorder>
-                <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(145,40%,22%)] !via-[hsl(145,45%,16%)] !to-[hsl(145,50%,12%)] !shadow-[0_6px_0_hsl(145_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(145_80%_42%/0.4),0_0_80px_hsl(145_80%_42%/0.2)] w-full">
+                <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(217, 40%, 22%)] !via-[hsl(217, 45%, 16%)] !to-[hsl(217, 50%, 12%)] !shadow-[0_6px_0_hsl(217_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(217_91%_60%/0.4),0_0_80px_hsl(217_91%_60%/0.2)] w-full">
                   <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
                      <span className="uppercase font-black text-base text-orange-400 tracking-wider">⚡ SIM, QUERO COMEÇAR ⚡</span>
                      <span className="text-sm font-semibold text-white/90">agora mesmo</span>

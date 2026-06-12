@@ -53,21 +53,21 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
           transformStyle: "preserve-3d",
           transition: "transform 0.2s ease-out",
         }}
-        className="relative cursor-pointer rounded-2xl border border-border/40 bg-card/60 backdrop-blur-md overflow-hidden hover:border-primary/60 hover:shadow-[0_20px_60px_-15px_hsl(145_80%_42%/0.4)]"
+        className="relative cursor-pointer rounded-2xl border border-border/40 bg-card/60 backdrop-blur-md overflow-hidden hover:border-primary/60 hover:shadow-[0_20px_60px_-15px_hsl(217_91%_60%/0.4)]"
       >
         {/* Cursor-tracking radial glow */}
         <div
           className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300 rounded-2xl"
           style={{
             opacity: glow.opacity,
-            background: `radial-gradient(450px circle at ${glow.x}% ${glow.y}%, hsl(145 80% 42% / 0.18), transparent 45%)`,
+            background: `radial-gradient(450px circle at ${glow.x}% ${glow.y}%, hsl(217  91%  60% / 0.18), transparent 45%)`,
           }}
         />
 
         {/* Animated gradient border */}
         <div className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           style={{
-            background: "linear-gradient(135deg, hsl(145 80% 42% / 0.6), transparent 40%, transparent 60%, hsl(160 70% 38% / 0.6))",
+            background: "linear-gradient(135deg, hsl(217  91%  60% / 0.6), transparent 40%, transparent 60%, hsl(221  83%  53% / 0.6))",
             mask: "linear-gradient(#000,#000) content-box, linear-gradient(#000,#000)",
             WebkitMask: "linear-gradient(#000,#000) content-box, linear-gradient(#000,#000)",
             WebkitMaskComposite: "xor",
@@ -94,7 +94,7 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
           {/* Live badge */}
           {segment.externalLink && (
             <div className="absolute top-3 right-3" style={{ transform: "translateZ(40px)" }}>
-              <div className="px-2.5 py-1 rounded-full bg-primary/20 border border-primary/40 backdrop-blur-sm flex items-center gap-1 text-[10px] font-semibold text-primary uppercase tracking-wider shadow-[0_0_15px_hsl(145_80%_42%/0.4)]">
+              <div className="px-2.5 py-1 rounded-full bg-primary/20 border border-primary/40 backdrop-blur-sm flex items-center gap-1 text-[10px] font-semibold text-primary uppercase tracking-wider shadow-[0_0_15px_hsl(217_91%_60%/0.4)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                 Live
               </div>
