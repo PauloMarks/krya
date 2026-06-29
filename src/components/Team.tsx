@@ -98,7 +98,7 @@ const Team = () => {
                     <h3 className="font-heading font-bold text-lg text-foreground leading-tight mb-1">
                       {member.name}
                     </h3>
-                    <p className="text-xs font-mono uppercase tracking-wider text-white/80 mb-3">
+                    <p className="text-xs font-mono uppercase tracking-wider text-orange-400 mb-3">
                       {member.role}
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed flex-1">

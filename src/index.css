@@ -1,80 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    --background: 222 47% 5%;
+    --foreground: 220 10% 95%;
 
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 98%;
+    --card: 222 40% 9%;
+    --card-foreground: 220 10% 95%;
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 222 40% 9%;
+    --popover-foreground: 220 10% 95%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 5%;
 
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 222 35% 13%;
+    --secondary-foreground: 220 10% 95%;
 
-    --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 64%;
+    --muted: 222 20% 16%;
+    --muted-foreground: 220 10% 60%;
 
-    --accent: 0 0% 24%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 221 83% 53%;
+    --accent-foreground: 222 47% 5%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 220 10% 95%;
 
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 64%;
+    --border: 222 25% 18%;
+    --input: 222 25% 18%;
+    --ring: 217 91% 60%;
 
     --radius: 0.75rem;
 
-    /* Monochrome Ironpay-inspired tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(0, 0%, 98%) 0%, hsl(0, 0%, 70%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(0, 0%, 6%, 0.85) 0%, hsl(0, 0%, 3%, 0.85) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 9%) 0%, hsl(0, 0%, 5%) 100%);
-    --gradient-glow: radial-gradient(ellipse at center, hsl(0, 0%, 100%, 0.08) 0%, transparent 70%);
-    --glow-primary: 0 0 40px hsl(0 0% 100% / 0.12), 0 0 80px hsl(0 0% 100% / 0.06);
-    --glow-intense: 0 0 60px hsl(0 0% 100% / 0.2), 0 0 120px hsl(0 0% 100% / 0.1);
+    /* Futuristic design tokens - Green neon */
+    --gradient-primary: linear-gradient(135deg, hsl(217, 91%, 60%) 0%, hsl(221, 83%, 53%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(222, 47%, 7%, 0.85) 0%, hsl(222, 47%, 4%, 0.85) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(150, 25%, 10%) 0%, hsl(150, 25%, 6%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(217, 91%, 60%, 0.2) 0%, transparent 70%);
+    --glow-primary: 0 0 40px hsl(217  91%  60% / 0.2), 0 0 80px hsl(217  91%  60% / 0.1);
+    --glow-intense: 0 0 60px hsl(217  91%  60% / 0.35), 0 0 120px hsl(217  91%  60% / 0.15);
+    
+    --font-heading: 'Sora', sans-serif;
+    --font-body: 'Inter', sans-serif;
 
-    --font-heading: 'Manrope', sans-serif;
-    --font-body: 'Manrope', sans-serif;
-
-    --sidebar-background: 0 0% 7%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 0 0% 4%;
-    --sidebar-accent: 0 0% 10%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 18%;
-    --sidebar-ring: 0 0% 64%;
+    --sidebar-background: 222 40% 9%;
+    --sidebar-foreground: 220 10% 95%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 5%;
+    --sidebar-accent: 222 35% 13%;
+    --sidebar-accent-foreground: 220 10% 95%;
+    --sidebar-border: 222 25% 18%;
+    --sidebar-ring: 217 91% 60%;
   }
 
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 4%;
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14%;
-    --muted-foreground: 0 0% 64%;
-    --accent: 0 0% 24%;
-    --accent-foreground: 0 0% 98%;
+    --background: 222 47% 5%;
+    --foreground: 220 10% 95%;
+    --card: 222 40% 9%;
+    --card-foreground: 220 10% 95%;
+    --popover: 222 40% 9%;
+    --popover-foreground: 220 10% 95%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 5%;
+    --secondary: 222 35% 13%;
+    --secondary-foreground: 220 10% 95%;
+    --muted: 222 20% 16%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 221 83% 53%;
+    --accent-foreground: 222 47% 5%;
     --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 64%;
+    --destructive-foreground: 220 10% 95%;
+    --border: 222 25% 18%;
+    --input: 222 25% 18%;
+    --ring: 217 91% 60%;
   }
 }
 
@@ -127,18 +129,18 @@
 
   /* Green neon border glow effect */
   .glow-border {
-    border-color: hsl(0 0% 98% / 0.3);
+    border-color: hsl(217  91%  60% / 0.3);
     box-shadow: 
-      0 0 10px hsl(0 0% 98% / 0.1),
-      inset 0 0 10px hsl(0 0% 98% / 0.05);
+      0 0 10px hsl(217  91%  60% / 0.1),
+      inset 0 0 10px hsl(217  91%  60% / 0.05);
   }
 
   .glow-border-intense {
-    border-color: hsl(0 0% 98% / 0.5);
+    border-color: hsl(217  91%  60% / 0.5);
     box-shadow: 
-      0 0 15px hsl(0 0% 98% / 0.15),
-      0 0 30px hsl(0 0% 98% / 0.08),
-      inset 0 0 15px hsl(0 0% 98% / 0.05);
+      0 0 15px hsl(217  91%  60% / 0.15),
+      0 0 30px hsl(217  91%  60% / 0.08),
+      inset 0 0 15px hsl(217  91%  60% / 0.05);
   }
 
   .section-container {
@@ -148,13 +150,13 @@
   /* Neon line separator */
   .neon-line {
     height: 1px;
-    background: linear-gradient(90deg, transparent, hsl(0 0% 98% / 0.5), transparent);
+    background: linear-gradient(90deg, transparent, hsl(217  91%  60% / 0.5), transparent);
   }
 
   /* Animated neon line */
   .neon-line-animated {
     height: 1px;
-    background: linear-gradient(90deg, transparent, hsl(0 0% 98% / 0.5), transparent);
+    background: linear-gradient(90deg, transparent, hsl(217  91%  60% / 0.5), transparent);
     position: relative;
     overflow: hidden;
   }
@@ -166,7 +168,7 @@
     left: -100%;
     width: 50%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, hsl(0 0% 98% / 0.9), transparent);
+    background: linear-gradient(90deg, transparent, hsl(217  91%  60% / 0.9), transparent);
     animation: neon-sweep 3s ease-in-out infinite;
   }
 
@@ -219,9 +221,9 @@
     background: conic-gradient(
       from 0deg,
       transparent,
-      hsl(0 0% 98% / 0.03),
+      hsl(217  91%  60% / 0.03),
       transparent,
-      hsl(0 0% 98% / 0.06),
+      hsl(217  91%  60% / 0.06),
       transparent
     );
     animation: holographic-rotate 8s linear infinite;
@@ -249,7 +251,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, transparent, hsl(0 0% 98% / 0.3), transparent);
+    background: linear-gradient(90deg, transparent, hsl(217  91%  60% / 0.3), transparent);
     animation: scan-line-move 4s linear infinite;
     pointer-events: none;
     z-index: 1;
@@ -267,7 +269,7 @@
     width: 4px;
     height: 4px;
     border-radius: 50%;
-    background: hsl(0 0% 98% / 0.5);
+    background: hsl(217  91%  60% / 0.5);
     animation: particle-float 3s ease-in-out infinite;
     pointer-events: none;
   }
@@ -361,7 +363,7 @@
     left: -100%;
     width: 100%;
     height: 2px;
-    background: linear-gradient(90deg, transparent, hsl(0 0% 98%), transparent);
+    background: linear-gradient(90deg, transparent, hsl(217  91%  60%), transparent);
     animation: border-trace-move 3s linear infinite;
   }
 
@@ -471,11 +473,11 @@
 
   @keyframes mega-pulse {
     0%, 100% { 
-      box-shadow: 0 0 20px hsl(0 0% 98% / 0.4), 0 0 40px hsl(0 0% 98% / 0.2), 0 0 60px hsl(50 90% 55% / 0.1);
+      box-shadow: 0 0 20px hsl(217  91%  60% / 0.4), 0 0 40px hsl(217  91%  60% / 0.2), 0 0 60px hsl(50 90% 55% / 0.1);
       transform: scale(1);
     }
     50% { 
-      box-shadow: 0 0 30px hsl(0 0% 98% / 0.6), 0 0 60px hsl(0 0% 98% / 0.3), 0 0 100px hsl(50 90% 55% / 0.2);
+      box-shadow: 0 0 30px hsl(217  91%  60% / 0.6), 0 0 60px hsl(217  91%  60% / 0.3), 0 0 100px hsl(50 90% 55% / 0.2);
       transform: scale(1.03);
     }
   }
@@ -560,11 +562,11 @@
 
   @keyframes icon-breathe {
     0%, 100% { 
-      filter: drop-shadow(0 0 3px hsl(0 0% 98% / 0.3));
+      filter: drop-shadow(0 0 3px hsl(217  91%  60% / 0.3));
       transform: scale(1);
     }
     50% { 
-      filter: drop-shadow(0 0 12px hsl(0 0% 98% / 0.6));
+      filter: drop-shadow(0 0 12px hsl(217  91%  60% / 0.6));
       transform: scale(1.08);
     }
   }
@@ -578,20 +580,20 @@
 
   @keyframes electric-border {
     0%, 100% {
-      border-color: hsl(0 0% 98% / 0.2);
-      box-shadow: 0 0 5px hsl(0 0% 98% / 0.1);
+      border-color: hsl(217  91%  60% / 0.2);
+      box-shadow: 0 0 5px hsl(217  91%  60% / 0.1);
     }
     25% {
-      border-color: hsl(0 0% 98% / 0.6);
-      box-shadow: 0 0 15px hsl(0 0% 98% / 0.3), 0 0 30px hsl(0 0% 98% / 0.1);
+      border-color: hsl(217  91%  60% / 0.6);
+      box-shadow: 0 0 15px hsl(217  91%  60% / 0.3), 0 0 30px hsl(217  91%  60% / 0.1);
     }
     50% {
-      border-color: hsl(0 0% 98% / 0.3);
-      box-shadow: 0 0 8px hsl(0 0% 98% / 0.15);
+      border-color: hsl(217  91%  60% / 0.3);
+      box-shadow: 0 0 8px hsl(217  91%  60% / 0.15);
     }
     75% {
-      border-color: hsl(0 0% 98% / 0.7);
-      box-shadow: 0 0 20px hsl(0 0% 98% / 0.4), 0 0 40px hsl(0 0% 98% / 0.15);
+      border-color: hsl(217  91%  60% / 0.7);
+      box-shadow: 0 0 20px hsl(217  91%  60% / 0.4), 0 0 40px hsl(217  91%  60% / 0.15);
     }
   }
 
@@ -612,10 +614,10 @@
 
   @keyframes number-glow {
     0%, 100% {
-      text-shadow: 0 0 5px hsl(0 0% 98% / 0.4), 0 0 10px hsl(0 0% 98% / 0.2);
+      text-shadow: 0 0 5px hsl(217  91%  60% / 0.4), 0 0 10px hsl(217  91%  60% / 0.2);
     }
     50% {
-      text-shadow: 0 0 15px hsl(0 0% 98% / 0.8), 0 0 30px hsl(0 0% 98% / 0.5), 0 0 45px hsl(0 0% 98% / 0.3);
+      text-shadow: 0 0 15px hsl(217  91%  60% / 0.8), 0 0 30px hsl(217  91%  60% / 0.5), 0 0 45px hsl(217  91%  60% / 0.3);
     }
   }
 
@@ -648,12 +650,12 @@
 
 /* 3D Metallic Button - Portfolio Demo CTAs */
 .btn-metallic-3d {
-  background: linear-gradient(180deg, #ffffff 0%, #e5e5e5 40%, #bdbdbd 100%);
-  color: #0a0a0a;
+  background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 40%, #2563eb 100%);
+  color: #ffffff;
   box-shadow:
-    0 4px 0px 0px #555555,
-    0 10px 30px -5px rgba(255, 255, 255, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 0px 0px #1d4ed8,
+    0 10px 30px -5px rgba(59, 130, 246, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
     inset 0 -1px 0 rgba(0, 0, 0, 0.2);
   transition: all 0.1s ease;
   position: relative;
@@ -662,15 +664,15 @@
 .btn-metallic-3d:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 6px 0px 0px #555555,
-    0 15px 40px -5px rgba(255, 255, 255, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  filter: brightness(1.05);
+    0 6px 0px 0px #1d4ed8,
+    0 15px 40px -5px rgba(59, 130, 246, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  filter: brightness(1.1);
 }
 .btn-metallic-3d:active {
   transform: translateY(2px);
   box-shadow:
-    0 0px 0px 0px #555555,
+    0 0px 0px 0px #1d4ed8,
     inset 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 .btn-metallic-3d::after {
@@ -680,7 +682,7 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%);
   transform: rotate(30deg);
   opacity: 0;
   transition: opacity 0.3s;
@@ -762,8 +764,8 @@
   mix-blend-mode: screen;
   transition: transform .6s cubic-bezier(.6,-.3,.4,1.4), filter .6s, opacity .6s;
 }
-.btn-rewind-text::before { text-shadow: 2px 0 rgba(255,255,255,0.6); }
-.btn-rewind-text::after  { text-shadow: -2px 0 rgba(255,255,255,0.4); }
+.btn-rewind-text::before { text-shadow: 2px 0 #fb923c; }
+.btn-rewind-text::after  { text-shadow: -2px 0 hsl(213  94%  68%); }
 .btn-rewind:hover .btn-rewind-text::before {
   transform: translateX(-12px) skewX(-25deg);
   filter: blur(3px);
@@ -779,14 +781,4 @@
   .btn-rewind:hover { animation: none; }
   .btn-rewind:hover .btn-rewind-text::before,
   .btn-rewind:hover .btn-rewind-text::after { opacity: 0; transform: none; filter: none; }
-}
-
-/* Marquee scroll (Ironpay-style top ticker) */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-33.333%); }
-}
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-  will-change: transform;
 }

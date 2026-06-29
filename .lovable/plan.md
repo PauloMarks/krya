@@ -1,122 +1,73 @@
-# Redesign KRYA → Estilo Ironpay
+## Objetivo
 
-Migração visual completa do site para o padrão minimalista preto/branco do Ironpay, com fonte Manrope e novo padrão de layout em todas as seções. Sem mudanças de conteúdo, rotas ou backend.
+Trocar o verde neon da identidade visual atual pelo azul royal vibrante da LP de referência (https://lp.maquinacaixaonline.site/), mantendo o tema dark futurista. Tipografia e tamanhos continuam adequados — a referência usa uma sans-serif bold muito similar à atual (Sora/Inter), então apenas reforçaremos o peso/tamanho dos headlines.
 
-## 1. Paleta (preto/branco puro)
+## Análise da referência
 
-Substituir totalmente o azul royal atual em `src/index.css`:
+- **Fundo:** preto/quase-preto (`#05060A` aprox).
+- **Cor primária (destaque):** azul royal vibrante, ~ `#3B82F6` (HSL ~217 91% 60%) com brilho/glow azul mais claro `#60A5FA` (HSL ~213 94% 68%).
+- **Cor secundária:** azul mais profundo `#2563EB` (HSL ~221 83% 53%) para gradientes e hover.
+- **Acentos de alerta:** amarelo (estrelas), vermelho (barra de oferta) — mantidos como estão.
+- **Tipografia:** sans-serif bold (Inter/Sora-like). H1 grande e pesado (~clamp 2rem–3rem, weight 800). Subtítulos em cinza claro. Estilo já compatível com o seu site.
 
-```
---background      : 0 0% 4%      (#0A0A0A — fundo principal)
---card            : 0 0% 7%      (#121212 — cards)
---secondary       : 0 0% 10%     (#1A1A1A)
---muted           : 0 0% 14%     (#242424)
---border          : 0 0% 18%     (#2E2E2E — bordas sutis)
---foreground      : 0 0% 98%     (#FAFAFA — texto principal)
---muted-foreground: 0 0% 64%     (#A3A3A3 — texto secundário)
---primary         : 0 0% 98%     (branco — botões primários)
---primary-foreground: 0 0% 4%    (preto sobre branco)
---accent          : 0 0% 24%     (cinza para hovers)
---ring            : 0 0% 64%
-```
+## Mudanças propostas (apenas frontend / tokens de design)
 
-Remover: todas as ocorrências de `hsl(217 91% 60%)`, `hsl(213 94% 68%)`, `#3B82F6`, `blue-*`, `text-orange-400` (laranja vira branco), gradientes coloridos viram `from-white/10 to-white/0`, glows azuis viram `rgba(255,255,255,0.15)`.
+### 1. `src/index.css` — tokens raiz
+Substituir todos os HSL verdes por azuis equivalentes:
 
-Manter: estrutura semântica de tokens. Apenas valores HSL mudam.
+| Token | Antes (verde) | Depois (azul) |
+|---|---|---|
+| `--primary` | `145 80% 42%` | `217 91% 60%` |
+| `--ring` | `145 80% 42%` | `217 91% 60%` |
+| `--accent` | `160 70% 38%` | `221 83% 53%` |
+| `--background` | `150 30% 4%` | `222 47% 5%` |
+| `--card` | `150 25% 8%` | `222 40% 9%` |
+| `--secondary` | `150 25% 12%` | `222 35% 13%` |
+| `--muted` | `150 15% 15%` | `222 20% 16%` |
+| `--border` / `--input` | `150 20% 16%` | `222 25% 18%` |
+| `--foreground` / `--muted-foreground` | `150 ...` | `220 ...` (mesma luminância) |
+| Sidebar tokens | idem verde | mesmos azuis |
 
-## 2. Tipografia — Manrope
+Também atualizar gradientes e glows:
+- `--gradient-primary`: `linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(213 94% 68%) 100%)`
+- `--gradient-glow`: `radial-gradient(... hsl(217 91% 60% / 0.2) ...)`
+- `--glow-primary` / `--glow-intense`: trocar hsl verde por `217 91% 60%`.
 
-Instalar via Fontsource (sem Google Fonts CDN):
+Atualizar TODAS as ocorrências hard-coded de `hsl(145 80% 42% ...)` (e variações `145 80% 55%`, `160 70% 38%`) dentro de `@layer components` e `@layer utilities` — `glow-border`, `neon-line`, `card-holographic`, `scan-line-overlay`, `particle-dots`, `border-trace`, `icon-breathe`, `electric-border`, `number-glow`, `mega-pulse`, `text-glow*`, etc. — substituindo por `217 91% 60%`.
 
-```
-bun add @fontsource/manrope
-```
+### 2. CSS de botão `.btn-metallic-3d`
+Hoje usa verdes hard-coded (`#6ee7b7 → #22c55e → #16a34a`, sombra `#15803d`, RGB `34,197,94`). Trocar para a família azul:
+- gradiente: `#60a5fa → #3b82f6 → #2563eb`
+- sombra inferior sólida: `#1d4ed8`
+- glow rgba: `rgba(59,130,246,.6)` / `.75`
 
-- Importar pesos 400/500/600/700/800 em `src/main.tsx`
-- `tailwind.config.ts`: `heading: ['Manrope']`, `body: ['Manrope']` (Ironpay usa a mesma família para tudo)
-- Tracking levemente apertado em headings (`tracking-tight`)
-- Tamanhos hero: `text-5xl md:text-7xl font-extrabold leading-[1.05]`
+### 3. `.btn-rewind` (efeito glitch)
+Já usa `hsl(var(--primary))`, então herda automaticamente. Só revisar a linha `text-shadow: -2px 0 hsl(145 80% 55%);` (canal "echo" hard-coded) → `hsl(213 94% 68%)`.
 
-## 3. Layout — padrão Ironpay aplicado a todas as seções
+### 4. Componentes com classes Tailwind verdes hard-coded
+Buscar e substituir nos componentes:
+- `text-green-*`, `bg-green-*`, `border-green-*`, `from-green-*`, `to-green-*`, `shadow-green-*` → equivalentes `blue-*` (mesmo tom: 500/600/400).
+- Manter `text-orange-*` / amarelos de avaliação intactos (são acentos secundários da marca atual e funcionam bem com o azul, espelhando a referência que também combina azul + amarelo).
 
-### Marquee superior (novo componente `TopMarquee.tsx`)
-Faixa horizontal infinita acima do Hero com os serviços-chave separados por `|`:
-"Sites institucionais | SaaS | Landing Pages | Apps | Chatbots | Dashboards | Vídeos | Locução"
-Animação CSS `@keyframes marquee` 40s linear infinite. Borda inferior sutil.
+Arquivos a varrer (provavelmente afetados): `Hero.tsx`, `Services.tsx`, `Features.tsx`, `Stats.tsx`, `FinalCTA.tsx`, `MiniCTA.tsx`, `Footer.tsx`, `Portfolio.tsx`, `ServicePage.tsx`, `Team.tsx`, `Testimonials.tsx`, `Guarantee.tsx`, `Mechanism.tsx`, `Transformation.tsx`, `WhatYouGet.tsx`, `PortfolioCard3D.tsx`, `SpotlightCard.tsx`, `TiltCard.tsx`, `SectionDivider.tsx`, `StarfieldBackground.tsx`, `MatrixBackground.tsx`, `ParticlesBackground.tsx`. Aplicar via `rg`/edição em massa.
 
-### Hero (`Hero.tsx` — reescrito)
-Grid 2 colunas (desktop) / 1 coluna (mobile):
-- **Esquerda**: badge pill arredondada (`Conheça a KRYA`), H1 grande em 3 linhas, subtítulo cinza, 2 CTAs pill lado a lado (`Comece Agora` branco/preto sólido + `Nossos Serviços` outline branco).
-- **Direita**: imagem hero (manter/gerar foto de pessoa trabalhando em laptop, tom escuro) com 2 cards flutuantes de notificação "Novo projeto entregue!" estilo Ironpay (pill escuro com ícone + texto + "Agora").
-- Fundo: preto puro com leve radial glow branco a 5% no centro. Remover starfield/matrix coloridos do Hero (manter apenas no resto do site com tonalidade branca).
+### 5. Backgrounds animados
+- `StarfieldBackground.tsx` / `MatrixBackground.tsx` / `ParticlesBackground.tsx`: trocar qualquer cor `#22c55e`/`rgba(34,197,94,...)`/`hsl(145 ...)` por `#3b82f6` / `rgba(59,130,246,...)` / `hsl(217 91% 60%)`.
 
-### Seções subsequentes (Services, Features, WhatYouGet, etc.)
-Padrão repetido:
-- Container centralizado, `py-24 md:py-32`
-- Eyebrow pill pequeno (cinza, borda sutil) acima do título
-- H2 grande `text-4xl md:text-6xl font-bold tracking-tight`
-- Subtítulo cinza `text-lg max-w-2xl`
-- Cards com `bg-card border border-border rounded-2xl p-8`, hover sobe `-translate-y-1` com `border-white/30`
-- Ícones em branco/cinza (sem cor)
-- Remover gradientes coloridos, glows azuis, efeitos neon green/blue
+### 6. Tipografia
+Sem troca de fontes (Sora + Inter já casa com a referência). Apenas garantir que H1 do `Hero.tsx` use `font-extrabold` (800) e tamanho `text-4xl sm:text-6xl lg:text-7xl` — alinhado ao peso visual da referência. Ajuste pontual só se já não estiver assim.
 
-### Botões (`button.tsx`)
-- `default`: `bg-white text-black hover:bg-white/90 rounded-full px-8` (pill)
-- `outline`: `border border-white/20 text-white hover:bg-white/5 rounded-full`
-- `hero3d`: simplificar para pill branco grande
-- Manter classe `btn-rewind` mas trocar glow para branco
-
-### Backgrounds animados
-- `StarfieldBackground.tsx`: partículas brancas em vez de azuis
-- `MatrixBackground.tsx`: caracteres em `rgba(255,255,255,0.15)`
-- `ParticlesBackground.tsx`: pontos brancos translúcidos
-- Remover gradientes coloridos de fundo do `Index.tsx` (`bg-primary/5`, `bg-accent/5` viram `bg-white/3`)
-
-### Section dividers, separadores
-Linhas sutis brancas a 10% de opacidade, sem cor.
-
-## 4. Animações (estilo Ironpay — discretas)
-
-- Fade-up nas seções ao entrar na viewport (Framer Motion, `y: 20 → 0`, `opacity: 0 → 1`, 0.6s ease-out)
-- Marquee scroll contínuo
-- Cards: lift sutil no hover (`y: -4`)
-- Hero: stagger das palavras com delay curto
-- Remover: glitch, neon, scan-line dramáticos. Manter apenas versões suaves.
-- Reduzir `text-glow`, `neon-line`, `electric-border` para variantes brancas discretas
-
-## 5. Componentes que NÃO mudam de comportamento
-- `Team`, `Testimonials`, `Portfolio`, `FAQ`, `Footer`, `WhatsAppButton`, `BottomNav`: só recebem nova paleta e fonte automaticamente via tokens.
-- Rotas, dados (`servicesData.ts`), integrações WhatsApp, conteúdo textual: intocados.
-
-## 6. Memória
-
-Atualizar `mem://index.md` e `mem://style/color-palette`:
-- Nova paleta preto/branco puro, sem azul, sem laranja
-- Fonte única Manrope
-- Estilo Ironpay (minimalista, pill buttons, marquee)
-- Marcar azul/verde/laranja como removidos — não reintroduzir
-
-## 7. Verificação
-
-```
-bun run build
-rg -n 'blue-|217 91%|#3B82F6|text-orange|green-|145 80%' src/
-```
-Deve retornar zero matches. Inspecionar Hero, Services, Features, CTA final, Footer visualmente.
-
-## Arquivos afetados
-
-- `src/index.css` (paleta + utilitários)
-- `src/main.tsx` (import Manrope)
-- `tailwind.config.ts` (fontFamily)
-- `src/components/ui/button.tsx` (variantes pill brancas)
-- `src/components/Hero.tsx` (reescrito — grid 2 col)
-- `src/components/TopMarquee.tsx` (novo)
-- `src/pages/Index.tsx` (adicionar TopMarquee, remover gradientes coloridos)
-- `src/components/{Services,Features,WhatYouGet,Mechanism,Transformation,Objections,Guarantee,Presence,Stats,PainPoints,Story,MiniCTA,FinalCTA,Team,Testimonials,FAQ,SectionDivider,Footer,BottomNav,SpotlightCard,PortfolioCard3D}.tsx` (limpeza de cores hardcoded)
-- `src/components/{StarfieldBackground,MatrixBackground,ParticlesBackground}.tsx` (partículas brancas)
-- `src/pages/{Portfolio,ServicePage}.tsx` (limpeza de cores)
-- `mem://index.md`, `mem://style/color-palette`
+### 7. Memória do projeto
+Atualizar `mem://index.md` Core e `mem://style/color-palette` para refletir azul como cor primária (substituindo verde neon HSL 145).
 
 ## Fora de escopo
-- Conteúdo de copy, estrutura de rotas, dados de serviços, backend, novas features, foto da equipe (Paulo/Erick/Felipe/Fida ficam como estão).
+
+- Sem mudança de copy, layout, seções, animações ou lógica.
+- Sem alteração de imagens/logo. (Se o logotipo atual for verde no SVG/PNG, ficaria pendente — me avise se quiser que eu gere uma versão azul.)
+- Sem alteração de backend, dados ou conteúdo.
+
+## Verificação
+
+1. Build com `bun run build`.
+2. Inspeção visual do preview em mobile (viewport atual) e desktop, conferindo Hero, CTAs (btn-rewind + btn-metallic-3d), cards, separadores e background.
+3. Confirmar que nenhum verde residual sobrou via `rg -n 'green-|#22c55e|145 80%|16a34a|15803d|34,\s*197,\s*94'`.
