@@ -53,7 +53,7 @@ const Hero = () => {
             {[0, 60, 120, 180, 240, 300].map((deg, i) => (
               <motion.div
                 key={deg}
-                className={`absolute w-1.5 h-1.5 rounded-full ${i % 2 === 0 ? "bg-primary/60" : "bg-orange-400/60"}`}
+                className={`absolute w-1.5 h-1.5 rounded-full ${i % 2 === 0 ? "bg-primary/60" : "bg-white/80/60"}`}
                 style={{
                   top: "50%", left: "50%",
                   transformOrigin: `0 ${80 + i * 5}px`,
@@ -160,7 +160,7 @@ const Hero = () => {
             return (
               <motion.span
                 key={i}
-                className={`${isOrange ? "text-orange-400" : "text-primary"} font-semibold inline-block relative`}
+                className={`${isOrange ? "text-white/80" : "text-primary"} font-semibold inline-block relative`}
                 initial={{ opacity: 0, scale: 0.5, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ 
@@ -173,7 +173,7 @@ const Hero = () => {
                   scale: 1.15, 
                   textShadow: isOrange
                     ? "0 0 20px rgba(249, 115, 22, 0.8)"
-                    : "0 0 20px hsl(217  91%  60% / 0.8)",
+                    : "0 0 20px hsl(0 0% 98% / 0.8)",
                   transition: { duration: 0.2 }
                 }}
               >
@@ -202,7 +202,7 @@ const Hero = () => {
               <RayBorder>
                 <Button variant="hero3d" size="xl" className="relative z-10 !bg-gradient-to-b !from-[hsl(217, 40%, 22%)] !via-[hsl(217, 45%, 16%)] !to-[hsl(217, 50%, 12%)] !shadow-[0_6px_0_hsl(217_50%_8%),0_8px_25px_rgba(0,0,0,0.6),0_0_40px_hsl(217_91%_60%/0.4),0_0_80px_hsl(217_91%_60%/0.2)] w-full">
                   <span className="flex flex-col items-center leading-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
-                     <span className="uppercase font-black text-base text-orange-400 tracking-wider">⚡ SIM, QUERO COMEÇAR ⚡</span>
+                     <span className="uppercase font-black text-base text-white/80 tracking-wider">⚡ SIM, QUERO COMEÇAR ⚡</span>
                      <span className="text-sm font-semibold text-white/90">agora mesmo</span>
                    </span>
                 </Button>
