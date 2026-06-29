@@ -762,8 +762,8 @@
   mix-blend-mode: screen;
   transition: transform .6s cubic-bezier(.6,-.3,.4,1.4), filter .6s, opacity .6s;
 }
-.btn-rewind-text::before { text-shadow: 2px 0 #fb923c; }
-.btn-rewind-text::after  { text-shadow: -2px 0 hsl(0 0% 98%); }
+.btn-rewind-text::before { text-shadow: 2px 0 rgba(255,255,255,0.6); }
+.btn-rewind-text::after  { text-shadow: -2px 0 rgba(255,255,255,0.4); }
 .btn-rewind:hover .btn-rewind-text::before {
   transform: translateX(-12px) skewX(-25deg);
   filter: blur(3px);
