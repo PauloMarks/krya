@@ -780,3 +780,13 @@
   .btn-rewind:hover .btn-rewind-text::before,
   .btn-rewind:hover .btn-rewind-text::after { opacity: 0; transform: none; filter: none; }
 }
+
+/* Marquee scroll (Ironpay-style top ticker) */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
