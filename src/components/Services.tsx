@@ -456,10 +456,10 @@ function PricingCard({
   return (
     <motion.div
       whileHover={{ y: -4 }}
-      className={`relative rounded-2xl p-6 sm:p-8 border transition-all h-full flex flex-col ${
+      className={`glass-premium spec-sweep luxe-hover relative rounded-2xl p-6 sm:p-8 h-full flex flex-col ${
         plan.popular
-          ? "bg-card/80 border-primary/50 shadow-lg shadow-primary/10"
-          : "bg-card/40 border-border"
+          ? "shadow-lg shadow-primary/10"
+          : ""
       }`}
     >
       {plan.popular && (
