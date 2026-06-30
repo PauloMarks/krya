@@ -21,7 +21,7 @@ import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 
 // Mono — JetBrains Mono variable for labels/captions
-import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/jetbrains-mono/index.css";
 
 import "./index.css";
 
