@@ -782,3 +782,79 @@
   .btn-rewind:hover .btn-rewind-text::before,
   .btn-rewind:hover .btn-rewind-text::after { opacity: 0; transform: none; filter: none; }
 }
+
+/* =============================
+   Skeuomorphism / Soft UI (Neumorphism)
+   Dark dual-shadow relief — subtle, tactile depth
+   ============================= */
+:root {
+  --neu-bg: 222 40% 9%;
+  --neu-light: 222 35% 16%;   /* highlight shade */
+  --neu-dark: 222 60% 2%;     /* deep shadow shade */
+  --neu-radius: 14px;
+}
+
+.neu {
+  background: hsl(var(--neu-bg));
+  border-radius: var(--neu-radius);
+  box-shadow:
+    8px 8px 20px hsl(var(--neu-dark) / 0.7),
+    -6px -6px 16px hsl(var(--neu-light) / 0.45);
+}
+
+.neu-inset {
+  background: hsl(var(--neu-bg));
+  border-radius: var(--neu-radius);
+  box-shadow:
+    inset 6px 6px 14px hsl(var(--neu-dark) / 0.75),
+    inset -5px -5px 12px hsl(var(--neu-light) / 0.4);
+}
+
+/* Soft UI button (works alongside .btn-rewind) */
+.neu-btn {
+  background: linear-gradient(145deg, hsl(var(--neu-light) / 0.55), hsl(var(--neu-bg)));
+  border: 1px solid hsl(var(--neu-light) / 0.35);
+  border-radius: var(--neu-radius);
+  box-shadow:
+    6px 6px 14px hsl(var(--neu-dark) / 0.75),
+    -4px -4px 12px hsl(var(--neu-light) / 0.35),
+    inset 0 1px 0 hsl(var(--neu-light) / 0.6);
+  transition: box-shadow .25s ease, transform .15s ease, filter .25s ease;
+}
+.neu-btn:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    8px 8px 18px hsl(var(--neu-dark) / 0.85),
+    -5px -5px 14px hsl(var(--neu-light) / 0.45),
+    inset 0 1px 0 hsl(var(--neu-light) / 0.7),
+    0 0 24px hsl(var(--primary) / 0.35);
+}
+.neu-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 5px 5px 12px hsl(var(--neu-dark) / 0.85),
+    inset -3px -3px 8px hsl(var(--neu-light) / 0.35);
+}
+
+/* Apply soft-UI relief to cards globally */
+.bg-card,
+[class*="bg-card/"],
+.card-holographic {
+  box-shadow:
+    8px 8px 20px hsl(var(--neu-dark) / 0.55),
+    -5px -5px 14px hsl(var(--neu-light) / 0.28),
+    inset 0 1px 0 hsl(var(--neu-light) / 0.35);
+}
+
+/* Inputs sink in (inset relief) */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  box-shadow:
+    inset 4px 4px 10px hsl(var(--neu-dark) / 0.7),
+    inset -3px -3px 8px hsl(var(--neu-light) / 0.3) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neu-btn { transition: none; }
+}
