@@ -89,20 +89,17 @@ const Services = () => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-6"
           >
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-primary text-xs sm:text-sm font-semibold tracking-widest uppercase">
-              Serviços
-            </span>
+            <span className="type-label text-primary">Serviços</span>
           </motion.div>
 
-          {/* Main title — bigger, bolder */}
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black mb-6 leading-[1.1]">
+          {/* Main title — editorial display */}
+          <h2 className="type-display-xl mb-6">
             <AnimatedText text="Soluções " animation="cyber" triggerOnScroll />
             <br className="hidden sm:block" />
             <span className="relative inline-block">
               <span className="text-gradient">
                 <AnimatedText text="sob medida" animation="neon" triggerOnScroll delay={0.3} />
               </span>
-              {/* Underline glow */}
               <motion.span
                 className="absolute -bottom-2 left-0 right-0 h-1 rounded-full bg-gradient-to-r from-transparent via-primary to-transparent"
                 initial={{ scaleX: 0, opacity: 0 }}
@@ -113,7 +110,7 @@ const Services = () => {
             </span>
           </h2>
 
-          <p className="text-muted-foreground text-base sm:text-lg md:text-xl max-w-xl mx-auto">
+          <p className="type-body-lg text-muted-foreground max-w-xl mx-auto">
             Cada serviço é projetado para gerar resultado real. Escolha o ideal para o seu negócio.
           </p>
         </ScrollReveal>
@@ -182,19 +179,19 @@ const Services = () => {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-4"
               >
                 <Zap className="w-3.5 h-3.5 text-primary" />
-                <span className="text-primary text-xs font-semibold uppercase tracking-wider">Proposta de Valor</span>
+                <span className="type-label text-primary">Proposta de Valor</span>
               </motion.div>
-              <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-foreground max-w-2xl mx-auto mb-3">
+              <h3 className="type-h2 text-foreground max-w-2xl mx-auto mb-3">
                 {currentService.tagline}
               </h3>
-              <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+              <p className="type-body-lg text-muted-foreground max-w-2xl mx-auto">
                 {currentService.benefit}
               </p>
             </div>
 
             {/* Pricing cards */}
             {/* Mobile carousel */}
-            <div className="sm:hidden relative mb-8">
+            <div className="sm:hidden relative mb-8 pt-6">
               <motion.div
                 key={currentPlanIndex}
                 initial={{ opacity: 0, x: 50 }}
@@ -244,7 +241,7 @@ const Services = () => {
             </div>
 
             {/* Desktop grid */}
-            <div className="hidden sm:grid sm:grid-cols-2 gap-6 mb-8">
+            <div className="hidden sm:grid sm:grid-cols-2 gap-6 mb-8 pt-6">
               {plans.map((plan) => (
                 <PricingCard
                   key={plan.name}
@@ -263,9 +260,9 @@ const Services = () => {
               >
                 <div className="flex items-center gap-2 mb-3">
                   <Users className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">Para Quem É</span>
+                  <span className="type-label text-primary">Para Quem É</span>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">{currentService.audience}</p>
+                <p className="type-body text-muted-foreground">{currentService.audience}</p>
               </motion.div>
 
               <motion.div
@@ -276,9 +273,9 @@ const Services = () => {
               >
                 <div className="flex items-center gap-2 mb-3">
                   <TrendingUp className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">Resultados Comprovados</span>
+                  <span className="type-label text-primary">Resultados Comprovados</span>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">{currentService.results}</p>
+                <p className="type-body text-muted-foreground">{currentService.results}</p>
               </motion.div>
             </div>
 
@@ -286,34 +283,34 @@ const Services = () => {
             <div className="mb-8">
               <div className="flex items-center gap-2 justify-center mb-5">
                 <Package className="w-4 h-4 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-primary">3 Módulos de Entrega</span>
+                <span className="type-label text-primary">3 Módulos de Entrega</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
                 {currentService.modules.map((mod, i) => (
                   <motion.div
                     key={mod.title}
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 + i * 0.1 }}
-                    className="glass-premium spec-sweep luxe-hover rounded-xl p-5 relative overflow-hidden group hover:border-primary/40 transition-colors"
+                    className="glass-premium luxe-hover rounded-xl p-5 relative group hover:border-primary/40 transition-colors"
                   >
-                    <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-xl" />
                     <div className="flex items-center gap-2 mb-3">
-                      <span className="w-6 h-6 rounded-full bg-primary/15 text-primary text-xs font-bold flex items-center justify-center">
-                        {i + 1}
+                      <span className="w-7 h-7 rounded-full bg-primary/15 text-primary type-label flex items-center justify-center">
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                      <h4 className="font-heading text-sm font-bold text-foreground">{mod.title}</h4>
+                      <h4 className="type-h4 text-foreground">{mod.title}</h4>
                     </div>
-                    <p className="text-muted-foreground text-xs leading-relaxed mb-3">{mod.scope}</p>
-                    
+                    <p className="type-body text-muted-foreground mb-3">{mod.scope}</p>
+
                     {/* Deliverables */}
                     <div className="border-t border-border/50 pt-3 mt-auto">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
+                      <span className="type-label text-primary/80 block mb-2">Entregáveis</span>
                       <div className="space-y-1.5">
                         {mod.deliverables.map((d, di) => (
                           <div key={di} className="flex items-center gap-1.5">
                             <Check className="w-3 h-3 text-primary shrink-0" />
-                            <span className="text-muted-foreground text-xs">{d}</span>
+                            <span className="type-caption text-muted-foreground">{d}</span>
                           </div>
                         ))}
                       </div>
@@ -337,9 +334,9 @@ const Services = () => {
                 <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                 <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                 <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                <span className="text-xs text-muted-foreground ml-1">Caso real</span>
+                <span className="type-caption text-muted-foreground ml-1">Caso real</span>
               </div>
-              <p className="text-foreground text-sm sm:text-base leading-relaxed italic mb-4">
+              <p className="type-body-lg type-editorial-italic text-foreground mb-4">
                 "{currentService.testimonial.text}"
               </p>
               <div className="flex items-center justify-between flex-wrap gap-3">
@@ -353,11 +350,11 @@ const Services = () => {
                     height={48}
                   />
                   <div>
-                    <p className="text-foreground text-sm font-semibold">{currentService.testimonial.name}</p>
-                    <p className="text-muted-foreground text-xs">{currentService.testimonial.role}</p>
+                    <p className="type-title text-foreground">{currentService.testimonial.name}</p>
+                    <p className="type-caption text-muted-foreground">{currentService.testimonial.role}</p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/15 text-primary text-xs font-bold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/15 text-primary type-label">
                   <TrendingUp className="w-3 h-3" />
                   {currentService.testimonial.result}
                 </span>
@@ -374,8 +371,8 @@ const Services = () => {
               >
                 <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Prazo de Entrega</span>
-                  <p className="text-foreground text-sm font-medium">{currentService.deadline}</p>
+                  <span className="type-label text-primary block mb-1">Prazo de Entrega</span>
+                  <p className="type-title text-foreground">{currentService.deadline}</p>
                 </div>
               </motion.div>
 
@@ -387,9 +384,9 @@ const Services = () => {
               >
                 <DollarSign className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Retorno (ROI)</span>
-                  <p className="text-foreground text-sm font-medium">{currentService.roiMetric}</p>
-                  <p className="text-muted-foreground text-xs mt-1">{currentService.roiJustification}</p>
+                  <span className="type-label text-primary block mb-1">Retorno (ROI)</span>
+                  <p className="type-title text-foreground">{currentService.roiMetric}</p>
+                  <p className="type-caption text-muted-foreground mt-1">{currentService.roiJustification}</p>
                 </div>
               </motion.div>
 
@@ -401,8 +398,8 @@ const Services = () => {
               >
                 <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Garantia</span>
-                  <p className="text-foreground text-sm font-medium">{currentService.guarantee}</p>
+                  <span className="type-label text-primary block mb-1">Garantia</span>
+                  <p className="type-title text-foreground">{currentService.guarantee}</p>
                 </div>
               </motion.div>
             </div>
@@ -456,15 +453,13 @@ function PricingCard({
   return (
     <motion.div
       whileHover={{ y: -4 }}
-      className={`glass-premium spec-sweep luxe-hover relative rounded-2xl p-6 sm:p-8 h-full flex flex-col ${
-        plan.popular
-          ? "shadow-lg shadow-primary/10"
-          : ""
+      className={`glass-premium luxe-hover relative rounded-2xl p-6 sm:p-8 h-full flex flex-col ${
+        plan.popular ? "shadow-lg shadow-primary/10" : ""
       }`}
     >
       {plan.popular && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-          <span className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider">
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
+          <span className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-primary text-primary-foreground type-label">
             <Crown className="w-3 h-3" />
             Recomendado
           </span>
@@ -472,20 +467,20 @@ function PricingCard({
       )}
 
       <div className="mb-6">
-        <h3 className="font-heading text-lg font-bold text-foreground uppercase tracking-wide">
+        <h3 className="type-h4 text-foreground uppercase tracking-wide">
           {plan.name}
         </h3>
-        <p className="font-heading text-3xl sm:text-4xl font-bold text-primary mt-2">
+        <p className="type-display text-primary mt-2">
           {plan.price}
         </p>
-        <p className="text-muted-foreground text-xs mt-1">pagamento único</p>
+        <p className="type-caption text-muted-foreground mt-1">pagamento único</p>
       </div>
 
       <div className="space-y-3 flex-1 mb-8">
         {plan.features.map((feature, i) => (
           <div key={i} className="flex items-start gap-3">
             <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-            <span className="text-muted-foreground text-sm">{feature}</span>
+            <span className="type-body text-muted-foreground">{feature}</span>
           </div>
         ))}
       </div>
@@ -495,7 +490,7 @@ function PricingCard({
           href={whatsappLink(serviceName, plan.name)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`relative z-10 group flex items-center justify-center gap-2 w-full text-center py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
+          className={`relative z-10 group flex items-center justify-center gap-2 w-full text-center py-4 rounded-xl type-label transition-all ${
             plan.popular
               ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
               : "bg-card border-0 text-primary hover:bg-primary/10"
