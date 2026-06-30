@@ -67,7 +67,7 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
         {/* Animated gradient border */}
         <div className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           style={{
-            background: "linear-gradient(135deg, hsl(152  76%  50% / 0.6), transparent 40%, transparent 60%, hsl(221  83%  53% / 0.6))",
+            background: "linear-gradient(135deg, hsl(152  76%  50% / 0.6), transparent 40%, transparent 60%, hsl(145  70%  42% / 0.6))",
             mask: "linear-gradient(#000,#000) content-box, linear-gradient(#000,#000)",
             WebkitMask: "linear-gradient(#000,#000) content-box, linear-gradient(#000,#000)",
             WebkitMaskComposite: "xor",

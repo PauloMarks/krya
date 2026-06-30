@@ -60,7 +60,7 @@ function GaugeRing({ progress, size = 90, strokeWidth = 4 }: { progress: number;
       <defs>
         <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="hsl(152  76%  50%)" />
-          <stop offset="100%" stopColor="hsl(221  83%  53%)" />
+          <stop offset="100%" stopColor="hsl(145  70%  42%)" />
         </linearGradient>
       </defs>
     </svg>
