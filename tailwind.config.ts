@@ -15,9 +15,11 @@ export default {
     extend: {
       fontFamily: {
         heading: ['Cormorant Garamond', 'serif'],
-        display: ['Cormorant Garamond', 'serif'],
+        display: ['Fraunces Variable', 'Fraunces', 'Cormorant Garamond', 'serif'],
+        editorial: ['Instrument Serif', 'Cormorant Garamond', 'serif'],
         body: ['Manrope', 'Inter', 'sans-serif'],
         sans: ['Manrope', 'Inter', 'sans-serif'],
+        mono: ['JetBrains Mono Variable', 'JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
