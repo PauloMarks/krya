@@ -62,7 +62,7 @@ const Mechanism = () => {
             />
             {/* Traveling light dot */}
             <motion.div
-              className="absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-primary rounded-full shadow-[0_0_10px_hsl(217_91%_60%)]"
+              className="absolute top-1/2 -translate-y-1/2 w-3 h-3 bg-primary rounded-full shadow-[0_0_10px_hsl(152_76%_50%)]"
               animate={{ left: ["-5%", "105%"] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", repeatDelay: 1 }}
             />
@@ -76,15 +76,15 @@ const Mechanism = () => {
                   whileHover={{ y: -8, scale: 1.02 }}
                   transition={{ duration: 0.3 }}
                 >
-                  <div className="p-8 rounded-2xl bg-gradient-card border border-border hover:border-primary/40 transition-all duration-300 h-full card-holographic hover:glow-border hover:shadow-[0_0_40px_hsl(217_91%_60%/0.12),0_8px_32px_rgba(0,0,0,0.4)]">
+                  <div className="p-8 rounded-2xl bg-gradient-card border border-border hover:border-primary/40 transition-all duration-300 h-full card-holographic hover:glow-border hover:shadow-[0_0_40px_hsl(152_76%_50%/0.12),0_8px_32px_rgba(0,0,0,0.4)]">
                     {/* Animated number badge */}
                     <motion.div 
                       className="absolute -top-4 left-8 px-3 py-1 rounded-full bg-primary text-primary-foreground text-sm font-bold"
                       animate={{ 
                         boxShadow: [
-                          "0 0 10px hsl(217  91%  60% / 0.3)",
-                          "0 0 25px hsl(217  91%  60% / 0.6)",
-                          "0 0 10px hsl(217  91%  60% / 0.3)",
+                          "0 0 10px hsl(152  76%  50% / 0.3)",
+                          "0 0 25px hsl(152  76%  50% / 0.6)",
+                          "0 0 10px hsl(152  76%  50% / 0.3)",
                         ]
                       }}
                       transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
@@ -105,9 +105,9 @@ const Mechanism = () => {
                       className="hidden lg:flex absolute top-1/2 -right-4 w-8 h-8 rounded-full bg-card border border-primary/30 items-center justify-center -translate-y-1/2 z-10"
                       animate={{ 
                         boxShadow: [
-                          "0 0 5px hsl(217  91%  60% / 0.2)",
-                          "0 0 15px hsl(217  91%  60% / 0.5)",
-                          "0 0 5px hsl(217  91%  60% / 0.2)",
+                          "0 0 5px hsl(152  76%  50% / 0.2)",
+                          "0 0 15px hsl(152  76%  50% / 0.5)",
+                          "0 0 5px hsl(152  76%  50% / 0.2)",
                         ]
                       }}
                       transition={{ duration: 2, repeat: Infinity }}
@@ -126,9 +126,9 @@ const Mechanism = () => {
             className="mt-8 sm:mt-16 p-4 sm:p-8 rounded-2xl bg-primary text-primary-foreground text-center relative overflow-hidden"
             animate={{ 
               boxShadow: [
-                "0 0 30px hsl(217  91%  60% / 0.3)",
-                "0 0 60px hsl(217  91%  60% / 0.5)",
-                "0 0 30px hsl(217  91%  60% / 0.3)",
+                "0 0 30px hsl(152  76%  50% / 0.3)",
+                "0 0 60px hsl(152  76%  50% / 0.5)",
+                "0 0 30px hsl(152  76%  50% / 0.3)",
               ]
             }}
             transition={{ duration: 3, repeat: Infinity }}

@@ -54,9 +54,9 @@ const Presence = () => {
                   whileHover={{ scale: 1.05 }}
                   animate={{
                     boxShadow: [
-                      "0 0 20px hsl(217  91%  60% / 0.1)",
-                      "0 0 40px hsl(217  91%  60% / 0.25)",
-                      "0 0 20px hsl(217  91%  60% / 0.1)",
+                      "0 0 20px hsl(152  76%  50% / 0.1)",
+                      "0 0 40px hsl(152  76%  50% / 0.25)",
+                      "0 0 20px hsl(152  76%  50% / 0.1)",
                     ],
                   }}
                   transition={{ duration: 3, repeat: Infinity }}

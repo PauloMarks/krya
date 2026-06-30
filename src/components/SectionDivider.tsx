@@ -22,9 +22,9 @@ const SectionDivider = ({ variant = "wave", flip = false }: { variant?: Variant;
           />
           <defs>
             <linearGradient id="angle-grad" x1="0" y1="30" x2="1440" y2="30">
-              <stop offset="0%" stopColor="hsl(217  91%  60% / 0)" />
-              <stop offset="50%" stopColor="hsl(217  91%  60% / 0.6)" />
-              <stop offset="100%" stopColor="hsl(217  91%  60% / 0)" />
+              <stop offset="0%" stopColor="hsl(152  76%  50% / 0)" />
+              <stop offset="50%" stopColor="hsl(152  76%  50% / 0.6)" />
+              <stop offset="100%" stopColor="hsl(152  76%  50% / 0)" />
             </linearGradient>
           </defs>
         </svg>
@@ -54,7 +54,7 @@ const SectionDivider = ({ variant = "wave", flip = false }: { variant?: Variant;
               cx={cx}
               cy={i % 2 === 0 ? 5 : 35}
               r="3"
-              fill="hsl(217  91%  60%)"
+              fill="hsl(152  76%  50%)"
               initial={{ scale: 0, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
@@ -63,10 +63,10 @@ const SectionDivider = ({ variant = "wave", flip = false }: { variant?: Variant;
           ))}
           <defs>
             <linearGradient id="circuit-grad" x1="0" y1="20" x2="1440" y2="20">
-              <stop offset="0%" stopColor="hsl(217  91%  60% / 0)" />
-              <stop offset="30%" stopColor="hsl(217  91%  60% / 0.5)" />
-              <stop offset="70%" stopColor="hsl(217  91%  60% / 0.5)" />
-              <stop offset="100%" stopColor="hsl(217  91%  60% / 0)" />
+              <stop offset="0%" stopColor="hsl(152  76%  50% / 0)" />
+              <stop offset="30%" stopColor="hsl(152  76%  50% / 0.5)" />
+              <stop offset="70%" stopColor="hsl(152  76%  50% / 0.5)" />
+              <stop offset="100%" stopColor="hsl(152  76%  50% / 0)" />
             </linearGradient>
           </defs>
         </svg>
@@ -91,9 +91,9 @@ const SectionDivider = ({ variant = "wave", flip = false }: { variant?: Variant;
         />
         <defs>
           <linearGradient id="wave-grad" x1="0" y1="30" x2="1440" y2="30">
-            <stop offset="0%" stopColor="hsl(217  91%  60% / 0)" />
-            <stop offset="50%" stopColor="hsl(217  91%  60% / 0.7)" />
-            <stop offset="100%" stopColor="hsl(217  91%  60% / 0)" />
+            <stop offset="0%" stopColor="hsl(152  76%  50% / 0)" />
+            <stop offset="50%" stopColor="hsl(152  76%  50% / 0.7)" />
+            <stop offset="100%" stopColor="hsl(152  76%  50% / 0)" />
           </linearGradient>
         </defs>
       </svg>

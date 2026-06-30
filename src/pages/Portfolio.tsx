@@ -156,7 +156,7 @@ const Portfolio = () => {
     <main className="min-h-screen bg-background relative overflow-hidden pb-16">
       {/* Scroll progress bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-accent to-primary origin-left z-[60] shadow-[0_0_15px_hsl(217_91%_60%/0.6)]"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-primary via-accent to-primary origin-left z-[60] shadow-[0_0_15px_hsl(152_76%_50%/0.6)]"
         style={{ scaleX }}
       />
 
@@ -192,7 +192,7 @@ const Portfolio = () => {
       {/* Hero — Cinematic monumental */}
       <section className="relative py-16 sm:py-28 overflow-hidden">
         {/* Grid pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(hsl(217_91%_60%/0.025)_1px,transparent_1px),linear-gradient(90deg,hsl(217_91%_60%/0.025)_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[linear-gradient(hsl(152_76%_50%/0.025)_1px,transparent_1px),linear-gradient(90deg,hsl(152_76%_50%/0.025)_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] pointer-events-none" />
 
         {/* Floating accent orbs */}
         <motion.div
@@ -212,7 +212,7 @@ const Portfolio = () => {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm mb-6 shadow-[0_0_20px_hsl(217_91%_60%/0.15)]"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-sm mb-6 shadow-[0_0_20px_hsl(152_76%_50%/0.15)]"
           >
             <Sparkles className="w-3 h-3 text-primary animate-pulse" />
             <span className="text-xs font-medium text-primary uppercase tracking-widest">Portfólio Premium</span>
@@ -229,7 +229,7 @@ const Portfolio = () => {
             <span className="block text-4xl sm:text-6xl md:text-7xl lg:text-8xl">
               Projetos que
             </span>
-            <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-[9rem] bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent drop-shadow-[0_0_40px_hsl(217_91%_60%/0.4)] animate-[shimmer_8s_linear_infinite] bg-[length:200%_auto]">
+            <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-[9rem] bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent drop-shadow-[0_0_40px_hsl(152_76%_50%/0.4)] animate-[shimmer_8s_linear_infinite] bg-[length:200%_auto]">
               transformam
             </span>
             <span className="block text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-foreground/80">
@@ -262,7 +262,7 @@ const Portfolio = () => {
                 <CountUp
                   end={stat.end}
                   suffix={stat.suffix}
-                  className="block text-3xl sm:text-5xl font-black text-primary drop-shadow-[0_0_20px_hsl(217_91%_60%/0.5)] font-heading group-hover:scale-110 transition-transform duration-300"
+                  className="block text-3xl sm:text-5xl font-black text-primary drop-shadow-[0_0_20px_hsl(152_76%_50%/0.5)] font-heading group-hover:scale-110 transition-transform duration-300"
                 />
                 <div className="text-[10px] sm:text-xs text-muted-foreground mt-1 uppercase tracking-widest">{stat.label}</div>
               </div>
@@ -292,7 +292,7 @@ const Portfolio = () => {
                   {isActive && (
                     <motion.span
                       layoutId="activeCategoryPill"
-                      className="absolute inset-0 rounded-full bg-primary shadow-[0_0_25px_hsl(217_91%_60%/0.5)] border border-primary/60"
+                      className="absolute inset-0 rounded-full bg-primary shadow-[0_0_25px_hsl(152_76%_50%/0.5)] border border-primary/60"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -353,7 +353,7 @@ const Portfolio = () => {
             </div>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold mb-3">
               Quer um projeto{" "}
-              <span className="text-primary drop-shadow-[0_0_15px_hsl(217_91%_60%/0.4)]">
+              <span className="text-primary drop-shadow-[0_0_15px_hsl(152_76%_50%/0.4)]">
                 como esses?
               </span>
             </h2>
@@ -436,7 +436,7 @@ const Portfolio = () => {
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.06 }}
                       >
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_hsl(217_91%_60%/0.6)]" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_hsl(152_76%_50%/0.6)]" />
                         <span className="text-sm">{solution}</span>
                       </motion.li>
                     ))}

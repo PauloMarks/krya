@@ -21,9 +21,9 @@ const Guarantee = () => {
               className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary/10 mb-8 border border-primary/30 relative"
               animate={{ 
                 boxShadow: [
-                  "0 0 20px hsl(217  91%  60% / 0.2), inset 0 0 20px hsl(217  91%  60% / 0.05)",
-                  "0 0 40px hsl(217  91%  60% / 0.4), inset 0 0 30px hsl(217  91%  60% / 0.1)",
-                  "0 0 20px hsl(217  91%  60% / 0.2), inset 0 0 20px hsl(217  91%  60% / 0.05)",
+                  "0 0 20px hsl(152  76%  50% / 0.2), inset 0 0 20px hsl(152  76%  50% / 0.05)",
+                  "0 0 40px hsl(152  76%  50% / 0.4), inset 0 0 30px hsl(152  76%  50% / 0.1)",
+                  "0 0 20px hsl(152  76%  50% / 0.2), inset 0 0 20px hsl(152  76%  50% / 0.05)",
                 ]
               }}
               transition={{ duration: 3, repeat: Infinity }}
