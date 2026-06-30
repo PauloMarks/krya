@@ -260,9 +260,9 @@ const Services = () => {
               >
                 <div className="flex items-center gap-2 mb-3">
                   <Users className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">Para Quem É</span>
+                  <span className="type-label text-primary">Para Quem É</span>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">{currentService.audience}</p>
+                <p className="type-body text-muted-foreground">{currentService.audience}</p>
               </motion.div>
 
               <motion.div
@@ -273,9 +273,9 @@ const Services = () => {
               >
                 <div className="flex items-center gap-2 mb-3">
                   <TrendingUp className="w-4 h-4 text-primary" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">Resultados Comprovados</span>
+                  <span className="type-label text-primary">Resultados Comprovados</span>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">{currentService.results}</p>
+                <p className="type-body text-muted-foreground">{currentService.results}</p>
               </motion.div>
             </div>
 
