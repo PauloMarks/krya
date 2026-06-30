@@ -263,12 +263,12 @@ const Hero = () => {
               transition={{ duration: 0.2, delay: 0.35 + index * 0.05 }}
             >
               <motion.div 
-                className="text-xl sm:text-3xl font-bold text-primary"
+                className="type-display text-primary tabular-nums"
                 whileHover={{ scale: 1.15 }}
               >
                 {stat.value}
               </motion.div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+              <div className="type-label text-muted-foreground mt-2">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>
