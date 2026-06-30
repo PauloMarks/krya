@@ -9,15 +9,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "neu-btn btn-rewind bg-primary text-primary-foreground font-semibold hover:scale-[1.02]",
+        default: "neu-btn btn-rewind bg-[hsl(var(--btn-green-dark))] text-white font-semibold hover:scale-[1.02] hover:bg-[hsl(var(--btn-green-darker))]",
         destructive: "neu-btn btn-rewind bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "neu-btn btn-rewind border border-primary/40 bg-transparent text-primary hover:bg-primary/10 hover:border-primary",
         secondary: "neu-btn btn-rewind bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-secondary hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        hero: "neu-btn btn-rewind bg-gradient-to-r from-primary via-primary/90 to-primary/70 text-primary-foreground font-bold hover:scale-[1.02] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:ease-in-out",
+        hero: "neu-btn btn-rewind bg-[image:var(--gradient-btn-green)] text-white font-bold hover:scale-[1.02] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:ease-in-out",
         heroOutline: "neu-btn btn-rewind border-2 border-primary/60 bg-transparent text-primary hover:bg-primary/10 hover:scale-[1.02] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-primary/20 before:to-transparent before:-translate-x-full hover:before:translate-x-full before:transition-transform before:duration-700 before:ease-in-out",
-        hero3d: "neu-btn btn-rewind bg-gradient-to-b from-primary/90 via-primary to-primary/70 text-primary-foreground font-bold before:absolute before:inset-x-0 before:top-0 before:h-1/2 before:bg-gradient-to-b before:from-white/25 before:to-transparent before:rounded-t-xl",
+        hero3d: "neu-btn btn-rewind bg-[image:var(--gradient-btn-green)] text-white font-bold before:absolute before:inset-x-0 before:top-0 before:h-1/2 before:bg-gradient-to-b before:from-white/15 before:to-transparent before:rounded-t-xl",
       },
       size: {
         default: "h-10 px-4 py-2",
@@ -60,7 +60,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         height: ${size}px;
         left: ${x}px;
         top: ${y}px;
-        background: radial-gradient(circle, hsl(var(--primary-foreground) / 0.4) 0%, transparent 70%);
+        background: radial-gradient(circle, hsl(0 0% 100% / 0.45) 0%, transparent 70%);
         border-radius: 50%;
         transform: scale(0);
         animation: ripple-effect 0.6s ease-out forwards;
