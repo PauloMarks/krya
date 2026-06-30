@@ -8,7 +8,7 @@ import "@fontsource/cormorant-garamond/600-italic.css";
 import "@fontsource/cormorant-garamond/700.css";
 
 // Editorial display — Fraunces (variable optical-size) for Hero/Display
-import "@fontsource-variable/fraunces";
+import "@fontsource-variable/fraunces/index.css";
 // Italic accent serif for editorial drop-caps & emphasis
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
