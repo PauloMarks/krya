@@ -334,9 +334,9 @@ const Services = () => {
                 <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                 <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                 <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                <span className="text-xs text-muted-foreground ml-1">Caso real</span>
+                <span className="type-caption text-muted-foreground ml-1">Caso real</span>
               </div>
-              <p className="text-foreground text-sm sm:text-base leading-relaxed italic mb-4">
+              <p className="type-body-lg type-editorial-italic text-foreground mb-4">
                 "{currentService.testimonial.text}"
               </p>
               <div className="flex items-center justify-between flex-wrap gap-3">
@@ -350,11 +350,11 @@ const Services = () => {
                     height={48}
                   />
                   <div>
-                    <p className="text-foreground text-sm font-semibold">{currentService.testimonial.name}</p>
-                    <p className="text-muted-foreground text-xs">{currentService.testimonial.role}</p>
+                    <p className="type-title text-foreground">{currentService.testimonial.name}</p>
+                    <p className="type-caption text-muted-foreground">{currentService.testimonial.role}</p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/15 text-primary text-xs font-bold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/15 text-primary type-label">
                   <TrendingUp className="w-3 h-3" />
                   {currentService.testimonial.result}
                 </span>
