@@ -76,7 +76,7 @@ const Services = () => {
   return (
     <section id="servicos" className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative z-[2] overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line" />
-      <div className="absolute inset-0 bg-[linear-gradient(hsl(217_91%_60%/0.015)_1px,transparent_1px),linear-gradient(90deg,hsl(217_91%_60%/0.015)_1px,transparent_1px)] bg-[size:32px_32px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(hsl(152_76%_50%/0.015)_1px,transparent_1px),linear-gradient(90deg,hsl(152_76%_50%/0.015)_1px,transparent_1px)] bg-[size:32px_32px]" />
 
       <div className="section-container relative z-10">
         {/* Section header */}
@@ -130,7 +130,7 @@ const Services = () => {
                 setSearchTerm(e.target.value);
                 setSelectedService(0);
               }}
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-card/60 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-sm"
+              className="w-full pl-11 pr-4 py-3 glass-premium spec-sweep luxe-hover rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-sm"
             />
           </div>
         </ScrollReveal>
@@ -259,7 +259,7 @@ const Services = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
-                className="rounded-xl bg-card/50 border border-border p-5"
+                className="glass-premium spec-sweep luxe-hover rounded-xl p-5"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <Users className="w-4 h-4 text-primary" />
@@ -272,7 +272,7 @@ const Services = () => {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.15 }}
-                className="rounded-xl bg-card/50 border border-border p-5"
+                className="glass-premium spec-sweep luxe-hover rounded-xl p-5"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <TrendingUp className="w-4 h-4 text-primary" />
@@ -295,7 +295,7 @@ const Services = () => {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 + i * 0.1 }}
-                    className="rounded-xl bg-card/60 border border-border p-5 relative overflow-hidden group hover:border-primary/40 transition-colors"
+                    className="glass-premium spec-sweep luxe-hover rounded-xl p-5 relative overflow-hidden group hover:border-primary/40 transition-colors"
                   >
                     <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex items-center gap-2 mb-3">
@@ -308,12 +308,12 @@ const Services = () => {
                     
                     {/* Deliverables */}
                     <div className="border-t border-border/50 pt-3 mt-auto">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
                       <div className="space-y-1.5">
                         {mod.deliverables.map((d, di) => (
                           <div key={di} className="flex items-center gap-1.5">
                             <Check className="w-3 h-3 text-primary shrink-0" />
-                            <span className="text-muted-foreground text-[11px]">{d}</span>
+                            <span className="text-muted-foreground text-xs">{d}</span>
                           </div>
                         ))}
                       </div>
@@ -370,7 +370,7 @@ const Services = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="flex items-start gap-3 rounded-xl bg-card/40 border border-border p-4"
+                className="flex items-start gap-3 glass-premium spec-sweep luxe-hover rounded-xl p-4"
               >
                 <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
@@ -383,7 +383,7 @@ const Services = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35 }}
-                className="flex items-start gap-3 rounded-xl bg-card/40 border border-border p-4"
+                className="flex items-start gap-3 glass-premium spec-sweep luxe-hover rounded-xl p-4"
               >
                 <DollarSign className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
@@ -397,7 +397,7 @@ const Services = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="flex items-start gap-3 rounded-xl bg-card/40 border border-border p-4"
+                className="flex items-start gap-3 glass-premium spec-sweep luxe-hover rounded-xl p-4"
               >
                 <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
@@ -456,10 +456,10 @@ function PricingCard({
   return (
     <motion.div
       whileHover={{ y: -4 }}
-      className={`relative rounded-2xl p-6 sm:p-8 border transition-all h-full flex flex-col ${
+      className={`glass-premium spec-sweep luxe-hover relative rounded-2xl p-6 sm:p-8 h-full flex flex-col ${
         plan.popular
-          ? "bg-card/80 border-primary/50 shadow-lg shadow-primary/10"
-          : "bg-card/40 border-border"
+          ? "shadow-lg shadow-primary/10"
+          : ""
       }`}
     >
       {plan.popular && (

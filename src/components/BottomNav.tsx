@@ -58,7 +58,7 @@ const BottomNav = () => {
                   layoutId="nav-indicator"
                   className="absolute -top-2 w-8 h-0.5 bg-primary rounded-full"
                   style={{
-                    boxShadow: "0 0 8px hsl(217  91%  60% / 0.6)",
+                    boxShadow: "0 0 8px hsl(152  76%  50% / 0.6)",
                   }}
                 />
               )}
@@ -68,7 +68,7 @@ const BottomNav = () => {
                 }`}
               />
               <span
-                className={`text-[10px] font-heading font-semibold tracking-wider transition-colors ${
+                className={`text-xs font-heading font-semibold tracking-wider transition-colors ${
                   isActive ? "text-primary" : "text-muted-foreground"
                 }`}
               >

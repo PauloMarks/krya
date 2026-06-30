@@ -58,7 +58,7 @@ const AuroraBackground = () => {
         className="absolute w-[600px] h-[600px] rounded-full will-change-transform"
         style={{
           background:
-            "radial-gradient(circle, hsl(45 70% 60% / 0.10) 0%, hsl(217 91% 60% / 0.05) 35%, transparent 70%)",
+            "radial-gradient(circle, hsl(45 70% 60% / 0.10) 0%, hsl(152 76% 50% / 0.05) 35%, transparent 70%)",
           filter: "blur(40px)",
         }}
       />

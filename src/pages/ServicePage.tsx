@@ -48,7 +48,7 @@ const ServicePage = () => {
     <main className="min-h-screen bg-background pb-16">
       {/* Hero */}
       <section className="relative py-12 sm:py-20 bg-gradient-hero overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(hsl(217_91%_60%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(217_91%_60%/0.02)_1px,transparent_1px)] bg-[size:32px_32px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(hsl(152_76%_50%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(152_76%_50%/0.02)_1px,transparent_1px)] bg-[size:32px_32px]" />
         <div className="section-container relative z-10">
           <Link
             to="/#servicos"
@@ -175,7 +175,7 @@ const ServicePage = () => {
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-4">{mod.scope}</p>
                 <div className="border-t border-border/50 pt-4">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
                   <div className="space-y-2">
                     {mod.deliverables.map((d, di) => (
                       <div key={di} className="flex items-center gap-2">

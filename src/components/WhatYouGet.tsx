@@ -76,9 +76,9 @@ const WhatYouGet = () => {
                     className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold"
                     animate={{ 
                       boxShadow: [
-                        "0 0 10px hsl(217  91%  60% / 0.3)",
-                        "0 0 25px hsl(217  91%  60% / 0.6)",
-                        "0 0 10px hsl(217  91%  60% / 0.3)",
+                        "0 0 10px hsl(152  76%  50% / 0.3)",
+                        "0 0 25px hsl(152  76%  50% / 0.6)",
+                        "0 0 10px hsl(152  76%  50% / 0.3)",
                       ]
                     }}
                     transition={{ duration: 2, repeat: Infinity }}

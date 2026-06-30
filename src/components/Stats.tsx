@@ -42,7 +42,7 @@ function GaugeRing({ progress, size = 90, strokeWidth = 4 }: { progress: number;
       <circle
         cx={size / 2} cy={size / 2} r={radius}
         fill="none"
-        stroke="hsl(217  91%  60% / 0.1)"
+        stroke="hsl(152  76%  50% / 0.1)"
         strokeWidth={strokeWidth}
       />
       <motion.circle
@@ -55,12 +55,12 @@ function GaugeRing({ progress, size = 90, strokeWidth = 4 }: { progress: number;
         initial={{ strokeDashoffset: circumference }}
         animate={{ strokeDashoffset: offset }}
         transition={{ duration: 2, ease: "easeOut" }}
-        style={{ filter: "drop-shadow(0 0 6px hsl(217  91%  60% / 0.5))" }}
+        style={{ filter: "drop-shadow(0 0 6px hsl(152  76%  50% / 0.5))" }}
       />
       <defs>
         <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="hsl(217  91%  60%)" />
-          <stop offset="100%" stopColor="hsl(221  83%  53%)" />
+          <stop offset="0%" stopColor="hsl(152  76%  50%)" />
+          <stop offset="100%" stopColor="hsl(145  70%  42%)" />
         </linearGradient>
       </defs>
     </svg>
@@ -133,7 +133,7 @@ const Stats = () => {
           {statsData.map((stat, index) => (
             <motion.div
               key={index}
-              className="rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all hover:shadow-[0_0_40px_hsl(217_91%_60%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+              className="rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all hover:shadow-[0_0_40px_hsl(152_76%_50%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
               whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
             >
               <StatCard stat={stat} index={index} />

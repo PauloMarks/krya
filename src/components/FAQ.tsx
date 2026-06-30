@@ -62,7 +62,7 @@ const FAQ = () => {
                 >
                   <AccordionItem
                     value={`item-${index}`}
-                    className="bg-card/50 border border-border rounded-2xl px-6 data-[state=open]:border-primary/30 data-[state=open]:glow-border transition-all duration-300 hover:border-primary/20"
+                    className="glass-premium spec-sweep luxe-hover rounded-2xl px-6 data-[state=open]:border-primary/30 data-[state=open]:glow-border transition-all duration-300"
                   >
                     <AccordionTrigger className="text-left font-heading font-semibold hover:text-primary hover:no-underline py-6">
                       <span className="flex items-center gap-3">

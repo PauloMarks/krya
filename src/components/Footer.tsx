@@ -24,7 +24,7 @@ const Footer = () => {
             <motion.img
               src={kryaLogo}
               alt="KRYA"
-              className="h-14 w-auto mb-4 drop-shadow-[0_0_15px_hsl(217_91%_60%/0.15)]"
+              className="h-14 w-auto mb-4 drop-shadow-[0_0_15px_hsl(152_76%_50%/0.15)]"
               whileHover={{ scale: 1.05 }}
             />
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">

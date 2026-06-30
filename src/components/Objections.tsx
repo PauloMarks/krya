@@ -48,7 +48,7 @@ const Objections = () => {
             <StaggerItem key={index} variant={index % 2 === 0 ? "flipUp" : "slideUpFar"}>
               <SpotlightCard className="rounded-2xl h-full">
                 <motion.div 
-                  className="p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all duration-300 h-full border-trace hover:shadow-[0_0_40px_hsl(217_91%_60%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+                  className="p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all duration-300 h-full border-trace hover:shadow-[0_0_40px_hsl(152_76%_50%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
                   whileHover={{ y: -4, scale: 1.02, transition: { duration: 0.3 } }}
                 >
                   <div className="flex items-start gap-4">
