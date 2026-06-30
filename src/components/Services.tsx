@@ -283,34 +283,34 @@ const Services = () => {
             <div className="mb-8">
               <div className="flex items-center gap-2 justify-center mb-5">
                 <Package className="w-4 h-4 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-primary">3 Módulos de Entrega</span>
+                <span className="type-label text-primary">3 Módulos de Entrega</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
                 {currentService.modules.map((mod, i) => (
                   <motion.div
                     key={mod.title}
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 + i * 0.1 }}
-                    className="glass-premium spec-sweep luxe-hover rounded-xl p-5 relative overflow-hidden group hover:border-primary/40 transition-colors"
+                    className="glass-premium luxe-hover rounded-xl p-5 relative group hover:border-primary/40 transition-colors"
                   >
-                    <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-xl" />
                     <div className="flex items-center gap-2 mb-3">
-                      <span className="w-6 h-6 rounded-full bg-primary/15 text-primary text-xs font-bold flex items-center justify-center">
-                        {i + 1}
+                      <span className="w-7 h-7 rounded-full bg-primary/15 text-primary type-label flex items-center justify-center">
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                      <h4 className="font-heading text-sm font-bold text-foreground">{mod.title}</h4>
+                      <h4 className="type-h4 text-foreground">{mod.title}</h4>
                     </div>
-                    <p className="text-muted-foreground text-xs leading-relaxed mb-3">{mod.scope}</p>
-                    
+                    <p className="type-body text-muted-foreground mb-3">{mod.scope}</p>
+
                     {/* Deliverables */}
                     <div className="border-t border-border/50 pt-3 mt-auto">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
+                      <span className="type-label text-primary/80 block mb-2">Entregáveis</span>
                       <div className="space-y-1.5">
                         {mod.deliverables.map((d, di) => (
                           <div key={di} className="flex items-center gap-1.5">
                             <Check className="w-3 h-3 text-primary shrink-0" />
-                            <span className="text-muted-foreground text-xs">{d}</span>
+                            <span className="type-caption text-muted-foreground">{d}</span>
                           </div>
                         ))}
                       </div>
