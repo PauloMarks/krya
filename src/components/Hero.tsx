@@ -15,17 +15,64 @@ const Hero = () => {
     { value: "24h", label: "Resposta rápida" },
   ];
 
+  // Ambient floating motes — intensity 4/5 (subtle but present)
+  const motes = Array.from({ length: 18 });
+
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       <MatrixBackground />
 
-      {/* Radial glow center - CSS only, no JS animation */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* Radial glow center */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px]" />
       </div>
 
+      {/* Ambient motes — premium floating particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+        {motes.map((_, i) => {
+          const left = (i * 53) % 100;
+          const top = (i * 37) % 100;
+          const size = 1 + (i % 3);
+          const dur = 14 + (i % 7) * 2;
+          const delay = (i % 5) * 0.8;
+          const gold = i % 4 === 0;
+          return (
+            <motion.span
+              key={i}
+              className="absolute rounded-full"
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                width: size,
+                height: size,
+                background: gold ? "hsl(42 70% 70% / 0.55)" : "hsl(152 76% 60% / 0.45)",
+                boxShadow: gold
+                  ? "0 0 8px hsl(42 70% 70% / 0.6)"
+                  : "0 0 8px hsl(152 76% 60% / 0.5)",
+              }}
+              animate={{
+                y: [0, -40, 0],
+                x: [0, (i % 2 === 0 ? 12 : -12), 0],
+                opacity: [0, 0.9, 0],
+              }}
+              transition={{ duration: dur, delay, repeat: Infinity, ease: "easeInOut" }}
+            />
+          );
+        })}
+      </div>
+
+      {/* Film grain overlay — cinematic ambient texture */}
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none opacity-[0.05] mix-blend-overlay"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>\")",
+        }}
+      />
+
       {/* Grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(hsl(152_76%_50%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(152_76%_50%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(hsl(152_76%_50%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(152_76%_50%/0.02)_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
       <div className="relative z-10 section-container text-center py-12 sm:py-20 overflow-hidden">
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
@@ -70,7 +117,7 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* Badge with scan effect */}
+        {/* Editorial eyebrow — mono label */}
         <motion.div 
           className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-secondary/30 border border-primary/20 mb-4 sm:mb-8 glow-border scan-line-overlay"
           initial={{ opacity: 0, scale: 0.9 }}
@@ -78,14 +125,14 @@ const Hero = () => {
           transition={{ duration: 0.2, delay: 0.1 }}
         >
           <Zap className="w-4 h-4 text-primary" />
-          <span className="text-xs sm:text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
+          <span className="type-label text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </motion.div>
 
-        {/* Main headline with animated letters */}
-        <h1 className="font-heading text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6">
-          {/* Line 1 - dramatic entrance from left with glitch */}
+        {/* Main headline — editorial scale */}
+        <h1 className="mb-4 sm:mb-6">
+          {/* Line 1 — strike-through (heading scale) */}
           <motion.span
-            className="inline-block relative overflow-visible"
+            className="block type-h2 font-semibold relative overflow-visible"
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
@@ -95,7 +142,6 @@ const Hero = () => {
               animation="glitch" 
               delay={0.1}
             />
-            {/* Animated strike-through line */}
             <motion.span
               className="absolute left-0 top-1/2 h-[3px] rounded-full bg-gradient-to-r from-primary via-primary to-transparent"
               initial={{ scaleX: 0, transformOrigin: "left" }}
@@ -103,7 +149,6 @@ const Hero = () => {
               transition={{ duration: 0.3, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
               style={{ width: "100%" }}
             />
-            {/* Flash effect on strike */}
             <motion.span
               className="absolute inset-0 bg-primary/20 rounded"
               initial={{ opacity: 0 }}
@@ -111,16 +156,15 @@ const Hero = () => {
               transition={{ duration: 0.2, delay: 0.5 }}
             />
           </motion.span>
-          <br />
 
-          {/* Line 2 - explosive scale-in with neon glow */}
+          {/* Line 2 — HERO Fraunces editorial showpiece */}
           <motion.span
-            className="inline-block mt-2 relative"
+            className="block mt-3 sm:mt-4 type-hero relative"
             initial={{ opacity: 0, scale: 0.5, filter: "blur(10px)", y: 20 }}
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
-            transition={{ duration: 0.3, delay: 0.2, type: "spring", stiffness: 150, damping: 15 }}
+            transition={{ duration: 0.4, delay: 0.2, type: "spring", stiffness: 150, damping: 15 }}
           >
-            <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl" />
+            <span className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl -z-10" aria-hidden />
             <span className="relative text-primary drop-shadow-[0_0_30px_hsl(152_76%_50%/0.6)]">
               <AnimatedText 
                 text="Seu sistema pronto em até 30 dias" 
@@ -128,13 +172,12 @@ const Hero = () => {
                 delay={0.3}
               />
             </span>
-            <div className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent" />
+            <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent" aria-hidden />
           </motion.span>
-          <br />
 
-          {/* Line 3 - slide up with typewriter scan */}
+          {/* Line 3 — editorial italic accent */}
           <motion.span
-            className="inline-block mt-1"
+            className="block mt-3 sm:mt-4 type-editorial-italic text-foreground/80 text-2xl sm:text-3xl md:text-4xl"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
@@ -148,8 +191,9 @@ const Hero = () => {
         </h1>
 
         {/* Subheadline - cascading word reveal */}
+        {/* Subheadline — editorial body large */}
         <motion.div 
-          className="text-sm sm:text-base md:text-xl text-muted-foreground max-w-3xl mx-auto mb-6 sm:mb-10 leading-relaxed px-2"
+          className="type-body-lg text-muted-foreground max-w-3xl mx-auto mb-6 sm:mb-10 px-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.2, delay: 0.35 }}
@@ -221,9 +265,9 @@ const Hero = () => {
           </a>
         </motion.div>
 
-        {/* Microcopy de segurança */}
+        {/* Microcopy — mono label / spec sheet */}
         <motion.p
-          className="text-xs sm:text-sm text-muted-foreground mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1"
+          className="type-label text-muted-foreground/80 mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.3 }}
@@ -232,6 +276,7 @@ const Hero = () => {
           <span>✓ Resposta em até 2h</span>
           <span>✓ Orçamento gratuito</span>
         </motion.p>
+
 
         {/* Portfolio Button */}
         <motion.div 
@@ -265,12 +310,12 @@ const Hero = () => {
               transition={{ duration: 0.2, delay: 0.35 + index * 0.05 }}
             >
               <motion.div 
-                className="text-xl sm:text-3xl font-bold text-primary"
+                className="type-display text-primary tabular-nums"
                 whileHover={{ scale: 1.15 }}
               >
                 {stat.value}
               </motion.div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+              <div className="type-label text-muted-foreground mt-2">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>
