@@ -264,7 +264,7 @@ const Portfolio = () => {
                   suffix={stat.suffix}
                   className="block text-3xl sm:text-5xl font-black text-primary drop-shadow-[0_0_20px_hsl(152_76%_50%/0.5)] font-heading group-hover:scale-110 transition-transform duration-300"
                 />
-                <div className="text-[10px] sm:text-xs text-muted-foreground mt-1 uppercase tracking-widest">{stat.label}</div>
+                <div className="text-xs sm:text-xs text-muted-foreground mt-1 uppercase tracking-widest">{stat.label}</div>
               </div>
             ))}
           </motion.div>

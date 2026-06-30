@@ -86,7 +86,7 @@ const Team = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent pointer-events-none" />
                     {/* Scan line accent */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-primary px-2 py-1 rounded bg-background/70 border border-primary/30 backdrop-blur-sm">
+                      <span className="text-xs font-mono uppercase tracking-widest text-primary px-2 py-1 rounded bg-background/70 border border-primary/30 backdrop-blur-sm">
                         {member.role}
                       </span>
                       <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -106,7 +106,7 @@ const Team = () => {
                     </p>
 
                     <div className="mt-5 pt-4 border-t border-primary/10 flex items-center justify-between">
-                      <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">
+                      <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground/60">
                         Krya • Core Team
                       </span>
                       <div className="flex gap-1">

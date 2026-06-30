@@ -308,12 +308,12 @@ const Services = () => {
                     
                     {/* Deliverables */}
                     <div className="border-t border-border/50 pt-3 mt-auto">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
+                      <span className="text-xs font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
                       <div className="space-y-1.5">
                         {mod.deliverables.map((d, di) => (
                           <div key={di} className="flex items-center gap-1.5">
                             <Check className="w-3 h-3 text-primary shrink-0" />
-                            <span className="text-muted-foreground text-[11px]">{d}</span>
+                            <span className="text-muted-foreground text-xs">{d}</span>
                           </div>
                         ))}
                       </div>

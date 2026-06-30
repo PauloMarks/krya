@@ -175,7 +175,7 @@ const ServicePage = () => {
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-4">{mod.scope}</p>
                 <div className="border-t border-border/50 pt-4">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary/70 block mb-2">Entregáveis:</span>
                   <div className="space-y-2">
                     {mod.deliverables.map((d, di) => (
                       <div key={di} className="flex items-center gap-2">

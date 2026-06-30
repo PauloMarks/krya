@@ -94,7 +94,7 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
           {/* Live badge */}
           {segment.externalLink && (
             <div className="absolute top-3 right-3" style={{ transform: "translateZ(40px)" }}>
-              <div className="px-2.5 py-1 rounded-full bg-primary/20 border border-primary/40 backdrop-blur-sm flex items-center gap-1 text-[10px] font-semibold text-primary uppercase tracking-wider shadow-[0_0_15px_hsl(152_76%_50%/0.4)]">
+              <div className="px-2.5 py-1 rounded-full bg-primary/20 border border-primary/40 backdrop-blur-sm flex items-center gap-1 text-xs font-semibold text-primary uppercase tracking-wider shadow-[0_0_15px_hsl(152_76%_50%/0.4)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                 Live
               </div>
@@ -114,13 +114,13 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
             {segment.solutions.slice(0, 3).map((s, i) => (
               <span
                 key={i}
-                className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary/10 text-primary border border-primary/20"
+                className="px-2 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20"
               >
                 {s}
               </span>
             ))}
             {segment.solutions.length > 3 && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-muted text-muted-foreground">
+              <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground">
                 +{segment.solutions.length - 3}
               </span>
             )}

@@ -68,7 +68,7 @@ const BottomNav = () => {
                 }`}
               />
               <span
-                className={`text-[10px] font-heading font-semibold tracking-wider transition-colors ${
+                className={`text-xs font-heading font-semibold tracking-wider transition-colors ${
                   isActive ? "text-primary" : "text-muted-foreground"
                 }`}
               >
