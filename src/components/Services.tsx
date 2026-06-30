@@ -241,7 +241,7 @@ const Services = () => {
             </div>
 
             {/* Desktop grid */}
-            <div className="hidden sm:grid sm:grid-cols-2 gap-6 mb-8">
+            <div className="hidden sm:grid sm:grid-cols-2 gap-6 mb-8 pt-6">
               {plans.map((plan) => (
                 <PricingCard
                   key={plan.name}
