@@ -70,7 +70,7 @@ const Hero = () => {
           </div>
         </motion.div>
 
-        {/* Badge with scan effect */}
+        {/* Editorial eyebrow — mono label */}
         <motion.div 
           className="inline-flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-secondary/30 border border-primary/20 mb-4 sm:mb-8 glow-border scan-line-overlay"
           initial={{ opacity: 0, scale: 0.9 }}
@@ -78,14 +78,14 @@ const Hero = () => {
           transition={{ duration: 0.2, delay: 0.1 }}
         >
           <Zap className="w-4 h-4 text-primary" />
-          <span className="text-xs sm:text-sm text-muted-foreground">Transformamos Ideias em Sistemas</span>
+          <span className="type-label text-muted-foreground">Transformamos Ideias em Sistemas</span>
         </motion.div>
 
-        {/* Main headline with animated letters */}
-        <h1 className="font-heading text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6">
-          {/* Line 1 - dramatic entrance from left with glitch */}
+        {/* Main headline — editorial scale */}
+        <h1 className="mb-4 sm:mb-6">
+          {/* Line 1 — strike-through (heading scale) */}
           <motion.span
-            className="inline-block relative overflow-visible"
+            className="block type-h2 font-semibold relative overflow-visible"
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
@@ -95,7 +95,6 @@ const Hero = () => {
               animation="glitch" 
               delay={0.1}
             />
-            {/* Animated strike-through line */}
             <motion.span
               className="absolute left-0 top-1/2 h-[3px] rounded-full bg-gradient-to-r from-primary via-primary to-transparent"
               initial={{ scaleX: 0, transformOrigin: "left" }}
@@ -103,7 +102,6 @@ const Hero = () => {
               transition={{ duration: 0.3, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
               style={{ width: "100%" }}
             />
-            {/* Flash effect on strike */}
             <motion.span
               className="absolute inset-0 bg-primary/20 rounded"
               initial={{ opacity: 0 }}
@@ -111,16 +109,15 @@ const Hero = () => {
               transition={{ duration: 0.2, delay: 0.5 }}
             />
           </motion.span>
-          <br />
 
-          {/* Line 2 - explosive scale-in with neon glow */}
+          {/* Line 2 — HERO Fraunces editorial showpiece */}
           <motion.span
-            className="inline-block mt-2 relative"
+            className="block mt-3 sm:mt-4 type-hero relative"
             initial={{ opacity: 0, scale: 0.5, filter: "blur(10px)", y: 20 }}
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
-            transition={{ duration: 0.3, delay: 0.2, type: "spring", stiffness: 150, damping: 15 }}
+            transition={{ duration: 0.4, delay: 0.2, type: "spring", stiffness: 150, damping: 15 }}
           >
-            <div className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl" />
+            <span className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl -z-10" aria-hidden />
             <span className="relative text-primary drop-shadow-[0_0_30px_hsl(152_76%_50%/0.6)]">
               <AnimatedText 
                 text="Seu sistema pronto em até 30 dias" 
@@ -128,13 +125,12 @@ const Hero = () => {
                 delay={0.3}
               />
             </span>
-            <div className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent" />
+            <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary to-transparent" aria-hidden />
           </motion.span>
-          <br />
 
-          {/* Line 3 - slide up with typewriter scan */}
+          {/* Line 3 — editorial italic accent */}
           <motion.span
-            className="inline-block mt-1"
+            className="block mt-3 sm:mt-4 type-editorial-italic text-foreground/80 text-2xl sm:text-3xl md:text-4xl"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
