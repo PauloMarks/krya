@@ -89,20 +89,17 @@ const Services = () => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-6"
           >
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-primary text-xs sm:text-sm font-semibold tracking-widest uppercase">
-              Serviços
-            </span>
+            <span className="type-label text-primary">Serviços</span>
           </motion.div>
 
-          {/* Main title — bigger, bolder */}
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-black mb-6 leading-[1.1]">
+          {/* Main title — editorial display */}
+          <h2 className="type-display-xl mb-6">
             <AnimatedText text="Soluções " animation="cyber" triggerOnScroll />
             <br className="hidden sm:block" />
             <span className="relative inline-block">
               <span className="text-gradient">
                 <AnimatedText text="sob medida" animation="neon" triggerOnScroll delay={0.3} />
               </span>
-              {/* Underline glow */}
               <motion.span
                 className="absolute -bottom-2 left-0 right-0 h-1 rounded-full bg-gradient-to-r from-transparent via-primary to-transparent"
                 initial={{ scaleX: 0, opacity: 0 }}
@@ -113,7 +110,7 @@ const Services = () => {
             </span>
           </h2>
 
-          <p className="text-muted-foreground text-base sm:text-lg md:text-xl max-w-xl mx-auto">
+          <p className="type-body-lg text-muted-foreground max-w-xl mx-auto">
             Cada serviço é projetado para gerar resultado real. Escolha o ideal para o seu negócio.
           </p>
         </ScrollReveal>
