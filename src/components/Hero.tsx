@@ -218,9 +218,9 @@ const Hero = () => {
           </a>
         </motion.div>
 
-        {/* Microcopy de segurança */}
+        {/* Microcopy — mono label / spec sheet */}
         <motion.p
-          className="text-xs sm:text-sm text-muted-foreground mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1"
+          className="type-label text-muted-foreground/80 mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.3 }}
@@ -229,6 +229,7 @@ const Hero = () => {
           <span>✓ Resposta em até 2h</span>
           <span>✓ Orçamento gratuito</span>
         </motion.p>
+
 
         {/* Portfolio Button */}
         <motion.div 
