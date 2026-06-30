@@ -60,7 +60,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         height: ${size}px;
         left: ${x}px;
         top: ${y}px;
-        background: radial-gradient(circle, hsl(var(--primary-foreground) / 0.4) 0%, transparent 70%);
+        background: radial-gradient(circle, hsl(0 0% 100% / 0.45) 0%, transparent 70%);
         border-radius: 50%;
         transform: scale(0);
         animation: ripple-effect 0.6s ease-out forwards;
