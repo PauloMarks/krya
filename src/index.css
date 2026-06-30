@@ -52,7 +52,9 @@
     
     --font-heading: 'Cormorant Garamond', 'Times New Roman', serif;
     --font-body: 'Manrope', 'Inter', sans-serif;
-    --font-display: 'Cormorant Garamond', serif;
+    --font-display: 'Fraunces Variable', 'Fraunces', 'Cormorant Garamond', serif;
+    --font-editorial: 'Instrument Serif', 'Cormorant Garamond', serif;
+    --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 
     /* Dark Luxury accent — soft champagne gold */
     --gold: 42 55% 62%;
