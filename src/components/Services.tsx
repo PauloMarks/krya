@@ -371,8 +371,8 @@ const Services = () => {
               >
                 <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Prazo de Entrega</span>
-                  <p className="text-foreground text-sm font-medium">{currentService.deadline}</p>
+                  <span className="type-label text-primary block mb-1">Prazo de Entrega</span>
+                  <p className="type-title text-foreground">{currentService.deadline}</p>
                 </div>
               </motion.div>
 
@@ -384,9 +384,9 @@ const Services = () => {
               >
                 <DollarSign className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Retorno (ROI)</span>
-                  <p className="text-foreground text-sm font-medium">{currentService.roiMetric}</p>
-                  <p className="text-muted-foreground text-xs mt-1">{currentService.roiJustification}</p>
+                  <span className="type-label text-primary block mb-1">Retorno (ROI)</span>
+                  <p className="type-title text-foreground">{currentService.roiMetric}</p>
+                  <p className="type-caption text-muted-foreground mt-1">{currentService.roiJustification}</p>
                 </div>
               </motion.div>
 
@@ -398,8 +398,8 @@ const Services = () => {
               >
                 <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary block mb-1">Garantia</span>
-                  <p className="text-foreground text-sm font-medium">{currentService.guarantee}</p>
+                  <span className="type-label text-primary block mb-1">Garantia</span>
+                  <p className="type-title text-foreground">{currentService.guarantee}</p>
                 </div>
               </motion.div>
             </div>
