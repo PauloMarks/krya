@@ -71,7 +71,7 @@ const Team = () => {
           {team.map((member) => (
             <StaggerItem key={member.name} variant="slideUp">
               <TiltCard className="h-full">
-                <SpotlightCard className="h-full rounded-2xl border border-primary/20 bg-background/85 backdrop-blur-sm group transition-colors hover:border-primary/50 flex flex-col">
+                <SpotlightCard className="glass-premium spec-sweep luxe-hover h-full rounded-2xl group flex flex-col">
                   {/* Photo */}
                   <div className="relative aspect-[3/4] overflow-hidden rounded-t-2xl bg-gradient-to-b from-primary/10 to-background">
                     <img
