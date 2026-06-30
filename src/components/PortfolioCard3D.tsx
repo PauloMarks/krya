@@ -53,7 +53,7 @@ const PortfolioCard3D = ({ segment, index, onClick }: PortfolioCard3DProps) => {
           transformStyle: "preserve-3d",
           transition: "transform 0.2s ease-out",
         }}
-        className="relative cursor-pointer rounded-2xl border border-border/40 bg-card/60 backdrop-blur-md overflow-hidden hover:border-primary/60 hover:shadow-[0_20px_60px_-15px_hsl(152_76%_50%/0.4)]"
+        className="glass-premium spec-sweep luxe-hover relative cursor-pointer rounded-2xl overflow-hidden hover:shadow-[0_20px_60px_-15px_hsl(152_76%_50%/0.4)]"
       >
         {/* Cursor-tracking radial glow */}
         <div
