@@ -130,7 +130,7 @@ const Services = () => {
                 setSearchTerm(e.target.value);
                 setSelectedService(0);
               }}
-              className="w-full pl-11 pr-4 py-3 rounded-xl bg-card/60 border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-sm"
+              className="w-full pl-11 pr-4 py-3 glass-premium spec-sweep luxe-hover rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-sm"
             />
           </div>
         </ScrollReveal>
@@ -259,7 +259,7 @@ const Services = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
-                className="rounded-xl bg-card/50 border border-border p-5"
+                className="glass-premium spec-sweep luxe-hover rounded-xl p-5"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <Users className="w-4 h-4 text-primary" />
@@ -272,7 +272,7 @@ const Services = () => {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.15 }}
-                className="rounded-xl bg-card/50 border border-border p-5"
+                className="glass-premium spec-sweep luxe-hover rounded-xl p-5"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <TrendingUp className="w-4 h-4 text-primary" />
@@ -295,7 +295,7 @@ const Services = () => {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 + i * 0.1 }}
-                    className="rounded-xl bg-card/60 border border-border p-5 relative overflow-hidden group hover:border-primary/40 transition-colors"
+                    className="glass-premium spec-sweep luxe-hover rounded-xl p-5 relative overflow-hidden group hover:border-primary/40 transition-colors"
                   >
                     <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="flex items-center gap-2 mb-3">
@@ -370,7 +370,7 @@ const Services = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="flex items-start gap-3 rounded-xl bg-card/40 border border-border p-4"
+                className="flex items-start gap-3 glass-premium spec-sweep luxe-hover rounded-xl p-4"
               >
                 <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
@@ -383,7 +383,7 @@ const Services = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35 }}
-                className="flex items-start gap-3 rounded-xl bg-card/40 border border-border p-4"
+                className="flex items-start gap-3 glass-premium spec-sweep luxe-hover rounded-xl p-4"
               >
                 <DollarSign className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
@@ -397,7 +397,7 @@ const Services = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="flex items-start gap-3 rounded-xl bg-card/40 border border-border p-4"
+                className="flex items-start gap-3 glass-premium spec-sweep luxe-hover rounded-xl p-4"
               >
                 <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
