@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+/* Fonts loaded via @fontsource in src/main.tsx (Cormorant Garamond + Manrope) */
 
 @tailwind base;
 @tailwind components;
@@ -44,8 +44,13 @@
     --glow-primary: 0 0 40px hsl(217  91%  60% / 0.2), 0 0 80px hsl(217  91%  60% / 0.1);
     --glow-intense: 0 0 60px hsl(217  91%  60% / 0.35), 0 0 120px hsl(217  91%  60% / 0.15);
     
-    --font-heading: 'Sora', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Cormorant Garamond', 'Times New Roman', serif;
+    --font-body: 'Manrope', 'Inter', sans-serif;
+    --font-display: 'Cormorant Garamond', serif;
+
+    /* Dark Luxury accent — soft champagne gold */
+    --gold: 42 55% 62%;
+    --gold-soft: 42 40% 75%;
 
     --sidebar-background: 222 40% 9%;
     --sidebar-foreground: 220 10% 95%;
