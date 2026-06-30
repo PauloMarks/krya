@@ -179,12 +179,12 @@ const Services = () => {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-4"
               >
                 <Zap className="w-3.5 h-3.5 text-primary" />
-                <span className="text-primary text-xs font-semibold uppercase tracking-wider">Proposta de Valor</span>
+                <span className="type-label text-primary">Proposta de Valor</span>
               </motion.div>
-              <h3 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-foreground max-w-2xl mx-auto mb-3">
+              <h3 className="type-h2 text-foreground max-w-2xl mx-auto mb-3">
                 {currentService.tagline}
               </h3>
-              <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+              <p className="type-body-lg text-muted-foreground max-w-2xl mx-auto">
                 {currentService.benefit}
               </p>
             </div>
