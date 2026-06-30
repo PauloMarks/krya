@@ -32,7 +32,7 @@ const MiniCTA = ({
               rel="noopener noreferrer"
             >
               <motion.button
-                className="btn-rewind flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-sm sm:text-base shadow-lg shadow-primary/20 whitespace-nowrap"
+                className="btn-rewind flex items-center gap-2 px-6 py-3 rounded-xl bg-[hsl(var(--btn-green-dark))] hover:bg-[hsl(var(--btn-green-darker))] text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-black/40 whitespace-nowrap"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
               >

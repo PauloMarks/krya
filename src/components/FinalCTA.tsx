@@ -93,7 +93,7 @@ const FinalCTA = () => {
                 >
                   <RayBorder>
                     <motion.button
-                      className="btn-rewind group flex flex-col items-center gap-1 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl bg-primary text-primary-foreground font-heading font-bold text-base sm:text-lg shadow-lg shadow-primary/30 relative overflow-hidden w-full justify-center"
+                      className="btn-rewind group flex flex-col items-center gap-1 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl bg-[image:var(--gradient-btn-green)] text-white font-heading font-bold text-base sm:text-lg shadow-lg shadow-black/50 relative overflow-hidden w-full justify-center"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.97 }}
                     >
@@ -103,7 +103,7 @@ const FinalCTA = () => {
                         <span className="btn-rewind-text" data-text="Sim, quero meu projeto agora">Sim, quero meu projeto agora</span>
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </span>
-                      <span className="text-xs font-normal text-primary-foreground/70">Resposta em até 2 horas · Orçamento gratuito</span>
+                      <span className="text-xs font-normal text-white/70">Resposta em até 2 horas · Orçamento gratuito</span>
                     </motion.button>
                   </RayBorder>
                 </a>
