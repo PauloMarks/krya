@@ -453,15 +453,13 @@ function PricingCard({
   return (
     <motion.div
       whileHover={{ y: -4 }}
-      className={`glass-premium spec-sweep luxe-hover relative rounded-2xl p-6 sm:p-8 h-full flex flex-col ${
-        plan.popular
-          ? "shadow-lg shadow-primary/10"
-          : ""
+      className={`glass-premium luxe-hover relative rounded-2xl p-6 sm:p-8 h-full flex flex-col ${
+        plan.popular ? "shadow-lg shadow-primary/10" : ""
       }`}
     >
       {plan.popular && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-          <span className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider">
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
+          <span className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-primary text-primary-foreground type-label">
             <Crown className="w-3 h-3" />
             Recomendado
           </span>
@@ -469,20 +467,20 @@ function PricingCard({
       )}
 
       <div className="mb-6">
-        <h3 className="font-heading text-lg font-bold text-foreground uppercase tracking-wide">
+        <h3 className="type-h4 text-foreground uppercase tracking-wide">
           {plan.name}
         </h3>
-        <p className="font-heading text-3xl sm:text-4xl font-bold text-primary mt-2">
+        <p className="type-display text-primary mt-2">
           {plan.price}
         </p>
-        <p className="text-muted-foreground text-xs mt-1">pagamento único</p>
+        <p className="type-caption text-muted-foreground mt-1">pagamento único</p>
       </div>
 
       <div className="space-y-3 flex-1 mb-8">
         {plan.features.map((feature, i) => (
           <div key={i} className="flex items-start gap-3">
             <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-            <span className="text-muted-foreground text-sm">{feature}</span>
+            <span className="type-body text-muted-foreground">{feature}</span>
           </div>
         ))}
       </div>
@@ -492,7 +490,7 @@ function PricingCard({
           href={whatsappLink(serviceName, plan.name)}
           target="_blank"
           rel="noopener noreferrer"
-          className={`relative z-10 group flex items-center justify-center gap-2 w-full text-center py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
+          className={`relative z-10 group flex items-center justify-center gap-2 w-full text-center py-4 rounded-xl type-label transition-all ${
             plan.popular
               ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
               : "bg-card border-0 text-primary hover:bg-primary/10"
