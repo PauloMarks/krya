@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, X, ExternalLink, Filter, Sparkles } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import StarfieldBackground from "@/components/StarfieldBackground";
+import AuroraBackground from "@/components/AuroraBackground";
 import RayBorder from "@/components/ui/ray-border";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
@@ -160,6 +161,7 @@ const Portfolio = () => {
       />
 
       {/* Global starfield */}
+      <AuroraBackground />
       <StarfieldBackground />
       <LanguageSwitcher />
 
