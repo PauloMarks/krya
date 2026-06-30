@@ -191,7 +191,7 @@ const Services = () => {
 
             {/* Pricing cards */}
             {/* Mobile carousel */}
-            <div className="sm:hidden relative mb-8">
+            <div className="sm:hidden relative mb-8 pt-6">
               <motion.div
                 key={currentPlanIndex}
                 initial={{ opacity: 0, x: 50 }}
