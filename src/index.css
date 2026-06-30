@@ -858,3 +858,73 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .neu-btn { transition: none; }
 }
+
+/* =============================
+   Neumorphism — Mobile tuning
+   Smaller offsets so relief stays soft on tight viewports
+   ============================= */
+@media (max-width: 768px) {
+  :root { --neu-radius: 12px; }
+
+  .neu {
+    box-shadow:
+      5px 5px 12px hsl(var(--neu-dark) / 0.7),
+      -4px -4px 10px hsl(var(--neu-light) / 0.4);
+  }
+  .neu-inset {
+    box-shadow:
+      inset 4px 4px 9px hsl(var(--neu-dark) / 0.75),
+      inset -3px -3px 7px hsl(var(--neu-light) / 0.4);
+  }
+  .neu-btn {
+    box-shadow:
+      4px 4px 10px hsl(var(--neu-dark) / 0.75),
+      -3px -3px 8px hsl(var(--neu-light) / 0.35),
+      inset 0 1px 0 hsl(var(--neu-light) / 0.55);
+  }
+  .neu-btn:hover {
+    box-shadow:
+      5px 5px 12px hsl(var(--neu-dark) / 0.8),
+      -3px -3px 9px hsl(var(--neu-light) / 0.4),
+      inset 0 1px 0 hsl(var(--neu-light) / 0.65),
+      0 0 16px hsl(var(--primary) / 0.3);
+  }
+  .neu-btn:active {
+    box-shadow:
+      inset 4px 4px 9px hsl(var(--neu-dark) / 0.85),
+      inset -2px -2px 6px hsl(var(--neu-light) / 0.35);
+  }
+
+  .bg-card,
+  [class*="bg-card/"],
+  .card-holographic {
+    box-shadow:
+      5px 5px 14px hsl(var(--neu-dark) / 0.55),
+      -3px -3px 10px hsl(var(--neu-light) / 0.25),
+      inset 0 1px 0 hsl(var(--neu-light) / 0.35);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    box-shadow:
+      inset 3px 3px 7px hsl(var(--neu-dark) / 0.7),
+      inset -2px -2px 5px hsl(var(--neu-light) / 0.3) !important;
+  }
+}
+
+/* Mobile bottom nav: elevated soft-UI bar + pressed-in active pill */
+.neu-bottom-nav {
+  background: hsl(var(--neu-bg)) !important;
+  border-top: 1px solid hsl(var(--neu-light) / 0.4) !important;
+  box-shadow:
+    0 -6px 18px hsl(var(--neu-dark) / 0.8),
+    inset 0 1px 0 hsl(var(--neu-light) / 0.5) !important;
+}
+.neu-nav-item-active {
+  background: hsl(var(--neu-bg));
+  border-radius: 14px;
+  box-shadow:
+    inset 3px 3px 7px hsl(var(--neu-dark) / 0.75),
+    inset -2px -2px 5px hsl(var(--neu-light) / 0.4);
+}
