@@ -19,6 +19,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import StarfieldBackground from "@/components/StarfieldBackground";
+import AuroraBackground from "@/components/AuroraBackground";
 import SectionDivider from "@/components/SectionDivider";
 import MiniCTA from "@/components/MiniCTA";
 
@@ -28,6 +29,7 @@ const Index = () => {
       <a href="#hero" className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md">
         Pular para o conteúdo principal
       </a>
+      <AuroraBackground />
       <StarfieldBackground />
 
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
