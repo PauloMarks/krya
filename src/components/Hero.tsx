@@ -15,17 +15,64 @@ const Hero = () => {
     { value: "24h", label: "Resposta rápida" },
   ];
 
+  // Ambient floating motes — intensity 4/5 (subtle but present)
+  const motes = Array.from({ length: 18 });
+
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
       <MatrixBackground />
 
-      {/* Radial glow center - CSS only, no JS animation */}
-      <div className="absolute inset-0 overflow-hidden">
+      {/* Radial glow center */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px]" />
       </div>
 
+      {/* Ambient motes — premium floating particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+        {motes.map((_, i) => {
+          const left = (i * 53) % 100;
+          const top = (i * 37) % 100;
+          const size = 1 + (i % 3);
+          const dur = 14 + (i % 7) * 2;
+          const delay = (i % 5) * 0.8;
+          const gold = i % 4 === 0;
+          return (
+            <motion.span
+              key={i}
+              className="absolute rounded-full"
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                width: size,
+                height: size,
+                background: gold ? "hsl(42 70% 70% / 0.55)" : "hsl(152 76% 60% / 0.45)",
+                boxShadow: gold
+                  ? "0 0 8px hsl(42 70% 70% / 0.6)"
+                  : "0 0 8px hsl(152 76% 60% / 0.5)",
+              }}
+              animate={{
+                y: [0, -40, 0],
+                x: [0, (i % 2 === 0 ? 12 : -12), 0],
+                opacity: [0, 0.9, 0],
+              }}
+              transition={{ duration: dur, delay, repeat: Infinity, ease: "easeInOut" }}
+            />
+          );
+        })}
+      </div>
+
+      {/* Film grain overlay — cinematic ambient texture */}
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none opacity-[0.05] mix-blend-overlay"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>\")",
+        }}
+      />
+
       {/* Grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(hsl(152_76%_50%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(152_76%_50%/0.02)_1px,transparent_1px)] bg-[size:64px_64px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(hsl(152_76%_50%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(152_76%_50%/0.02)_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
       <div className="relative z-10 section-container text-center py-12 sm:py-20 overflow-hidden">
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
