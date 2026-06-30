@@ -191,7 +191,7 @@ const Services = () => {
 
             {/* Pricing cards */}
             {/* Mobile carousel */}
-            <div className="sm:hidden relative mb-8 pt-6">
+            <div className="sm:hidden relative mb-8">
               <motion.div
                 key={currentPlanIndex}
                 initial={{ opacity: 0, x: 50 }}
@@ -241,7 +241,7 @@ const Services = () => {
             </div>
 
             {/* Desktop grid */}
-            <div className="hidden sm:grid sm:grid-cols-2 gap-6 mb-8 pt-6">
+            <div className="hidden sm:grid sm:grid-cols-2 gap-6 mb-8">
               {plans.map((plan) => (
                 <PricingCard
                   key={plan.name}
@@ -453,14 +453,14 @@ function PricingCard({
   return (
     <motion.div
       whileHover={{ y: -4 }}
-      className={`glass-premium luxe-hover relative rounded-2xl p-6 sm:p-8 h-full flex flex-col ${
+      className={`glass-premium luxe-hover relative rounded-2xl px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 h-full flex flex-col ${
         plan.popular ? "shadow-lg shadow-primary/10" : ""
       }`}
     >
       {plan.popular && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20">
-          <span className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-primary text-primary-foreground type-label">
-            <Crown className="w-3 h-3" />
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-2rem)] flex justify-center pointer-events-none">
+          <span className="inline-flex min-h-8 max-w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-center text-[10px] sm:text-[11px] leading-none font-semibold uppercase tracking-[0.14em] text-primary-foreground shadow-lg shadow-primary/25">
+            <Crown className="w-3 h-3 shrink-0" />
             Recomendado
           </span>
         </div>

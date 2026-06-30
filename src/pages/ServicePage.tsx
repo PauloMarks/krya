@@ -307,16 +307,16 @@ const ServicePage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   whileHover={{ y: -4 }}
-                  className={`relative rounded-2xl p-6 sm:p-8 border transition-all flex flex-col ${
+                  className={`relative rounded-2xl border px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 transition-all flex flex-col ${
                     plan.popular
                       ? "bg-card/80 border-primary/50 shadow-lg shadow-primary/10"
                       : "bg-card/40 border-border"
                   }`}
                 >
                   {plan.popular && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <span className="inline-flex items-center gap-1 px-4 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold uppercase tracking-wider">
-                        <Crown className="w-3 h-3" />
+                    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-2rem)] flex justify-center pointer-events-none">
+                      <span className="inline-flex min-h-8 max-w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-center text-[10px] sm:text-[11px] leading-none font-semibold uppercase tracking-[0.14em] text-primary-foreground shadow-lg shadow-primary/25">
+                        <Crown className="w-3 h-3 shrink-0" />
                         Recomendado
                       </span>
                     </div>

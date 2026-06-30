@@ -64,7 +64,7 @@ const WhatYouGet = () => {
           {packages.map((pkg, index) => (
             <StaggerItem key={index} variant={index === 1 ? "zoomBlur" : "flipUp"}>
               <motion.div
-                className={`relative p-8 rounded-3xl border h-full card-holographic ${
+                className={`relative px-8 pb-8 pt-14 rounded-3xl border h-full card-holographic ${
                   pkg.featured
                     ? "bg-gradient-card border-primary/40 glow-border-intense"
                     : "bg-card border-border hover:border-primary/20 transition-all"
@@ -73,7 +73,7 @@ const WhatYouGet = () => {
               >
                 {pkg.featured && (
                   <motion.div 
-                    className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-primary text-primary-foreground text-sm font-semibold"
+                    className="absolute top-4 left-1/2 z-20 flex min-h-8 max-w-[calc(100%-2rem)] -translate-x-1/2 items-center justify-center whitespace-nowrap rounded-full bg-primary px-4 py-2 text-center text-xs font-semibold leading-none text-primary-foreground shadow-lg shadow-primary/25"
                     animate={{ 
                       boxShadow: [
                         "0 0 10px hsl(152  76%  50% / 0.3)",
