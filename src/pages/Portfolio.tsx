@@ -133,6 +133,7 @@ const segments: BusinessSegment[] = [
   { id: "salao-clique", name: "Salão Clique", emoji: "💇", image: salaoClique, solutions: ["Site institucional", "Agendamento online", "Catálogo de serviços", "Branding premium", "Integração WhatsApp"], externalLink: "https://multi-media-narrate.lovable.app/", category: "servicos" },
   { id: "jn-manutencao", name: "JN Manutenções Residenciais", emoji: "🔧", image: jnManutencao, solutions: ["Landing page", "Orçamento online", "Chatbot WhatsApp", "Galeria de serviços", "Agendamento"], externalLink: "https://jn-manutencaos.lovable.app/", category: "construcao" },
   { id: "ricardo-reforma", name: "Ricardo Reformando", emoji: "🏗️", image: ricardoReforma, solutions: ["Landing page", "Portfólio de obras", "Chatbot WhatsApp", "Orçamento online", "Antes e depois"], externalLink: "https://ricardo-reformando-magico.lovable.app/", category: "construcao" },
+  { id: "imobilisria", name: "Imobilisria - Portal Premium", emoji: "🏠", image: imobilisria, solutions: ["Portal de imóveis", "CRM imobiliário", "Chatbot WhatsApp", "Tour virtual", "Gestão de leads"], externalLink: "https://imobilisria.lovable.app/", category: "imoveis" },
 ];
 
 const Portfolio = () => {
