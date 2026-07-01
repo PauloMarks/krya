@@ -59,6 +59,7 @@ import ricardoReforma from "@/assets/portfolio/ricardo-reforma.jpg";
 import cidaclubChurrasqueira from "@/assets/portfolio/cidaclub-churrasqueira.jpg";
 import verdurao from "@/assets/portfolio/verdurao.jpg";
 import salaoClique from "@/assets/portfolio/salao-clique.jpg";
+import imobilisria from "@/assets/portfolio/imobilisria.jpg";
 import kryaLogo from "@/assets/krya-logo.png";
 
 interface BusinessSegment {
