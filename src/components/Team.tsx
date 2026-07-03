@@ -12,7 +12,9 @@ const team = [
     name: "Paulo Marks",
     role: "Desenvolvedor",
     description:
-      "Arquiteta sistemas web rápidos e escaláveis. Especialista em React, TypeScript e integrações que entregam produtos sólidos e prontos para crescer.",
+      "Arquiteta sistemas web rápidos, escaláveis e prontos para crescer. Especialista em React, TypeScript, Next.js e Tailwind CSS, com PWA habilitado via vite-plugin-pwa e dados persistidos no Supabase.",
+    stack: ["TypeScript", "React", "Next.js", "Tailwind", "Supabase", "PWA"],
+    featured: true,
     photo: pauloPhoto,
   },
   {
