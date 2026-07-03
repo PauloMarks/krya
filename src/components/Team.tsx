@@ -12,7 +12,9 @@ const team = [
     name: "Paulo Marks",
     role: "Desenvolvedor",
     description:
-      "Arquiteta sistemas web rápidos e escaláveis. Especialista em React, TypeScript e integrações que entregam produtos sólidos e prontos para crescer.",
+      "Arquiteta sistemas web rápidos, escaláveis e prontos para crescer. Especialista em React, TypeScript, Next.js e Tailwind CSS, com PWA habilitado via vite-plugin-pwa e dados persistidos no Supabase.",
+    stack: ["TypeScript", "React", "Next.js", "Tailwind", "Supabase", "PWA"],
+    featured: true,
     photo: pauloPhoto,
   },
   {
@@ -71,7 +73,13 @@ const Team = () => {
           {team.map((member) => (
             <StaggerItem key={member.name} variant="slideUp">
               <TiltCard className="h-full">
-                <SpotlightCard className="glass-premium spec-sweep luxe-hover h-full rounded-2xl group flex flex-col">
+                <SpotlightCard
+                  className={`glass-premium spec-sweep luxe-hover h-full rounded-2xl group flex flex-col ${
+                    member.featured
+                      ? "ring-1 ring-primary/40 shadow-[0_0_40px_hsl(var(--primary)/0.12)]"
+                      : ""
+                  }`}
+                >
                   {/* Photo */}
                   <div className="relative aspect-[3/4] overflow-hidden rounded-t-2xl bg-gradient-to-b from-primary/10 to-background">
                     <img
@@ -104,6 +112,19 @@ const Team = () => {
                     <p className="text-sm text-muted-foreground leading-relaxed flex-1">
                       {member.description}
                     </p>
+
+                    {member.stack && member.stack.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {member.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="inline-flex items-center px-2 py-1 rounded-md text-[10px] font-mono uppercase tracking-wider bg-primary/10 text-primary border border-primary/20"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
                     <div className="mt-5 pt-4 border-t border-primary/10 flex items-center justify-between">
                       <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground/60">
