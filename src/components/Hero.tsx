@@ -125,7 +125,7 @@ const Hero = () => {
           transition={{ duration: 0.2, delay: 0.1 }}
         >
           <Zap className="w-4 h-4 text-primary" />
-          <span className="type-label text-muted-foreground">Transformamos Ideias em Sistemas</span>
+          <span className="type-label text-muted-foreground">Sistemas sob medida com IA</span>
         </motion.div>
 
         {/* Main headline — editorial scale */}
