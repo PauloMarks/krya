@@ -199,7 +199,7 @@ const Hero = () => {
           transition={{ duration: 0.2, delay: 0.35 }}
         >
           <span>Especialistas em </span>
-          {["SaaS", "sites", "landing pages", "apps", "marketplaces", "dashboards"].map((word, i, arr) => {
+          {["SaaS", "sites", "landing pages", "apps", "marketplaces", "dashboards", "sistemas web", "análise de sistemas", "vídeo", "locução", "chatbot"].map((word, i, arr) => {
             const isOrange = i % 2 === 0;
             return (
               <motion.span
@@ -219,7 +219,7 @@ const Hero = () => {
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ delay: 0.7, duration: 0.3 }}
           >
-            — vídeo, locução e chatbot como serviços complementares. Qualidade de empresa grande, mesmo começando pequeno.
+            — qualidade de empresa grande, mesmo começando pequeno.
           </motion.span>
         </motion.div>
 
