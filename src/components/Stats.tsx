@@ -32,13 +32,14 @@ const statsData = [
   { value: 5000, suffix: "+", label: "Xícaras de café", sublabel: "e contando..." },
 ];
 
-function GaugeRing({ progress, size = 90, strokeWidth = 4 }: { progress: number; size?: number; strokeWidth?: number }) {
+function GaugeRing({ progress, strokeWidth = 3 }: { progress: number; strokeWidth?: number }) {
+  const size = 100;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - progress);
 
   return (
-    <svg width={size} height={size} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90">
+    <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox={`0 0 ${size} ${size}`}>
       <circle
         cx={size / 2} cy={size / 2} r={radius}
         fill="none"
