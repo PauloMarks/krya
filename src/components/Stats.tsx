@@ -96,7 +96,7 @@ function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number })
       transition={{ delay: index * 0.15, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="relative flex items-center justify-center w-[88px] h-[88px] sm:w-[100px] sm:h-[100px] mb-4">
-        <GaugeRing progress={progress} size={100} strokeWidth={3} />
+        <GaugeRing progress={progress} strokeWidth={3} />
         <div className="font-heading font-bold text-2xl sm:text-3xl text-primary relative z-10 flex items-center justify-center leading-none">
           <span className="text-muted-foreground text-base sm:text-lg leading-none">+</span>
           <span className="leading-none">{count.toLocaleString("pt-BR")}</span>
