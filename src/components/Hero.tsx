@@ -111,7 +111,7 @@ const Hero = () => {
             ))}
             <img 
               src={kryaLogo} 
-              alt="KRYA - Soluções de publicidade com IA" 
+              alt="KRYA - Sistemas sob medida com IA" 
               className="h-28 sm:h-44 md:h-56 lg:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(152_76%_50%/0.25)]"
             />
           </div>
@@ -125,7 +125,7 @@ const Hero = () => {
           transition={{ duration: 0.2, delay: 0.1 }}
         >
           <Zap className="w-4 h-4 text-primary" />
-          <span className="type-label text-muted-foreground">Transformamos Ideias em Sistemas</span>
+          <span className="type-label text-muted-foreground">Sistemas sob medida com IA</span>
         </motion.div>
 
         {/* Main headline — editorial scale */}
@@ -198,8 +198,8 @@ const Hero = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.2, delay: 0.35 }}
         >
-          <span>Você agora tem uma agência que entrega </span>
-          {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards", "análise de sistemas"].map((word, i) => {
+          <span>Especialistas em </span>
+          {["SaaS", "sites", "landing pages", "apps", "marketplaces", "dashboards"].map((word, i, arr) => {
             const isOrange = i % 2 === 0;
             return (
               <motion.span
@@ -207,21 +207,10 @@ const Hero = () => {
                 className={`${isOrange ? "text-orange-400" : "text-primary"} font-semibold inline-block relative`}
                 initial={{ opacity: 0, scale: 0.5, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ 
-                  delay: 0.4 + i * 0.03, 
-                  duration: 0.2, 
-                  type: "spring", 
-                  stiffness: 200 
-                }}
-                whileHover={{ 
-                  scale: 1.15, 
-                  textShadow: isOrange
-                    ? "0 0 20px rgba(249, 115, 22, 0.8)"
-                    : "0 0 20px hsl(152  76%  50% / 0.8)",
-                  transition: { duration: 0.2 }
-                }}
+                transition={{ delay: 0.4 + i * 0.03, duration: 0.2, type: "spring", stiffness: 200 }}
+                whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
               >
-                {word}{i < 9 ? <span className="text-muted-foreground font-normal">, </span> : " "}
+                {word}{i < arr.length - 1 ? <span className="text-muted-foreground font-normal">, </span> : " "}
               </motion.span>
             );
           })}
@@ -230,8 +219,24 @@ const Hero = () => {
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ delay: 0.7, duration: 0.3 }}
           >
-            com qualidade de empresa grande — mesmo que você esteja começando pequeno.
+            — vídeo, locução e chatbot como serviços complementares. Qualidade de empresa grande, mesmo começando pequeno.
           </motion.span>
+        </motion.div>
+
+        {/* Urgência genuína — vagas do mês */}
+        <motion.div
+          className="flex justify-center mb-4"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.3 }}
+        >
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-xs sm:text-sm font-medium text-foreground/90">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+            </span>
+            Poucas vagas abertas este mês · resposta em até 2h
+          </span>
         </motion.div>
 
         {/* CTA Buttons */}
@@ -253,12 +258,12 @@ const Hero = () => {
               </RayBorder>
             </a>
           </MagneticButton>
-          <a href="#servicos" data-cta="secondary" aria-label="Ver nossos serviços">
+          <a href="/portfolio" data-cta="secondary" aria-label="Ver cases entregues no portfolio">
             <RayBorder>
               <Button variant="heroOutline" size="xl" className="w-full">
                 <span className="flex flex-col items-center leading-tight">
-                  <span className="uppercase font-black">Ver nossos</span>
-                  <span className="text-sm font-medium">serviços</span>
+                  <span className="uppercase font-black">Ver cases</span>
+                  <span className="text-sm font-medium">entregues</span>
                 </span>
               </Button>
             </RayBorder>
@@ -278,20 +283,32 @@ const Hero = () => {
         </motion.p>
 
 
-        {/* Portfolio Button */}
-        <motion.div 
-          className="mt-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.3 }}
+        {/* Prova social compacta — avatares + rating + credibilidade */}
+        <motion.div
+          className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.4 }}
         >
-          <a href="/portfolio">
-            <RayBorder rounded="rounded-xl">
-              <Button variant="outline" size="lg" className="w-full">
-                <span className="uppercase font-bold">Ver Portfolio</span>
-              </Button>
-            </RayBorder>
-          </a>
+          <div className="flex -space-x-2">
+            {["a","b","c","d","e"].map((k, i) => (
+              <span
+                key={k}
+                className="inline-block w-8 h-8 rounded-full border-2 border-background bg-gradient-to-br from-primary/40 to-orange-400/40 ring-1 ring-primary/30"
+                style={{ zIndex: 10 - i }}
+                aria-hidden
+              />
+            ))}
+          </div>
+          <div className="flex flex-col items-center sm:items-start">
+            <div className="flex items-center gap-1 text-orange-400 text-sm" aria-label="Avaliação 5 de 5 estrelas">
+              {"★★★★★"}
+              <span className="text-muted-foreground ml-2 text-xs">5.0 · 50+ clientes</span>
+            </div>
+            <span className="type-label text-muted-foreground/80 text-xs mt-0.5">
+              100+ sistemas entregues · sem atraso
+            </span>
+          </div>
         </motion.div>
 
         {/* Trust indicators with counter animation */}
