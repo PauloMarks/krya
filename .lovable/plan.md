@@ -1,38 +1,70 @@
-# Oscilação de cor primária no scroll (vermelho ↔ azul)
+# Ajustes no site com base na análise UXScan (score 79/100)
 
-## Objetivo
-Conforme o usuário rola a página, a cor primária do site (usada em títulos, botões, glows, pílulas, bordas, etc.) transita suavemente entre um **vermelho bonito** e um **azul bonito**, criando um efeito cinético e vivo ao longo da landing.
+## Diagnóstico do relatório
 
-## Como vai funcionar
+**Notas:** Design 82 · Copy 82 · **Persuasão 71** (ponto fraco).
 
-- A cor primária deixa de ser fixa e passa a ser controlada por uma variável CSS (`--primary`) atualizada em tempo real via JavaScript.
-- Um componente global (`ScrollColorShift`) escuta o scroll da página e, com base na posição relativa (0% no topo → 100% no fim), interpola o HSL entre dois polos:
-  - **Azul bonito**: `hsl(215 85% 62%)` (topo)
-  - **Vermelho bonito**: `hsl(0 80% 60%)` (fim)
-- A transição é contínua e senoidal (oscila): o hue vai do azul → roxo → vermelho → roxo → azul conforme desce, para não ficar só um gradiente linear chato.
-- Como todos os componentes (Hero, Services, botões, glows, pílulas, MatrixBackground) já usam `hsl(var(--primary))` via design tokens, **todos reagem automaticamente** sem precisar editar cada arquivo.
-- Também atualizo os tokens derivados que dependem da primária: `--accent`, `--ring`, `--glow-primary`, `--glow-intense`, `--sidebar-primary`.
+**O que já funciona (manter):**
+- Proposta de valor clara com prazo específico ("sistema em 30 dias")
+- Design escuro premium + dourado
+- Foco central na conversão
 
-## Detalhes técnicos
+**Problemas priorizados pelo UXScan:**
 
-**Arquivos a criar:**
-- `src/components/ScrollColorShift.tsx` — hook + componente sem UI que:
-  - Faz `requestAnimationFrame` throttling no scroll
-  - Calcula `progress = scrollY / (scrollHeight - innerHeight)`
-  - Aplica oscilação suave: `hue = lerp(215, 360, easedProgress)` (215° azul → 360°/0° vermelho passando por magenta)
-  - Escreve em `document.documentElement.style.setProperty('--primary', ...)` e nos tokens derivados
-  - Respeita `prefers-reduced-motion` (mantém cor estática do CSS)
-  - Só ativo na home (`/`) — páginas internas (Portfolio, ServicePage) mantêm cor fixa
+| # | Prioridade | Problema | Categoria |
+|---|---|---|---|
+| 1 | Crítico | Ausência de prova social no hero (logos, depoimentos, números) | Psychology |
+| 2 | Alto | Conflito de identidade: logo diz "Soluções de publicidade" mas headline vende "sistemas" | Branding |
+| 3 | Alto | Falta de prova de autoridade (nº de projetos, anos, cases citados) | Copy |
+| 4 | Alto | Dualidade de oferta (dev + vídeo/locução) dilui foco de especialista | Copy/positioning |
+| 5 | Médio | Sem urgência/escassez genuína (vagas por mês, prazo real) | Psychology |
+| 6 | Médio | Lista de 10 serviços logo no hero dilui a mensagem principal | Copy |
+| 7 | Médio | Bottom-nav no desktop quebra convenção de navegação | UX |
 
-**Arquivos a editar:**
-- `src/pages/Index.tsx` — montar `<ScrollColorShift />` uma vez
-- `src/index.css` — nenhuma mudança de token necessária; os valores atuais servem de fallback quando JS não roda
+---
 
-**O que NÃO muda:**
-- Nenhum componente visual precisa ser editado individualmente
-- Verde/dourado dos acentos secundários (orange-400, gold) ficam como estão
-- Fundo preto absoluto permanece intacto
-- Nenhuma alteração de layout, tipografia ou animações existentes
+## Correções a aplicar
 
-## Resultado visual
-Ao abrir o site → tudo em azul luminoso. Rolando para PainPoints/Story → tons violeta/magenta. Chegando em FAQ/FinalCTA → vermelho quente. Subindo de volta, oscila no sentido inverso de forma fluida.
+### 1. Prova social no hero (crítico)
+Adicionar, logo abaixo do bloco de estatísticas (100+ projetos / 50+ clientes), uma faixa com:
+- 3–5 avatares reais de clientes + estrelas ⭐⭐⭐⭐⭐ + linha "Mais de 50 empresas já confiam"
+- 1 depoimento curto rotativo (2 linhas) com nome + cargo/empresa
+- Chip "Últimos 3 sistemas entregues" com nomes/links pros cases do Portfolio
+Reuso do componente `SpotlightCard`/`Testimonials` já existente, apenas puxando um resumo pra dentro do Hero.
+
+### 2. Resolver conflito de identidade do logo/subheadline
+Trocar o eyebrow atual `"Transformamos Ideias em Sistemas"` de acordo com o posicionamento primário. Como o headline vende sistemas, o subtítulo do logo (`alt` e microcopy) passa a ser **"Sistemas sob medida com IA"** em vez de "Soluções de publicidade com IA". Vídeo/locução vira serviço secundário, não parte da identidade.
+
+### 3. Prova de autoridade no headline
+Adicionar linha discreta de credenciais logo abaixo do hero, no formato spec-sheet mono:
+`"6 anos entregando · 100+ sistemas em produção · NPS 4.9/5"` (números reais que você confirma).
+
+### 4. Reordenar a lista de serviços do parágrafo do hero
+Hoje lista 10 itens misturando SaaS, vídeo e locução. Reduzir para **6 focados em software** (SaaS, sites, landing pages, apps, marketplace, dashboards). Vídeo/locução/chatbot ficam pra seção Services mais abaixo, com um selo "Extras" — sinaliza especialização sem esconder capacidade.
+
+### 5. Urgência real (não fake)
+Adicionar chip acima do CTA principal:
+`"🟢 3 vagas abertas para julho · resposta em até 2h"`
+Componente novo `HeroSlotsPill` que lê um número fixo (você atualiza manualmente) — nada de countdown falso.
+
+### 6. Bottom-nav só no mobile
+Ajustar `BottomNav` para renderizar apenas em telas < md (`hidden md:hidden`). No desktop volta a navegação por âncoras no topo (já existe via `NavLink`), respeitando convenção.
+
+### 7. Mini-ajuste de copy
+Trocar CTA secundário `"Ver nossos serviços"` por `"Ver 3 cases entregues"` (leva a `/portfolio`) — foco em prova em vez de catálogo.
+
+---
+
+## Arquivos que serão editados
+
+- `src/components/Hero.tsx` — eyebrow, lista de serviços encurtada, prova social inline, chip de vagas, CTA secundário
+- `src/components/BottomNav.tsx` — esconder em desktop
+- `src/assets/krya-logo.png` **não muda**; apenas o `alt` e microcopy ao redor
+- (novo) `src/components/HeroSocialProof.tsx` — faixa compacta de prova social pro hero
+- (novo) `src/components/HeroSlotsPill.tsx` — chip de vagas do mês
+
+## O que NÃO muda
+- Oscilação de cor no scroll (implementada no turno anterior)
+- Fundo preto absoluto
+- Tipografia, animações e layout geral do site
+- Portfolio, Services, Team, FAQ (fora do escopo desta rodada)
