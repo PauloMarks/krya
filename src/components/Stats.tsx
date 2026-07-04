@@ -94,10 +94,10 @@ function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number })
       viewport={{ once: true }}
       transition={{ delay: index * 0.15, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="relative inline-block">
+      <div className="relative inline-flex items-center justify-center w-[100px] h-[100px] mb-4">
         <GaugeRing progress={progress} size={100} strokeWidth={3} />
-        <div className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl text-primary py-5">
-          <span className="text-muted-foreground text-xl sm:text-2xl mr-1">+</span>
+        <div className="font-heading font-bold text-2xl sm:text-3xl text-primary relative z-10">
+          <span className="text-muted-foreground text-lg mr-0.5">+</span>
           {count.toLocaleString("pt-BR")}
         </div>
       </div>
