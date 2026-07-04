@@ -76,34 +76,32 @@ const Hero = () => {
       <div className="relative z-10 section-container text-center py-12 sm:py-20 overflow-hidden">
         {/* KRYA Logo with enhanced floating effect */}
         <motion.div 
-          className="mb-4 sm:mb-8"
+          className="mb-6 sm:mb-8"
           initial={{ opacity: 0, y: -20, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <div className="relative inline-block">
+          <div className="relative inline-flex items-center justify-center p-3 sm:p-4 md:p-5">
             {/* Pulse ring effect */}
             <motion.div
-              className="absolute inset-0 rounded-full border border-primary/30"
-              style={{ margin: "-2rem" }}
-              animate={{ scale: [1, 1.4, 1.4], opacity: [0.6, 0, 0] }}
+              className="absolute -inset-2 sm:-inset-3 md:-inset-4 rounded-full border border-primary/30"
+              animate={{ scale: [1, 1.3, 1.3], opacity: [0.6, 0, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeOut" }}
             />
             <motion.div
-              className="absolute inset-0 rounded-full border border-primary/20"
-              style={{ margin: "-2rem" }}
-              animate={{ scale: [1, 1.6, 1.6], opacity: [0.4, 0, 0] }}
+              className="absolute -inset-2 sm:-inset-3 md:-inset-4 rounded-full border border-primary/20"
+              animate={{ scale: [1, 1.5, 1.5], opacity: [0.4, 0, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeOut", delay: 1 }}
             />
-            <div className="absolute -inset-8 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl" />
+            <div className="absolute inset-0 sm:-inset-2 md:-inset-3 rounded-full bg-gradient-to-r from-primary/10 via-primary/5 to-primary/10 blur-2xl" />
             {/* Orbital particles */}
             {[0, 60, 120, 180, 240, 300].map((deg, i) => (
               <motion.div
                 key={deg}
-                className={`absolute w-1.5 h-1.5 rounded-full ${i % 2 === 0 ? "bg-primary/60" : "bg-orange-400/60"}`}
+                className={`absolute w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full ${i % 2 === 0 ? "bg-primary/60" : "bg-orange-400/60"}`}
                 style={{
                   top: "50%", left: "50%",
-                  transformOrigin: `0 ${80 + i * 5}px`,
+                  transformOrigin: `0 ${44 + i * 3}px`,
                 }}
                 animate={{ rotate: [deg, deg + 360] }}
                 transition={{ duration: 12 + i * 2, repeat: Infinity, ease: "linear" }}
@@ -112,7 +110,7 @@ const Hero = () => {
             <img 
               src={kryaLogo} 
               alt="KRYA - Sistemas sob medida com IA" 
-              className="h-28 sm:h-44 md:h-56 lg:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(152_76%_50%/0.25)]"
+              className="h-24 sm:h-36 md:h-48 lg:h-56 w-auto relative z-10 drop-shadow-[0_0_30px_hsl(152_76%_50%/0.25)]"
             />
           </div>
         </motion.div>
