@@ -258,12 +258,12 @@ const Hero = () => {
               </RayBorder>
             </a>
           </MagneticButton>
-          <a href="#servicos" data-cta="secondary" aria-label="Ver nossos serviços">
+          <a href="/portfolio" data-cta="secondary" aria-label="Ver cases entregues no portfolio">
             <RayBorder>
               <Button variant="heroOutline" size="xl" className="w-full">
                 <span className="flex flex-col items-center leading-tight">
-                  <span className="uppercase font-black">Ver nossos</span>
-                  <span className="text-sm font-medium">serviços</span>
+                  <span className="uppercase font-black">Ver cases</span>
+                  <span className="text-sm font-medium">entregues</span>
                 </span>
               </Button>
             </RayBorder>
