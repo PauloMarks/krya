@@ -198,8 +198,8 @@ const Hero = () => {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.2, delay: 0.35 }}
         >
-          <span>Você agora tem uma agência que entrega </span>
-          {["SaaS", "sites", "landing pages", "apps", "marketplace", "vídeos", "locução", "chatbot", "dashboards", "análise de sistemas"].map((word, i) => {
+          <span>Especialistas em </span>
+          {["SaaS", "sites", "landing pages", "apps", "marketplaces", "dashboards"].map((word, i, arr) => {
             const isOrange = i % 2 === 0;
             return (
               <motion.span
@@ -207,21 +207,10 @@ const Hero = () => {
                 className={`${isOrange ? "text-orange-400" : "text-primary"} font-semibold inline-block relative`}
                 initial={{ opacity: 0, scale: 0.5, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ 
-                  delay: 0.4 + i * 0.03, 
-                  duration: 0.2, 
-                  type: "spring", 
-                  stiffness: 200 
-                }}
-                whileHover={{ 
-                  scale: 1.15, 
-                  textShadow: isOrange
-                    ? "0 0 20px rgba(249, 115, 22, 0.8)"
-                    : "0 0 20px hsl(152  76%  50% / 0.8)",
-                  transition: { duration: 0.2 }
-                }}
+                transition={{ delay: 0.4 + i * 0.03, duration: 0.2, type: "spring", stiffness: 200 }}
+                whileHover={{ scale: 1.15, transition: { duration: 0.2 } }}
               >
-                {word}{i < 9 ? <span className="text-muted-foreground font-normal">, </span> : " "}
+                {word}{i < arr.length - 1 ? <span className="text-muted-foreground font-normal">, </span> : " "}
               </motion.span>
             );
           })}
@@ -230,8 +219,24 @@ const Hero = () => {
             animate={{ opacity: 1, filter: "blur(0px)" }}
             transition={{ delay: 0.7, duration: 0.3 }}
           >
-            com qualidade de empresa grande — mesmo que você esteja começando pequeno.
+            — vídeo, locução e chatbot como serviços complementares. Qualidade de empresa grande, mesmo começando pequeno.
           </motion.span>
+        </motion.div>
+
+        {/* Urgência genuína — vagas do mês */}
+        <motion.div
+          className="flex justify-center mb-4"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.3 }}
+        >
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-xs sm:text-sm font-medium text-foreground/90">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75 animate-ping" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+            </span>
+            Poucas vagas abertas este mês · resposta em até 2h
+          </span>
         </motion.div>
 
         {/* CTA Buttons */}
