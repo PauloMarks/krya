@@ -6,49 +6,48 @@
 
 @layer base {
   :root {
-    --background: 222 47% 5%;
-    --foreground: 220 10% 95%;
+    --background: 0 0% 3%;
+    --foreground: 220 15% 96%;
 
-    --card: 222 40% 9%;
-    --card-foreground: 220 10% 95%;
+    --card: 0 0% 6%;
+    --card-foreground: 220 15% 96%;
 
-    --popover: 222 40% 9%;
-    --popover-foreground: 220 10% 95%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 220 15% 96%;
 
-    --primary: 152 76% 50%;
-    --primary-foreground: 222 47% 5%;
+    --primary: 215 85% 78%;
+    --primary-foreground: 0 0% 5%;
 
-    --secondary: 222 35% 13%;
-    --secondary-foreground: 220 10% 95%;
+    --secondary: 220 15% 10%;
+    --secondary-foreground: 220 15% 96%;
 
-    --muted: 222 20% 16%;
-    --muted-foreground: 220 10% 60%;
+    --muted: 220 10% 14%;
+    --muted-foreground: 220 10% 65%;
 
-    --accent: 145 70% 42%;
-    --accent-foreground: 222 47% 5%;
+    --accent: 215 75% 68%;
+    --accent-foreground: 0 0% 5%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 220 10% 95%;
+    --destructive-foreground: 220 15% 96%;
 
-    --border: 222 25% 18%;
-    --input: 222 25% 18%;
-    --ring: 152 76% 50%;
+    --border: 220 15% 16%;
+    --input: 220 15% 16%;
+    --ring: 215 85% 78%;
 
     --radius: 0.75rem;
 
-    /* Futuristic design tokens - Green neon */
-    --gradient-primary: linear-gradient(135deg, hsl(152, 76%, 50%) 0%, hsl(145, 70%, 42%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(222, 47%, 7%, 0.85) 0%, hsl(222, 47%, 4%, 0.85) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(150, 25%, 10%) 0%, hsl(150, 25%, 6%) 100%);
-    --gradient-glow: radial-gradient(ellipse at center, hsl(152, 76%, 50%, 0.2) 0%, transparent 70%);
-    --glow-primary: 0 0 40px hsl(152  76%  50% / 0.2), 0 0 80px hsl(152  76%  50% / 0.1);
-    --glow-intense: 0 0 60px hsl(152  76%  50% / 0.35), 0 0 120px hsl(152  76%  50% / 0.15);
+    /* CriarSaaS-inspired palette — soft light-blue on pure black */
+    --gradient-primary: linear-gradient(135deg, hsl(215 90% 82%) 0%, hsl(215 75% 68%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 5% / 0.85) 0%, hsl(0 0% 2% / 0.85) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220 15% 8%) 0%, hsl(0 0% 4%) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(215 85% 78% / 0.2) 0%, transparent 70%);
+    --glow-primary: 0 0 40px hsl(215 85% 78% / 0.22), 0 0 80px hsl(215 85% 78% / 0.1);
+    --glow-intense: 0 0 60px hsl(215 85% 78% / 0.4), 0 0 120px hsl(215 85% 78% / 0.15);
 
-    /* Dark green button surface (replaces light-green button bg).
-       Foreground/text/glows still use --primary (vibrant) for contrast. */
-    --btn-green-dark: 150 70% 14%;
-    --btn-green-darker: 150 75% 9%;
-    --gradient-btn-green: linear-gradient(135deg, hsl(150 70% 18%) 0%, hsl(150 80% 10%) 100%);
+    /* Button surface — deep midnight blue matching the light-blue accent */
+    --btn-green-dark: 220 40% 14%;
+    --btn-green-darker: 220 50% 8%;
+    --gradient-btn-green: linear-gradient(135deg, hsl(220 40% 18%) 0%, hsl(220 55% 9%) 100%);
     
     --font-heading: 'Cormorant Garamond', 'Times New Roman', serif;
     --font-body: 'Manrope', 'Inter', sans-serif;
@@ -56,40 +55,40 @@
     --font-editorial: 'Instrument Serif', 'Cormorant Garamond', serif;
     --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
 
-    /* Dark Luxury accent — soft champagne gold */
-    --gold: 42 55% 62%;
-    --gold-soft: 42 40% 75%;
+    /* Luxury accent — silver / soft platinum */
+    --gold: 215 30% 82%;
+    --gold-soft: 215 25% 90%;
 
-    --sidebar-background: 222 40% 9%;
-    --sidebar-foreground: 220 10% 95%;
-    --sidebar-primary: 152 76% 50%;
-    --sidebar-primary-foreground: 222 47% 5%;
-    --sidebar-accent: 222 35% 13%;
-    --sidebar-accent-foreground: 220 10% 95%;
-    --sidebar-border: 222 25% 18%;
-    --sidebar-ring: 152 76% 50%;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 220 15% 96%;
+    --sidebar-primary: 215 85% 78%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 220 15% 10%;
+    --sidebar-accent-foreground: 220 15% 96%;
+    --sidebar-border: 220 15% 16%;
+    --sidebar-ring: 215 85% 78%;
   }
 
   .dark {
-    --background: 222 47% 5%;
-    --foreground: 220 10% 95%;
-    --card: 222 40% 9%;
-    --card-foreground: 220 10% 95%;
-    --popover: 222 40% 9%;
-    --popover-foreground: 220 10% 95%;
-    --primary: 152 76% 50%;
-    --primary-foreground: 222 47% 5%;
-    --secondary: 222 35% 13%;
-    --secondary-foreground: 220 10% 95%;
-    --muted: 222 20% 16%;
-    --muted-foreground: 220 10% 60%;
-    --accent: 145 70% 42%;
-    --accent-foreground: 222 47% 5%;
+    --background: 0 0% 3%;
+    --foreground: 220 15% 96%;
+    --card: 0 0% 6%;
+    --card-foreground: 220 15% 96%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 220 15% 96%;
+    --primary: 215 85% 78%;
+    --primary-foreground: 0 0% 5%;
+    --secondary: 220 15% 10%;
+    --secondary-foreground: 220 15% 96%;
+    --muted: 220 10% 14%;
+    --muted-foreground: 220 10% 65%;
+    --accent: 215 75% 68%;
+    --accent-foreground: 0 0% 5%;
     --destructive: 0 62% 30%;
-    --destructive-foreground: 220 10% 95%;
-    --border: 222 25% 18%;
-    --input: 222 25% 18%;
-    --ring: 152 76% 50%;
+    --destructive-foreground: 220 15% 96%;
+    --border: 220 15% 16%;
+    --input: 220 15% 16%;
+    --ring: 215 85% 78%;
   }
 }
 
