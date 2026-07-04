@@ -88,17 +88,17 @@ function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number })
   return (
     <motion.div
       ref={ref}
-      className="text-center p-6 sm:p-8 relative"
+      className="flex flex-col items-center justify-center text-center p-4 sm:p-6 md:p-8 relative h-full"
       initial={{ opacity: 0, y: 40, scale: 0.85, filter: "blur(8px)" }}
       whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.15, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="relative inline-flex items-center justify-center w-[100px] h-[100px] mb-4">
+      <div className="relative flex items-center justify-center w-[88px] h-[88px] sm:w-[100px] sm:h-[100px] mb-4">
         <GaugeRing progress={progress} size={100} strokeWidth={3} />
-        <div className="font-heading font-bold text-2xl sm:text-3xl text-primary relative z-10">
-          <span className="text-muted-foreground text-lg mr-0.5">+</span>
-          {count.toLocaleString("pt-BR")}
+        <div className="font-heading font-bold text-2xl sm:text-3xl text-primary relative z-10 flex items-center justify-center leading-none">
+          <span className="text-muted-foreground text-base sm:text-lg leading-none">+</span>
+          <span className="leading-none">{count.toLocaleString("pt-BR")}</span>
         </div>
       </div>
       <p className="font-heading font-semibold text-foreground text-sm sm:text-base">{stat.label}</p>
