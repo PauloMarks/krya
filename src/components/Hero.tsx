@@ -111,7 +111,7 @@ const Hero = () => {
             ))}
             <img 
               src={kryaLogo} 
-              alt="KRYA - Soluções de publicidade com IA" 
+              alt="KRYA - Sistemas sob medida com IA" 
               className="h-28 sm:h-44 md:h-56 lg:h-64 w-auto mx-auto relative z-10 drop-shadow-[0_0_30px_hsl(152_76%_50%/0.25)]"
             />
           </div>
