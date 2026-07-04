@@ -283,20 +283,32 @@ const Hero = () => {
         </motion.p>
 
 
-        {/* Portfolio Button */}
-        <motion.div 
-          className="mt-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.3 }}
+        {/* Prova social compacta — avatares + rating + credibilidade */}
+        <motion.div
+          className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.4 }}
         >
-          <a href="/portfolio">
-            <RayBorder rounded="rounded-xl">
-              <Button variant="outline" size="lg" className="w-full">
-                <span className="uppercase font-bold">Ver Portfolio</span>
-              </Button>
-            </RayBorder>
-          </a>
+          <div className="flex -space-x-2">
+            {["a","b","c","d","e"].map((k, i) => (
+              <span
+                key={k}
+                className="inline-block w-8 h-8 rounded-full border-2 border-background bg-gradient-to-br from-primary/40 to-orange-400/40 ring-1 ring-primary/30"
+                style={{ zIndex: 10 - i }}
+                aria-hidden
+              />
+            ))}
+          </div>
+          <div className="flex flex-col items-center sm:items-start">
+            <div className="flex items-center gap-1 text-orange-400 text-sm" aria-label="Avaliação 5 de 5 estrelas">
+              {"★★★★★"}
+              <span className="text-muted-foreground ml-2 text-xs">5.0 · 50+ clientes</span>
+            </div>
+            <span className="type-label text-muted-foreground/80 text-xs mt-0.5">
+              100+ sistemas entregues · sem atraso
+            </span>
+          </div>
         </motion.div>
 
         {/* Trust indicators with counter animation */}
