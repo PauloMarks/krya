@@ -1,13 +1,14 @@
 import { Button } from "@/components/ui/button";
-import { Zap } from "lucide-react";
+import { Star, Zap } from "lucide-react";
 import MatrixBackground from "./MatrixBackground";
 import AnimatedText from "./AnimatedText";
 import kryaLogo from "@/assets/krya-logo.png";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import RayBorder from "@/components/ui/ray-border";
 import MagneticButton from "./MagneticButton";
 
 const Hero = () => {
+  const reduceMotion = useReducedMotion();
   const stats = [
     { value: "100+", label: "Projetos entregues" },
     { value: "50+", label: "Clientes satisfeitos" },
@@ -288,14 +289,17 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5, duration: 0.4 }}
         >
-          <div className="flex -space-x-2">
-            {["a","b","c","d","e"].map((k, i) => (
-              <span
-                key={k}
-                className="inline-block w-8 h-8 rounded-full border-2 border-background bg-gradient-to-br from-primary/40 to-orange-400/40 ring-1 ring-primary/30"
-                style={{ zIndex: 10 - i }}
-                aria-hidden
-              />
+          <div className="flex items-center gap-1.5" aria-hidden>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <motion.span
+                key={i}
+                className="inline-flex"
+                initial={reduceMotion ? false : { opacity: 0, scale: 0, rotate: -270 }}
+                animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.6 + i * 0.12 }}
+              >
+                <Star className="w-7 h-7 fill-gold text-gold drop-shadow-[0_0_6px_hsl(var(--gold)/0.6)]" strokeWidth={1.5} />
+              </motion.span>
             ))}
           </div>
           <div className="flex flex-col items-center sm:items-start">
