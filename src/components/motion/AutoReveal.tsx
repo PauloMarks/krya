@@ -58,12 +58,16 @@ const AutoReveal = () => {
       watch(el);
     };
 
+    // Throttled scan (typewriter/counters mutate the DOM constantly).
     let raf = 0;
+    let pending = false;
     const scan = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
+      if (pending) return;
+      pending = true;
+      raf = window.setTimeout(() => {
+        pending = false;
         document.querySelectorAll<HTMLElement>(SELECTOR).forEach(arm);
-      });
+      }, 250);
     };
 
     // Let the page lay out before measuring.
@@ -73,7 +77,7 @@ const AutoReveal = () => {
 
     return () => {
       window.clearTimeout(t);
-      cancelAnimationFrame(raf);
+      window.clearTimeout(raf);
       mo.disconnect();
       io.disconnect();
     };
