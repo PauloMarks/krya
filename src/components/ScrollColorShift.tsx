@@ -11,6 +11,7 @@ const ScrollColorShift = () => {
 
     const root = document.documentElement;
     let ticking = false;
+    let lastHue = -1;
 
     const apply = () => {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -18,7 +19,14 @@ const ScrollColorShift = () => {
       // Oscilação senoidal suave: azul → magenta → vermelho → magenta → azul
       const eased = 0.5 - 0.5 * Math.cos(p * Math.PI * 2);
       // Hue: 215 (azul) → 360 (vermelho)
-      const hue = 215 + (360 - 215) * eased;
+      // Quantized in 5° steps: each colour update restyles the whole page,
+      // so only apply when the step actually changes (keeps scrolling smooth).
+      const hue = Math.round((215 + (360 - 215) * eased) / 5) * 5;
+      if (hue === lastHue) {
+        ticking = false;
+        return;
+      }
+      lastHue = hue;
       // Também oscila levemente saturação/luminosidade para punch
       const sat = 82 + 6 * eased;
       const light = 62 + 2 * (1 - eased);
