@@ -1226,26 +1226,27 @@ select {
 .aurora-ribbon {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
+  /* No CSS blur: a blurred layer that also moves is re-blurred every frame (main scroll-jank cause).
+     The radial gradients below already fade softly to transparent. */
   opacity: 0.55;
   will-change: transform, opacity;
 }
 .aurora-ribbon-1 {
   width: 60vw; height: 60vw;
   top: -20%; left: -10%;
-  background: radial-gradient(circle, hsl(var(--gold) / 0.18), transparent 60%);
+  background: radial-gradient(circle, hsl(var(--gold) / 0.14), hsl(var(--gold) / 0.05) 35%, transparent 68%);
   animation: aurora-drift-1 22s ease-in-out infinite alternate;
 }
 .aurora-ribbon-2 {
   width: 55vw; height: 55vw;
   bottom: -20%; right: -15%;
-  background: radial-gradient(circle, hsl(152 76% 50% / 0.14), transparent 60%);
+  background: radial-gradient(circle, hsl(152 76% 50% / 0.11), hsl(152 76% 50% / 0.04) 35%, transparent 68%);
   animation: aurora-drift-2 28s ease-in-out infinite alternate;
 }
 .aurora-ribbon-3 {
   width: 45vw; height: 45vw;
   top: 40%; left: 40%;
-  background: radial-gradient(circle, hsl(290 50% 55% / 0.10), transparent 60%);
+  background: radial-gradient(circle, hsl(290 50% 55% / 0.08), hsl(290 50% 55% / 0.03) 35%, transparent 68%);
   animation: aurora-drift-3 34s ease-in-out infinite alternate;
 }
 @keyframes aurora-drift-1 {
@@ -1389,5 +1390,4 @@ select {
   }
   .glass-premium { background: linear-gradient(180deg, hsl(222 40% 9% / 0.92) 0%, hsl(222 47% 5% / 0.95) 100%); }
   .glass-soft { background: hsl(222 40% 8% / 0.92); }
-  .aurora-ribbon { filter: blur(60px); animation-duration: 40s !important; }
 }
