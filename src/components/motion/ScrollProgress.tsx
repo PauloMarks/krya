@@ -15,8 +15,8 @@ const ScrollProgress = () => {
       />
       {!reduce && (
         <motion.span
-          className="absolute top-1/2 -ml-1.5 h-3 w-3 -translate-y-1/2 rounded-full bg-gold shadow-[0_0_16px_4px_hsl(var(--primary)/0.7)]"
-          style={{ left: headX }}
+          className="absolute left-0 -top-[4.5px] -ml-1.5 h-3 w-3 rounded-full bg-gold shadow-[0_0_16px_4px_hsl(var(--primary)/0.7)]"
+          style={{ x: headX }}
         />
       )}
     </div>
