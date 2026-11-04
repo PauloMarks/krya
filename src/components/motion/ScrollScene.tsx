@@ -1,63 +1,63 @@
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState, type ReactNode } from "react";
 
 interface ScrollSceneProps {
   children: ReactNode;
   /** Label shown in the side section navigator. */
   label?: string;
-  /** "scene" = enters/leaves like a film cut; "hero" = exit-only parallax. */
+  /** "scene" = rises in as it enters; "hero" = exit-only parallax. */
   variant?: "scene" | "hero";
 }
 
-const smooth = { stiffness: 140, damping: 30, mass: 0.4 };
+/** Touch / small screens get a static wrapper — scroll-linked transforms on whole sections stutter there. */
+const useLightMode = () =>
+  useState(
+    () =>
+      typeof window !== "undefined" &&
+      (window.matchMedia("(max-width: 1023px)").matches || window.matchMedia("(pointer: coarse)").matches),
+  )[0];
 
-const isSmallScreen = () =>
-  typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
+const Plain = ({ label, children, innerRef }: { label?: string; children: ReactNode; innerRef: React.Ref<HTMLDivElement> }) => (
+  <div ref={innerRef} data-scene-label={label} className="relative z-[2]">
+    {children}
+  </div>
+);
 
 /**
- * ScrollScene — scroll-linked cinematic wrapper for a whole page section.
- * Only animates transform + opacity. Lighter on mobile, static with reduced motion.
+ * ScrollScene — scroll-linked wrapper for a whole page section (desktop only).
+ * Direct (unsprung) mapping so it tracks the scroll 1:1 — no floaty lag.
+ * Only transform + opacity.
  */
 const ScrollScene = ({ children, label, variant = "scene" }: ScrollSceneProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const k = isSmallScreen() ? 0.5 : 1;
+  const light = useLightMode();
 
-  const { scrollYProgress: enterRaw } = useScroll({ target: ref, offset: ["start end", "start 0.55"] });
-  const { scrollYProgress: exitRaw } = useScroll({
+  if (reduce || light) return <Plain label={label} innerRef={ref}>{children}</Plain>;
+  return (
+    <AnimatedScene label={label} variant={variant}>
+      {children}
+    </AnimatedScene>
+  );
+};
+
+const AnimatedScene = ({ children, label, variant = "scene" }: ScrollSceneProps) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const hero = variant === "hero";
+  const { scrollYProgress } = useScroll({
     target: ref,
-    offset: variant === "hero" ? ["start start", "end start"] : ["end 0.45", "end start"],
+    offset: hero ? ["start start", "end start"] : ["start end", "start 0.6"],
   });
-  const enter = useSpring(enterRaw, smooth);
-  const exit = useSpring(exitRaw, smooth);
 
-  // Entry: rise from depth
-  const scaleIn = useTransform(enter, [0, 1], [variant === "hero" ? 1 : 1 - 0.07 * k, 1]);
-  const yIn = useTransform(enter, [0, 1], [variant === "hero" ? 0 : 90 * k, 0]);
-  const opIn = useTransform(enter, [0, 1], [variant === "hero" ? 1 : 0.2, 1]);
-
-  // Exit: recede into the background
-  const scaleOut = useTransform(exit, [0, 1], [1, variant === "hero" ? 0.88 : 1 - 0.05 * k]);
-  const yOut = useTransform(exit, [0, 1], [0, variant === "hero" ? 160 * k : -50 * k]);
-  const opOut = useTransform(exit, [0, 1], [1, variant === "hero" ? 0 : 0.35]);
-
-  const scale = useTransform([scaleIn, scaleOut], ([a, b]: number[]) => a * b);
-  const y = useTransform([yIn, yOut], ([a, b]: number[]) => a + b);
-  const opacity = useTransform([opIn, opOut], ([a, b]: number[]) => a * b);
-
-  if (reduce) {
-    return (
-      <div ref={ref} data-scene-label={label} className="relative z-[2]">
-        {children}
-      </div>
-    );
-  }
+  const scale = useTransform(scrollYProgress, [0, 1], hero ? [1, 0.92] : [0.96, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], hero ? [0, 120] : [48, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 1], hero ? [1, 0.15] : [0.35, 1]);
 
   return (
     <motion.div
       ref={ref}
       data-scene-label={label}
-      className="relative z-[2] will-change-transform"
+      className="relative z-[2]"
       style={{ scale, y, opacity, transformOrigin: "50% 0%" }}
     >
       {children}
