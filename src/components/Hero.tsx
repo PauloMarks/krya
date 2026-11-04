@@ -298,7 +298,7 @@ const Hero = () => {
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.6 + i * 0.12 }}
               >
-                <Star className="w-7 h-7 fill-gold text-gold drop-shadow-[0_0_6px_hsl(var(--gold)/0.6)]" strokeWidth={1.5} />
+                <Star className="w-7 h-7 fill-star text-star drop-shadow-[0_0_8px_hsl(var(--star)/0.55)]" strokeWidth={1.5} />
               </motion.span>
             ))}
           </div>
