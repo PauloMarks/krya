@@ -18,18 +18,32 @@ const AutoReveal = () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!("IntersectionObserver" in window)) return;
 
+    // Observe the parent: the hidden element's own clip-path makes it count as "not visible".
+    const groups = new Map<Element, HTMLElement[]>();
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          const el = e.target as HTMLElement;
-          el.setAttribute("data-ar-in", "");
-          io.unobserve(el);
-          window.setTimeout(() => el.setAttribute("data-ar-done", ""), 1400);
+          const els = groups.get(e.target) || [];
+          els.forEach((el) => {
+            el.setAttribute("data-ar-in", "");
+            window.setTimeout(() => el.setAttribute("data-ar-done", ""), 1600);
+          });
+          groups.delete(e.target);
+          io.unobserve(e.target);
         });
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0 },
     );
+    const watch = (el: HTMLElement) => {
+      const host = el.parentElement || el;
+      const list = groups.get(host);
+      if (list) list.push(el);
+      else {
+        groups.set(host, [el]);
+        io.observe(host);
+      }
+    };
 
     const arm = (el: HTMLElement) => {
       if (el.dataset.ar || el.closest("#hero, [data-no-reveal], [aria-hidden='true'], nav, footer")) return;
@@ -41,7 +55,7 @@ const AutoReveal = () => {
       } else {
         el.dataset.ar = "h";
       }
-      io.observe(el);
+      watch(el);
     };
 
     let raf = 0;
