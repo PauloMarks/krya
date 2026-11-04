@@ -27,8 +27,8 @@ const Hero = () => {
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/8 rounded-full blur-[120px]" />
       </div>
 
-      {/* Ambient motes — premium floating particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
+      {/* Ambient motes — premium floating particles (desktop only) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none hidden md:block" aria-hidden>
         {motes.map((_, i) => {
           const left = (i * 53) % 100;
           const top = (i * 37) % 100;
@@ -64,7 +64,7 @@ const Hero = () => {
       {/* Film grain overlay — cinematic ambient texture */}
       <div
         aria-hidden
-        className="absolute inset-0 pointer-events-none opacity-[0.05] mix-blend-overlay"
+        className="absolute inset-0 pointer-events-none opacity-[0.04] hidden md:block"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>\")",
