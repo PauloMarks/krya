@@ -23,6 +23,9 @@ import AuroraBackground from "@/components/AuroraBackground";
 import SectionDivider from "@/components/SectionDivider";
 import MiniCTA from "@/components/MiniCTA";
 import ScrollColorShift from "@/components/ScrollColorShift";
+import ScrollScene from "@/components/motion/ScrollScene";
+import SectionDots from "@/components/motion/SectionDots";
+import VelocityMarquee from "@/components/motion/VelocityMarquee";
 
 const Index = () => {
   return (
@@ -41,40 +44,75 @@ const Index = () => {
       </div>
 
       <LanguageSwitcher />
-      <Hero />
+      <ScrollScene label="Início" variant="hero">
+        <Hero />
+      </ScrollScene>
+      <VelocityMarquee />
       <SectionDivider variant="wave" />
-      <PainPoints />
+      <ScrollScene label="Desafios">
+        <PainPoints />
+      </ScrollScene>
       <SectionDivider variant="circuit" />
-      <Story />
+      <ScrollScene label="História">
+        <Story />
+      </ScrollScene>
       <SectionDivider variant="angle" />
-      <Mechanism />
+      <ScrollScene label="Método">
+        <Mechanism />
+      </ScrollScene>
       <SectionDivider variant="wave" flip />
-      <Services />
+      <ScrollScene label="Serviços">
+        <Services />
+      </ScrollScene>
       <SectionDivider variant="circuit" />
-      <WhatYouGet />
+      <ScrollScene label="Entregas">
+        <WhatYouGet />
+      </ScrollScene>
       <SectionDivider variant="angle" flip />
-      <Transformation />
+      <ScrollScene label="Transformação">
+        <Transformation />
+      </ScrollScene>
       <SectionDivider variant="wave" />
-      <Testimonials />
+      <ScrollScene label="Depoimentos">
+        <Testimonials />
+      </ScrollScene>
       <MiniCTA headline="Gostou dos resultados?" subtext="Converse com a gente e descubra o que podemos fazer pelo seu negócio" />
       <SectionDivider variant="circuit" flip />
-      <Objections />
+      <ScrollScene label="Dúvidas comuns">
+        <Objections />
+      </ScrollScene>
       <SectionDivider variant="angle" />
-      <Guarantee />
+      <ScrollScene label="Garantia">
+        <Guarantee />
+      </ScrollScene>
       <SectionDivider variant="wave" flip />
-      <Features />
+      <ScrollScene label="Diferenciais">
+        <Features />
+      </ScrollScene>
       <MiniCTA headline="Quer ver seu projeto sair do papel?" subtext="Orçamento gratuito — resposta em até 2 horas" />
       <SectionDivider variant="circuit" />
-      <Presence />
+      <ScrollScene label="Presença">
+        <Presence />
+      </ScrollScene>
       <SectionDivider variant="angle" flip />
-      <Stats />
+      <ScrollScene label="Números">
+        <Stats />
+      </ScrollScene>
       <SectionDivider variant="wave" />
-      <Team />
+      <ScrollScene label="Equipe">
+        <Team />
+      </ScrollScene>
       <SectionDivider variant="circuit" />
-      <FAQ />
+      <ScrollScene label="FAQ">
+        <FAQ />
+      </ScrollScene>
+      <VelocityMarquee speed={-3} />
       <SectionDivider variant="circuit" flip />
-      <FinalCTA />
+      <ScrollScene label="Contato">
+        <FinalCTA />
+      </ScrollScene>
       <Footer />
+      <SectionDots />
       <WhatsAppButton />
       <BottomNav />
     </main>
