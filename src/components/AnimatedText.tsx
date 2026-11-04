@@ -49,10 +49,9 @@ const animationVariants: Record<string, Variants> = {
     },
   },
   fade: {
-    hidden: { opacity: 0, filter: "blur(10px)" },
+    hidden: { opacity: 0 },
     visible: (i: number) => ({
       opacity: 1,
-      filter: "blur(0px)",
       transition: {
         delay: i * 0.015,
         duration: 0.4,
@@ -154,12 +153,10 @@ const animationVariants: Record<string, Variants> = {
     hidden: { 
       opacity: 0,
       y: -50,
-      filter: "blur(10px)",
     },
     visible: (i: number) => ({
       opacity: 1,
       y: 0,
-      filter: "blur(0px)",
       transition: {
         delay: i * 0.015,
         duration: 0.3,

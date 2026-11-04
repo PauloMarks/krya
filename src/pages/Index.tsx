@@ -37,10 +37,10 @@ const Index = () => {
       <AuroraBackground />
       <StarfieldBackground />
 
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[10%] left-[20%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[180px] animate-pulse" />
-        <div className="absolute bottom-[20%] right-[10%] w-[400px] h-[400px] bg-accent/5 rounded-full blur-[150px] animate-pulse" style={{ animationDelay: "1s" }} />
-        <div className="absolute top-[50%] left-[60%] w-[350px] h-[350px] bg-primary/3 rounded-full blur-[160px] animate-pulse" style={{ animationDelay: "2s" }} />
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 hidden md:block">
+        <div className="absolute top-[10%] left-[20%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[180px]" />
+        <div className="absolute bottom-[20%] right-[10%] w-[400px] h-[400px] bg-accent/5 rounded-full blur-[150px]" />
+        <div className="absolute top-[50%] left-[60%] w-[350px] h-[350px] bg-primary/3 rounded-full blur-[160px]" />
       </div>
 
       <LanguageSwitcher />

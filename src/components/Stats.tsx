@@ -90,8 +90,8 @@ function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number })
     <motion.div
       ref={ref}
       className="flex flex-col items-center justify-center text-center p-4 sm:p-6 md:p-8 relative h-full"
-      initial={{ opacity: 0, y: 40, scale: 0.85, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+      initial={{ opacity: 0, y: 40, scale: 0.85 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.15, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     >

@@ -27,9 +27,9 @@ export const easing = {
 export const duration = {
   instant: 0.12,
   fast: 0.25,
-  base: 0.45,
-  slow: 0.8,
-  cinematic: 1.2,
+  base: 0.35,
+  slow: 0.5,
+  cinematic: 0.6,
 };
 
 /* -------------------------------------------------------------------------- */
@@ -61,41 +61,40 @@ export const transition = {
 /* -------------------------------------------------------------------------- */
 /*  Reveal Variants — cinematic on-scroll entrances                            */
 /* -------------------------------------------------------------------------- */
-const baseHidden = { opacity: 0, filter: "blur(8px)" };
-const baseShown = { opacity: 1, filter: "blur(0px)" };
+const baseHidden = { opacity: 0 };
+const baseShown = { opacity: 1 };
 
 export const reveal: Record<string, Variants> = {
   up: {
-    hidden: { ...baseHidden, y: 32 },
+    hidden: { ...baseHidden, y: 24 },
     show: { ...baseShown, y: 0, transition: transition.base },
   },
   down: {
-    hidden: { ...baseHidden, y: -32 },
+    hidden: { ...baseHidden, y: -24 },
     show: { ...baseShown, y: 0, transition: transition.base },
   },
   left: {
-    hidden: { ...baseHidden, x: 32 },
+    hidden: { ...baseHidden, x: 24 },
     show: { ...baseShown, x: 0, transition: transition.base },
   },
   right: {
-    hidden: { ...baseHidden, x: -32 },
+    hidden: { ...baseHidden, x: -24 },
     show: { ...baseShown, x: 0, transition: transition.base },
   },
   scale: {
-    hidden: { opacity: 0, scale: 0.92, filter: "blur(8px)" },
-    show: { opacity: 1, scale: 1, filter: "blur(0px)", transition: transition.base },
+    hidden: { opacity: 0, scale: 0.94 },
+    show: { opacity: 1, scale: 1, transition: transition.base },
   },
   fade: {
     hidden: { opacity: 0 },
     show: { opacity: 1, transition: transition.base },
   },
   cinematic: {
-    hidden: { opacity: 0, y: 60, scale: 0.96, filter: "blur(12px)" },
+    hidden: { opacity: 0, y: 32, scale: 0.97 },
     show: {
       opacity: 1,
       y: 0,
       scale: 1,
-      filter: "blur(0px)",
       transition: transition.cinematic,
     },
   },

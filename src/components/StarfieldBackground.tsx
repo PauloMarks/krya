@@ -13,7 +13,7 @@ const StarfieldBackground = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5);
 
     const resize = () => {
       const w = window.innerWidth;
@@ -27,7 +27,7 @@ const StarfieldBackground = () => {
     resize();
 
     const isMobile = window.innerWidth < 768;
-    const starCount = isMobile ? 100 : 200;
+    const starCount = isMobile ? 60 : 140;
 
     const stars = Array.from({ length: starCount }, () => {
       const isGreen = Math.random() < 0.6;
@@ -60,7 +60,7 @@ const StarfieldBackground = () => {
     const comets: Comet[] = [];
 
     let lastTime = 0;
-    const fps = isMobile ? 24 : 40;
+    const fps = isMobile ? 30 : 45;
     const frameInterval = 1000 / fps;
 
     const draw = (timestamp: number) => {
@@ -80,14 +80,11 @@ const StarfieldBackground = () => {
         const a = star.opacity * (0.4 + 0.6 * Math.sin(star.pulse));
         const [r, g, b] = star.color;
 
-        ctx.shadowColor = `rgba(${r}, ${g}, ${b}, ${a * 0.8})`;
-        ctx.shadowBlur = star.size * 6;
         ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a})`;
 
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
 
         star.y -= star.speed;
         star.x += Math.sin(star.pulse * 0.5) * 0.1;

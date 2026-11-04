@@ -158,8 +158,8 @@ const Hero = () => {
           {/* Line 2 — HERO Fraunces editorial showpiece */}
           <motion.span
             className="block mt-3 sm:mt-4 type-hero relative"
-            initial={{ opacity: 0, scale: 0.5, filter: "blur(10px)", y: 20 }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)", y: 0 }}
+            initial={{ opacity: 0, scale: 0.5, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.2, type: "spring", stiffness: 150, damping: 15 }}
           >
             <span className="absolute -inset-4 bg-primary/10 rounded-xl blur-xl -z-10" aria-hidden />
@@ -213,8 +213,8 @@ const Hero = () => {
             );
           })}
           <motion.span
-            initial={{ opacity: 0, filter: "blur(5px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.3 }}
           >
             — qualidade de empresa grande, mesmo começando pequeno.
