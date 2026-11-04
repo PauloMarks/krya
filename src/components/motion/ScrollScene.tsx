@@ -49,7 +49,7 @@ const AnimatedScene = ({ children, label, variant = "scene" }: ScrollSceneProps)
     offset: hero ? ["start start", "end start"] : ["start end", "start 0.6"],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], hero ? [1, 0.92] : [0.96, 1]);
+  // Translate + opacity only: scaling a whole section forces a full repaint every frame.
   const y = useTransform(scrollYProgress, [0, 1], hero ? [0, 120] : [48, 0]);
   const opacity = useTransform(scrollYProgress, [0, 1], hero ? [1, 0.15] : [0.35, 1]);
 
@@ -57,8 +57,8 @@ const AnimatedScene = ({ children, label, variant = "scene" }: ScrollSceneProps)
     <motion.div
       ref={ref}
       data-scene-label={label}
-      className="relative z-[2]"
-      style={{ scale, y, opacity, transformOrigin: "50% 0%" }}
+      className="relative z-[2] will-change-transform"
+      style={{ y, opacity }}
     >
       {children}
     </motion.div>
