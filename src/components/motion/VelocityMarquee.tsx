@@ -49,12 +49,12 @@ const VelocityMarquee = ({ items = DEFAULT_ITEMS, speed = 3 }: Props) => {
 
   useAnimationFrame((_, delta) => {
     if (reduce) return;
-    let move = dir.current * speed * (delta / 1000);
+    let move = dir.current * -speed * (delta / 1000);
     const f = factor.get();
     if (f < 0) dir.current = -1;
     else if (f > 0) dir.current = 1;
     move += dir.current * move * f;
-    baseX.set(baseX.get() - Math.abs(move) * Math.sign(speed) * dir.current);
+    baseX.set(baseX.get() + move);
   });
 
   const row = (

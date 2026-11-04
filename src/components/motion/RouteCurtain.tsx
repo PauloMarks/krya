@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { easing } from "@/lib/motion";
@@ -24,7 +24,7 @@ const RouteCurtain = () => {
   if (reduce || run === 0) return null;
 
   return (
-    <AnimatePresence>
+    <>
       <div key={run} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100]">
         <motion.div
           className="absolute inset-0 origin-top bg-gradient-to-b from-primary/90 via-accent/80 to-gold/70"
@@ -47,7 +47,7 @@ const RouteCurtain = () => {
           KRYA
         </motion.span>
       </div>
-    </AnimatePresence>
+    </>
   );
 };
 
