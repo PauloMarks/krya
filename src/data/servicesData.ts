@@ -72,12 +72,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "5 a 10 dias úteis",
     testimonial: { name: "Carlos M.", role: "Dono de clínica odontológica", text: "Antes da landing page, eu gastava R$ 2.000 em anúncios e recebia 10 leads. Agora, com o mesmo investimento, recebo 45 leads qualificados por mês.", result: "+350% em leads qualificados", photo: testimonialCarlos },
-    roiJustification: "Uma landing page de R$ 750 que gera 50 leads/mês a R$ 15 cada — enquanto a média do mercado é R$ 25 por lead. O investimento se paga rapidamente.",
+    roiJustification: "Uma landing page de R$ 375 que gera 50 leads/mês a R$ 15 cada — enquanto a média do mercado é R$ 25 por lead. O investimento se paga rapidamente.",
     roiMetric: "ROI de 5x no primeiro mês",
     guarantee: "Ajustes ilimitados nos primeiros 15 dias até sua aprovação total",
     plans: [
-      { name: "Essencial", price: "R$ 750", features: ["Página de alta conversão", "Copy persuasiva profissional", "Botão WhatsApp integrado", "Design responsivo", "Pixel de rastreamento", "Domínio incluso por 1 ano", "Entrega em 5 dias úteis"] },
-      { name: "Performance", price: "R$ 1.200", popular: true, features: ["Tudo do plano Essencial", "Estrutura avançada multi-seção", "Vídeo e galeria integrados", "Formulário com automação", "SEO avançado + Schema", "Teste A/B configurado", "Suporte 30 dias pós-entrega"] },
+      { name: "Essencial", price: "R$ 375", features: ["Página de alta conversão", "Copy persuasiva profissional", "Botão WhatsApp integrado", "Design responsivo", "Pixel de rastreamento", "Domínio incluso por 1 ano", "Entrega em 5 dias úteis"] },
+      { name: "Performance", price: "R$ 600", popular: true, features: ["Tudo do plano Essencial", "Estrutura avançada multi-seção", "Vídeo e galeria integrados", "Formulário com automação", "SEO avançado + Schema", "Teste A/B configurado", "Suporte 30 dias pós-entrega"] },
     ],
   },
   {
@@ -95,12 +95,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "10 a 20 dias úteis",
     testimonial: { name: "Ana Paula R.", role: "Advogada tributarista", text: "Desde que lancei o site, recebo em média 8 consultas orgânicas por semana sem gastar nada em anúncios. Minha autoridade na área aumentou significativamente.", result: "+32 consultas orgânicas/mês", photo: testimonialAna },
-    roiJustification: "Um site de R$ 1.000 que aparece no Google e gera 30+ contatos orgânicos por mês substitui R$ 1.500/mês em anúncios. Payback em menos de 1 mês.",
+    roiJustification: "Um site de R$ 500 que aparece no Google e gera 30+ contatos orgânicos por mês substitui R$ 1.500/mês em anúncios. Payback em menos de 1 mês.",
     roiMetric: "Economia de R$ 18.000/ano em ads",
     guarantee: "Revisões ilimitadas no design até aprovação + 90 dias de suporte técnico",
     plans: [
-      { name: "Essencial", price: "R$ 1.000", features: ["Até 5 páginas otimizadas", "Design responsivo exclusivo", "Formulário de contato inteligente", "SEO técnico completo", "Domínio + hospedagem 1 ano", "Google Analytics configurado", "Entrega em 10 dias úteis"] },
-      { name: "Autoridade", price: "R$ 1.800", popular: true, features: ["Tudo do plano Essencial", "Até 10 páginas + Blog", "Painel administrativo completo", "SEO avançado + Schema Markup", "Integração redes sociais", "Chat online integrado", "Suporte 90 dias pós-entrega"] },
+      { name: "Essencial", price: "R$ 500", features: ["Até 5 páginas otimizadas", "Design responsivo exclusivo", "Formulário de contato inteligente", "SEO técnico completo", "Domínio + hospedagem 1 ano", "Google Analytics configurado", "Entrega em 10 dias úteis"] },
+      { name: "Autoridade", price: "R$ 900", popular: true, features: ["Tudo do plano Essencial", "Até 10 páginas + Blog", "Painel administrativo completo", "SEO avançado + Schema Markup", "Integração redes sociais", "Chat online integrado", "Suporte 90 dias pós-entrega"] },
     ],
   },
   {
@@ -118,12 +118,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "7 a 15 dias úteis",
     testimonial: { name: "Roberto S.", role: "Dono de e-commerce de moda", text: "O chatbot responde 85% das dúvidas sozinho. Minha equipe de atendimento reduziu de 3 pessoas para 1, e as vendas noturnas aumentaram 40%.", result: "Economia de R$ 5.000/mês em equipe", photo: testimonialRoberto },
-    roiJustification: "Um chatbot de R$ 800 substitui um atendente que custaria R$ 2.500+/mês em salário + encargos, com disponibilidade 24/7 e zero faltas.",
+    roiJustification: "Um chatbot de R$ 400 substitui um atendente que custaria R$ 2.500+/mês em salário + encargos, com disponibilidade 24/7 e zero faltas.",
     roiMetric: "Economia de R$ 30.000/ano",
     guarantee: "30 dias de otimização contínua inclusos + ajustes ilimitados nos fluxos",
     plans: [
-      { name: "Essencial", price: "R$ 800", features: ["Chatbot WhatsApp inteligente", "Respostas automáticas treinadas", "Até 500 conversas/mês", "Integração com 1 canal", "Painel de métricas", "Suporte por email", "Entrega em 7 dias úteis"] },
-      { name: "Avançado", price: "R$ 1.500", popular: true, features: ["Tudo do plano Essencial", "Conversas ilimitadas", "IA treinada com seus dados", "Integração CRM + planilha", "Escalonamento para humano", "Relatórios semanais", "Suporte prioritário 90 dias"] },
+      { name: "Essencial", price: "R$ 400", features: ["Chatbot WhatsApp inteligente", "Respostas automáticas treinadas", "Até 500 conversas/mês", "Integração com 1 canal", "Painel de métricas", "Suporte por email", "Entrega em 7 dias úteis"] },
+      { name: "Avançado", price: "R$ 750", popular: true, features: ["Tudo do plano Essencial", "Conversas ilimitadas", "IA treinada com seus dados", "Integração CRM + planilha", "Escalonamento para humano", "Relatórios semanais", "Suporte prioritário 90 dias"] },
     ],
   },
   {
@@ -141,12 +141,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "30 a 60 dias úteis",
     testimonial: { name: "Marcos L.", role: "Fundador de app de delivery regional", text: "O app da KRYA nos ajudou a sair do zero para 3.200 usuários ativos em 4 meses. A qualidade é idêntica a apps de empresas grandes.", result: "3.200 usuários ativos em 4 meses", photo: testimonialMarcos },
-    roiJustification: "Um app de R$ 2.000 que gera recorrência mensal com 200 usuários a R$ 29/mês = R$ 5.800/mês. Payback em menos de 1 mês.",
+    roiJustification: "Um app de R$ 1.000 que gera recorrência mensal com 200 usuários a R$ 29/mês = R$ 5.800/mês. Payback em menos de 1 mês.",
     roiMetric: "Receita recorrente de R$ 5.800/mês",
     guarantee: "60 dias de suporte técnico + publicação garantida nas lojas",
     plans: [
-      { name: "MVP", price: "R$ 2.000", features: ["App para 1 plataforma", "Até 8 telas essenciais", "Design UI/UX moderno", "Notificações push", "Autenticação de usuários", "Publicação na loja", "Entrega em 30 dias úteis"] },
-      { name: "Completo", price: "R$ 4.000", popular: true, features: ["Tudo do plano MVP", "iOS + Android nativos", "Telas ilimitadas", "Painel admin web", "Integração com APIs", "Analytics avançado", "Suporte 90 dias"] },
+      { name: "MVP", price: "R$ 1.000", features: ["App para 1 plataforma", "Até 8 telas essenciais", "Design UI/UX moderno", "Notificações push", "Autenticação de usuários", "Publicação na loja", "Entrega em 30 dias úteis"] },
+      { name: "Completo", price: "R$ 2.000", popular: true, features: ["Tudo do plano MVP", "iOS + Android nativos", "Telas ilimitadas", "Painel admin web", "Integração com APIs", "Analytics avançado", "Suporte 90 dias"] },
     ],
   },
   {
@@ -164,12 +164,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "15 a 25 dias úteis",
     testimonial: { name: "Fernanda C.", role: "Dona de loja de cosméticos naturais", text: "Saí do Instagram para uma loja profissional e meu faturamento triplicou em 2 meses. O checkout por Pix aumentou a conversão absurdamente.", result: "Faturamento 3x maior em 60 dias", photo: testimonialFernanda },
-    roiJustification: "Uma loja de R$ 900 que fatura R$ 5k/mês sem pagar comissões de marketplace (15-20%). Economia de R$ 750 a R$ 1.000/mês só em comissões.",
+    roiJustification: "Uma loja de R$ 450 que fatura R$ 5k/mês sem pagar comissões de marketplace (15-20%). Economia de R$ 750 a R$ 1.000/mês só em comissões.",
     roiMetric: "ROI de 5x no primeiro mês",
     guarantee: "30 dias de suporte + treinamento completo no painel de gestão",
     plans: [
-      { name: "Starter", price: "R$ 900", features: ["Até 100 produtos", "Carrinho + checkout otimizado", "Pix, cartão e boleto", "Cálculo de frete automático", "Gestão de estoque", "Domínio incluso 1 ano", "Entrega em 15 dias úteis"] },
-      { name: "Growth", price: "R$ 1.800", popular: true, features: ["Tudo do plano Starter", "Produtos ilimitados", "Cupons e promoções", "Email carrinho abandonado", "Relatórios avançados", "Multi-vendedores", "Suporte 60 dias"] },
+      { name: "Starter", price: "R$ 450", features: ["Até 100 produtos", "Carrinho + checkout otimizado", "Pix, cartão e boleto", "Cálculo de frete automático", "Gestão de estoque", "Domínio incluso 1 ano", "Entrega em 15 dias úteis"] },
+      { name: "Growth", price: "R$ 900", popular: true, features: ["Tudo do plano Starter", "Produtos ilimitados", "Cupons e promoções", "Email carrinho abandonado", "Relatórios avançados", "Multi-vendedores", "Suporte 60 dias"] },
     ],
   },
   {
@@ -187,12 +187,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "30 a 90 dias úteis",
     testimonial: { name: "Thiago A.", role: "Fundador de plataforma de gestão para academias", text: "A KRYA entregou em 45 dias o que outras empresas orçaram para 6 meses. Hoje tenho 87 academias pagando R$ 149/mês na plataforma.", result: "R$ 12.963/mês em receita recorrente", photo: testimonialThiago },
-    roiJustification: "Um SaaS de R$ 3.000 com 50 assinantes a R$ 99/mês gera R$ 4.950/mês de receita recorrente. Payback em menos de 1 mês com crescimento exponencial.",
+    roiJustification: "Um SaaS de R$ 1.500 com 50 assinantes a R$ 99/mês gera R$ 4.950/mês de receita recorrente. Payback em menos de 1 mês com crescimento exponencial.",
     roiMetric: "Receita recorrente de R$ 4.950/mês",
     guarantee: "PRD detalhado antes do código + 60 dias de suporte técnico pós-launch",
     plans: [
-      { name: "MVP", price: "R$ 3.000", features: ["MVP funcional completo", "Autenticação multi-método", "Dashboard do usuário", "Até 5 módulos core", "Banco de dados PostgreSQL", "Deploy em cloud incluso", "Entrega em 30 dias úteis"] },
-      { name: "Scale", price: "R$ 6.000", popular: true, features: ["Tudo do plano MVP", "Módulos ilimitados", "Integração Stripe/Pagar.me", "Painel admin completo", "API documentada", "CI/CD + monitoramento", "Suporte 90 dias"] },
+      { name: "MVP", price: "R$ 1.500", features: ["MVP funcional completo", "Autenticação multi-método", "Dashboard do usuário", "Até 5 módulos core", "Banco de dados PostgreSQL", "Deploy em cloud incluso", "Entrega em 30 dias úteis"] },
+      { name: "Scale", price: "R$ 3.000", popular: true, features: ["Tudo do plano MVP", "Módulos ilimitados", "Integração Stripe/Pagar.me", "Painel admin completo", "API documentada", "CI/CD + monitoramento", "Suporte 90 dias"] },
     ],
   },
   {
@@ -210,12 +210,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "10 a 20 dias úteis",
     testimonial: { name: "Luciana P.", role: "Diretora comercial de distribuidora", text: "Antes eu levava 2 horas montando relatórios no Excel. Agora abro o dashboard e tenho tudo em 10 segundos. Já evitamos 3 decisões erradas que custariam R$ 50k+.", result: "R$ 150k+ economizados em decisões", photo: testimonialLuciana },
-    roiJustification: "Um dashboard de R$ 1.000 que evita uma única decisão errada de R$ 10.000 já se paga 10x. A visibilidade em tempo real é impossível de precificar.",
+    roiJustification: "Um dashboard de R$ 500 que evita uma única decisão errada de R$ 10.000 já se paga 20x. A visibilidade em tempo real é impossível de precificar.",
     roiMetric: "ROI de 10x na primeira decisão evitada",
     guarantee: "Treinamento da equipe incluso + 30 dias de ajustes e suporte",
     plans: [
-      { name: "Essencial", price: "R$ 1.000", features: ["Até 8 gráficos interativos", "Dados em tempo real", "Filtros por período e categoria", "Design responsivo", "Exportar PDF/Excel", "Treinamento da equipe", "Entrega em 10 dias úteis"] },
-      { name: "Enterprise", price: "R$ 2.500", popular: true, features: ["Tudo do plano Essencial", "Gráficos ilimitados", "Integração com ERPs/APIs", "Alertas automáticos", "Multi-usuários com permissões", "Drill-down avançado", "Suporte 60 dias"] },
+      { name: "Essencial", price: "R$ 500", features: ["Até 8 gráficos interativos", "Dados em tempo real", "Filtros por período e categoria", "Design responsivo", "Exportar PDF/Excel", "Treinamento da equipe", "Entrega em 10 dias úteis"] },
+      { name: "Enterprise", price: "R$ 1.250", popular: true, features: ["Tudo do plano Essencial", "Gráficos ilimitados", "Integração com ERPs/APIs", "Alertas automáticos", "Multi-usuários com permissões", "Drill-down avançado", "Suporte 60 dias"] },
     ],
   },
   {
@@ -233,12 +233,12 @@ export const servicesData: ServiceCategory[] = [
     ],
     deadline: "5 a 10 dias úteis",
     testimonial: { name: "Juliana K.", role: "Infoprodutora digital", text: "O vídeo de vendas que a KRYA criou aumentou a conversão da minha página de 2% para 5.8%. Em um mês, o faturamento do lançamento dobrou.", result: "+190% na taxa de conversão", photo: testimonialJuliana },
-    roiJustification: "Um vídeo de R$ 300 usado em anúncios pode gerar 10.000+ visualizações e centenas de leads a R$ 3 cada — enquanto criativos estáticos custam R$ 15+ por lead.",
+    roiJustification: "Um vídeo de R$ 150 usado em anúncios pode gerar 10.000+ visualizações e centenas de leads a R$ 3 cada — enquanto criativos estáticos custam R$ 15+ por lead.",
     roiMetric: "CPA 5x menor com vídeo vs imagem",
     guarantee: "2 revisões inclusas no Essencial, 4 no Profissional — até sua aprovação total",
     plans: [
-      { name: "Essencial", price: "R$ 300", features: ["Vídeo até 30 segundos", "Roteiro + edição profissional", "Trilha sonora licenciada", "Legendas em português", "2 formatos (Feed + Stories)", "2 revisões inclusas", "Entrega em 5 dias úteis"] },
-      { name: "Impacto", price: "R$ 700", popular: true, features: ["Tudo do plano Essencial", "Vídeo até 60 segundos", "Motion graphics animado", "4 formatos (todas as redes)", "Locução profissional", "Thumbnail personalizada", "4 revisões inclusas"] },
+      { name: "Essencial", price: "R$ 150", features: ["Vídeo até 30 segundos", "Roteiro + edição profissional", "Trilha sonora licenciada", "Legendas em português", "2 formatos (Feed + Stories)", "2 revisões inclusas", "Entrega em 5 dias úteis"] },
+      { name: "Impacto", price: "R$ 350", popular: true, features: ["Tudo do plano Essencial", "Vídeo até 60 segundos", "Motion graphics animado", "4 formatos (todas as redes)", "Locução profissional", "Thumbnail personalizada", "4 revisões inclusas"] },
     ],
   },
   {
@@ -260,8 +260,8 @@ export const servicesData: ServiceCategory[] = [
     roiMetric: "Até 3x mais conversões sem aumentar investimento em ads",
     guarantee: "Se a análise não identificar pelo menos 10 pontos de melhoria acionáveis, devolvemos 100% do valor",
     plans: [
-      { name: "Análise Única", price: "R$ 500 – R$ 1.500", features: ["Auditoria completa dos 4 pilares", "Relatório detalhado com 20+ páginas", "Teste SSL e vulnerabilidades", "Score PageSpeed mobile e desktop", "Pesquisa de palavras-chave", "Análise de concorrentes SEO", "Avaliação UX com heatmap", "Roadmap priorizado de melhorias", "Reunião de apresentação dos resultados"] },
-      { name: "Manutenção Mensal", price: "R$ 500 – R$ 3.000/mês", popular: true, features: ["Tudo da Análise Única", "Monitoramento contínuo de segurança", "Relatório mensal de performance", "Correções técnicas inclusas", "Otimização SEO on-page mensal", "Acompanhamento de Core Web Vitals", "Testes A/B de usabilidade", "Suporte prioritário via WhatsApp", "Reunião mensal de resultados"] },
+      { name: "Análise Única", price: "R$ 250 – R$ 750", features: ["Auditoria completa dos 4 pilares", "Relatório detalhado com 20+ páginas", "Teste SSL e vulnerabilidades", "Score PageSpeed mobile e desktop", "Pesquisa de palavras-chave", "Análise de concorrentes SEO", "Avaliação UX com heatmap", "Roadmap priorizado de melhorias", "Reunião de apresentação dos resultados"] },
+      { name: "Manutenção Mensal", price: "R$ 250 – R$ 1.500/mês", popular: true, features: ["Tudo da Análise Única", "Monitoramento contínuo de segurança", "Relatório mensal de performance", "Correções técnicas inclusas", "Otimização SEO on-page mensal", "Acompanhamento de Core Web Vitals", "Testes A/B de usabilidade", "Suporte prioritário via WhatsApp", "Reunião mensal de resultados"] },
     ],
   },
 ];
