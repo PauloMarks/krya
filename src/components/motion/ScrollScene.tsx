@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode, type Ref } from "react";
 
 interface ScrollSceneProps {
   children: ReactNode;
@@ -17,7 +17,7 @@ const useLightMode = () =>
       (window.matchMedia("(max-width: 1023px)").matches || window.matchMedia("(pointer: coarse)").matches),
   )[0];
 
-const Plain = ({ label, children, innerRef }: { label?: string; children: ReactNode; innerRef: React.Ref<HTMLDivElement> }) => (
+const Plain = ({ label, children, innerRef }: { label?: string; children: ReactNode; innerRef: Ref<HTMLDivElement> }) => (
   <div ref={innerRef} data-scene-label={label} className="relative z-[2]">
     {children}
   </div>

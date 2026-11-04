@@ -1,6 +1,7 @@
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -8,7 +9,7 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 const DEFAULT_ITEMS = [
   "Landing Pages",
@@ -39,6 +40,9 @@ interface Props {
  */
 const VelocityMarquee = ({ items = DEFAULT_ITEMS, speed = 3 }: Props) => {
   const reduce = useReducedMotion();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(wrapRef, { margin: "100px 0px" });
+  const [touch] = useState(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
   const velocity = useSpring(useVelocity(scrollY), { damping: 50, stiffness: 400 });
@@ -48,7 +52,7 @@ const VelocityMarquee = ({ items = DEFAULT_ITEMS, speed = 3 }: Props) => {
   const x = useTransform(baseX, (v) => `${wrap(-50, 0, v)}%`);
 
   useAnimationFrame((_, delta) => {
-    if (reduce) return;
+    if (reduce || !inView) return;
     let move = dir.current * -speed * (delta / 1000);
     const f = factor.get();
     if (f < 0) dir.current = -1;
@@ -78,10 +82,11 @@ const VelocityMarquee = ({ items = DEFAULT_ITEMS, speed = 3 }: Props) => {
 
   return (
     <div
+      ref={wrapRef}
       aria-hidden="true"
-      className="relative z-[2] overflow-hidden border-y border-border/20 bg-background/60 py-6 sm:py-10 backdrop-blur-sm marquee-fade"
+      className="relative z-[2] overflow-hidden border-y border-border/20 bg-background/80 py-6 sm:py-10 marquee-fade"
     >
-      <motion.div className="flex w-max" style={{ x: reduce ? 0 : x, skewX: reduce ? 0 : skew }}>
+      <motion.div className="flex w-max" style={{ x: reduce ? 0 : x, skewX: reduce || touch ? 0 : skew }}>
         {row}
         {row}
       </motion.div>
