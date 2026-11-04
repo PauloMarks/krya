@@ -1,57 +1,39 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState, type ReactNode, type Ref } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 interface ScrollSceneProps {
   children: ReactNode;
   /** Label shown in the side section navigator. */
   label?: string;
-  /** "scene" = rises in as it enters; "hero" = exit-only parallax. */
+  /** "scene" = static marker; "hero" = light exit parallax (desktop only). */
   variant?: "scene" | "hero";
 }
 
-/** Touch / small screens get a static wrapper — scroll-linked transforms on whole sections stutter there. */
-const useLightMode = () =>
-  useState(
-    () =>
-      typeof window !== "undefined" &&
-      (window.matchMedia("(max-width: 1023px)").matches || window.matchMedia("(pointer: coarse)").matches),
-  )[0];
-
-const Plain = ({ label, children, innerRef }: { label?: string; children: ReactNode; innerRef: Ref<HTMLDivElement> }) => (
-  <div ref={innerRef} data-scene-label={label} className="relative z-[2]">
-    {children}
-  </div>
-);
-
 /**
- * ScrollScene — scroll-linked wrapper for a whole page section (desktop only).
- * Direct (unsprung) mapping so it tracks the scroll 1:1 — no floaty lag.
- * Only transform + opacity.
+ * ScrollScene — section wrapper used by the side navigator.
+ * Regular sections stay static: moving/fading whole sections on scroll was the main
+ * cause of stutter. Only the hero gets a light, desktop-only exit parallax.
  */
 const ScrollScene = ({ children, label, variant = "scene" }: ScrollSceneProps) => {
-  const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const light = useLightMode();
+  const [desktop] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches,
+  );
 
-  if (reduce || light) return <Plain label={label} innerRef={ref}>{children}</Plain>;
+  if (variant === "hero" && desktop && !reduce) return <HeroScene label={label}>{children}</HeroScene>;
+
   return (
-    <AnimatedScene label={label} variant={variant}>
+    <div data-scene-label={label} className="relative z-[2]">
       {children}
-    </AnimatedScene>
+    </div>
   );
 };
 
-const AnimatedScene = ({ children, label, variant = "scene" }: ScrollSceneProps) => {
+const HeroScene = ({ children, label }: ScrollSceneProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const hero = variant === "hero";
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: hero ? ["start start", "end start"] : ["start end", "start 0.6"],
-  });
-
-  // Translate + opacity only: scaling a whole section forces a full repaint every frame.
-  const y = useTransform(scrollYProgress, [0, 1], hero ? [0, 120] : [48, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 1], hero ? [1, 0.15] : [0.35, 1]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const opacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.1]);
 
   return (
     <motion.div
