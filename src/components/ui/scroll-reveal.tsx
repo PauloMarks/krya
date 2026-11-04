@@ -32,16 +32,16 @@ const variants: Record<string, Variants> = {
     visible: { opacity: 1, scale: 1 },
   },
   blur: {
-    hidden: { opacity: 0, filter: "blur(8px)", scale: 0.92 },
-    visible: { opacity: 1, filter: "blur(0px)", scale: 1 },
+    hidden: { opacity: 0, scale: 0.92 },
+    visible: { opacity: 1, scale: 1 },
   },
   flipUp: {
     hidden: { opacity: 0, rotateX: 25, y: 30, scale: 0.95 },
     visible: { opacity: 1, rotateX: 0, y: 0, scale: 1 },
   },
   zoomBlur: {
-    hidden: { opacity: 0, scale: 0.7, filter: "blur(10px)" },
-    visible: { opacity: 1, scale: 1, filter: "blur(0px)" },
+    hidden: { opacity: 0, scale: 0.7 },
+    visible: { opacity: 1, scale: 1 },
   },
   slideUpFar: {
     hidden: { opacity: 0, y: 60 },

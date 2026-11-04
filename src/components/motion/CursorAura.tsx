@@ -26,11 +26,19 @@ const CursorAura = () => {
     let pressed = false;
     let visible = false;
     let raf = 0;
+    let running = false;
+    const start = () => {
+      if (!running && !document.hidden) {
+        running = true;
+        raf = requestAnimationFrame(tick);
+      }
+    };
 
     const onMove = (e: PointerEvent) => {
       tx = e.clientX;
       ty = e.clientY;
       hovering = !!(e.target as Element | null)?.closest?.(INTERACTIVE);
+      start();
       if (!visible) {
         visible = true;
         ax = rx = tx;
@@ -44,26 +52,37 @@ const CursorAura = () => {
       auraRef.current?.style.setProperty("opacity", "0");
       ringRef.current?.style.setProperty("opacity", "0");
     };
-    const onDown = () => (pressed = true);
-    const onUp = () => (pressed = false);
+    const onDown = () => {
+      pressed = true;
+      start();
+    };
+    const onUp = () => {
+      pressed = false;
+      start();
+    };
 
-    const tick = () => {
-      ax += (tx - ax) * 0.08;
-      ay += (ty - ay) * 0.08;
-      rx += (tx - rx) * 0.22;
-      ry += (ty - ry) * 0.22;
+    function tick() {
+      ax += (tx - ax) * 0.14;
+      ay += (ty - ay) * 0.14;
+      rx += (tx - rx) * 0.35;
+      ry += (ty - ry) * 0.35;
       const s = pressed ? 0.7 : hovering ? 1.9 : 1;
       if (auraRef.current) auraRef.current.style.transform = `translate3d(${ax - 300}px, ${ay - 300}px, 0)`;
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${rx - 16}px, ${ry - 16}px, 0) scale(${s})`;
         ringRef.current.dataset.hover = hovering ? "1" : "0";
       }
+      if (Math.abs(tx - ax) + Math.abs(ty - ay) < 0.5) {
+        running = false; // idle: stop until the mouse moves again
+        return;
+      }
       raf = requestAnimationFrame(tick);
-    };
+    }
 
     const onVis = () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden) raf = requestAnimationFrame(tick);
+      running = false;
+      start();
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -71,7 +90,6 @@ const CursorAura = () => {
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     document.addEventListener("visibilitychange", onVis);
-    raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);

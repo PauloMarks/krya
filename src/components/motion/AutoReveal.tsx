@@ -27,8 +27,7 @@ const AutoReveal = () => {
           const els = groups.get(e.target) || [];
           els.forEach((el) => {
             el.setAttribute("data-ar-in", "");
-            window.setTimeout(() => el.setAttribute("data-ar-done", ""), 1600);
-          });
+                      });
           groups.delete(e.target);
           io.unobserve(e.target);
         });

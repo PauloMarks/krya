@@ -30,19 +30,19 @@ const RouteCurtain = () => {
           className="absolute inset-0 origin-top bg-gradient-to-b from-primary/90 via-accent/80 to-gold/70"
           initial={{ scaleY: 1 }}
           animate={{ scaleY: 0 }}
-          transition={{ duration: 0.9, ease: easing.inOut, delay: 0.12 }}
+          transition={{ duration: 0.5, ease: easing.inOut, delay: 0.06 }}
         />
         <motion.div
           className="absolute inset-0 origin-top bg-background"
           initial={{ scaleY: 1 }}
           animate={{ scaleY: 0 }}
-          transition={{ duration: 0.75, ease: easing.inOut }}
+          transition={{ duration: 0.42, ease: easing.inOut }}
         />
         <motion.span
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-display italic text-5xl sm:text-7xl text-foreground"
           initial={{ opacity: 1, letterSpacing: "0.4em" }}
           animate={{ opacity: 0, letterSpacing: "0.05em" }}
-          transition={{ duration: 0.6, ease: easing.out }}
+          transition={{ duration: 0.35, ease: easing.out }}
         >
           KRYA
         </motion.span>
