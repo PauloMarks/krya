@@ -8,6 +8,7 @@ import Portfolio from "./pages/Portfolio";
 import ServicePage from "./pages/ServicePage";
 import NotFound from "./pages/NotFound";
 import HashScrollHandler from "./components/HashScrollHandler";
+import GlobalMotion from "./components/motion/GlobalMotion";
 
 const queryClient = new QueryClient();
 
@@ -18,6 +19,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <HashScrollHandler />
+        <GlobalMotion />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/portfolio" element={<Portfolio />} />
