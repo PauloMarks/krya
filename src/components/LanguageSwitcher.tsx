@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Globe } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 
 const languages = [
@@ -98,22 +99,23 @@ const LanguageSwitcher = () => {
   const current = languages.find((l) => l.code === currentLang);
 
   return (
-    <div ref={menuRef} className="fixed top-4 right-4 z-[9999]">
+    <div ref={menuRef} className="fixed top-4 right-4 z-[60]">
       {/* Toggle button */}
-      <motion.button
-        whileTap={{ scale: 0.9 }}
+      <Button variant="outline"
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 bg-card/90 backdrop-blur-sm border border-primary/30 rounded-full px-3 py-2 shadow-lg hover:border-primary/60 transition-colors"
         aria-label="Selecionar idioma"
+        aria-expanded={isOpen}
+        aria-controls="language-menu"
       >
         <span className="text-lg">{current?.flag}</span>
         <Globe className="w-4 h-4 text-primary" />
-      </motion.button>
+      </Button>
 
       {/* Dropdown */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <motion.div id="language-menu"
             initial={{ opacity: 0, y: -8, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.95 }}
@@ -121,10 +123,10 @@ const LanguageSwitcher = () => {
             className="absolute top-full right-0 mt-2 bg-card/95 backdrop-blur-md border border-primary/20 rounded-xl shadow-2xl overflow-hidden min-w-[180px]"
           >
             {languages.map((lang) => (
-              <button
+              <Button variant="ghost"
                 key={lang.code}
                 onClick={() => selectLanguage(lang.code)}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-primary/10 ${
+                className={`w-full justify-start h-auto rounded-none flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-primary/10 ${
                   currentLang === lang.code
                     ? "bg-primary/15 text-primary font-semibold"
                     : "text-foreground"
@@ -132,7 +134,7 @@ const LanguageSwitcher = () => {
               >
                 <span className="text-xl">{lang.flag}</span>
                 <span className="font-heading tracking-wide">{lang.label}</span>
-              </button>
+              </Button>
             ))}
           </motion.div>
         )}

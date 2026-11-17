@@ -17,7 +17,6 @@ export default function Hero() {
       <motion.div {...enter()} className="hero-overline"><span className="status-light" /><span className="type-label text-gold">Fábrica digital · Sistemas sob medida com IA</span></motion.div>
       <h1 className="master-wordmark" aria-label="KRYA">
         {"KRYA".split("").map((letter, i) => <span className="wordmark-mask" key={i}><motion.span initial={reduce ? false : { y: "105%", rotateX: 35 }} animate={{ y: 0, rotateX: 0 }} transition={{ duration: .45, delay: i * .04, ease: easing.out }}>{letter}</motion.span></span>)}
-        <span className="wordmark-mark" aria-hidden="true">®</span>
       </h1>
       <motion.p {...enter(.12)} className="hero-promise">Seu sistema pronto<br className="hidden sm:block" /> em <em>até 30 dias.</em></motion.p>
       <motion.p {...enter(.18)} className="type-body-lg text-muted-foreground mt-4">Sem dor de cabeça. Sem surpresas.</motion.p>

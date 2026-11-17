@@ -8,7 +8,7 @@ const HashScrollHandler = () => {
   useEffect(() => {
     scrolledRef.current = false;
 
-    if (!hash) return;
+    if (!hash) { window.scrollTo({ top: 0, behavior: "instant" }); return; }
 
     const id = hash.replace("#", "");
     const tryScroll = (smooth: boolean) => {

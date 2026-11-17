@@ -23,7 +23,7 @@ const ClickPulse = () => {
       if (!(e.target as Element | null)?.closest?.(INTERACTIVE)) return;
       const p = { id: ++id, x: e.clientX, y: e.clientY };
       setPulses((list) => [...list.slice(-4), p]);
-      window.setTimeout(() => setPulses((list) => list.filter((i) => i.id !== p.id)), 700);
+      window.setTimeout(() => setPulses((list) => list.filter((i) => i.id !== p.id)), 400);
     };
     window.addEventListener("pointerdown", onDown, { passive: true });
     return () => window.removeEventListener("pointerdown", onDown);

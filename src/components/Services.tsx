@@ -197,10 +197,11 @@ const Services = () => {
                   <Button variant="ghost" size="icon" aria-label={`Ver plano ${i + 1}`}
                     key={i}
                     onClick={() => setCurrentPlanIndex(i)}
-                    className={`!h-7 !w-7 !p-0 rounded-full transition-colors ${
-                      i === currentPlanIndex ? "w-6 bg-primary" : "bg-muted-foreground/30"
+                    aria-pressed={i === currentPlanIndex}
+                    className={`!h-10 !w-10 !p-0 rounded-full transition-colors ${
+                      i === currentPlanIndex ? "text-primary" : "text-muted-foreground/30"
                     }`}
-                  />
+                  ><span className="w-2 h-2 bg-current rounded-full" /></Button>
                 ))}
               </div>
             </div>

@@ -25,11 +25,11 @@ export default function SiteHeader() {
   }, []);
 
   return (
-    <header className="site-header">
+    <><div className="h-20" aria-hidden="true" /><header className="site-header">
       <div className="section-container flex h-20 items-center justify-between gap-4 pr-24 sm:pr-28">
         <Link to="/#hero" className="flex shrink-0 items-center gap-3" aria-label="KRYA — início">
           <img src={kryaLogo} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
-          <span className="font-body text-lg font-bold text-foreground">KRYA<span className="ml-1 text-gold">®</span></span>
+          <span className="font-body text-lg font-bold text-foreground">KRYA</span>
         </Link>
         <nav aria-label="Navegação principal" className="hidden items-center gap-1 lg:flex">
           {links.map(link => <Button key={link.to} variant="ghost" asChild size="sm"><Link to={link.to} aria-current={location.pathname + location.hash === link.to ? "page" : undefined}>{link.label}</Link></Button>)}
@@ -41,6 +41,6 @@ export default function SiteHeader() {
         {links.map((link, index) => <Button key={link.to} asChild variant="ghost" className="h-16 w-full justify-between text-xl"><Link to={link.to}><span>{link.label}</span><span className="type-mono text-gold">0{index + 1}</span></Link></Button>)}
         <Button asChild className="my-4 w-full"><a href="https://wa.me/5561993086986" target="_blank" rel="noopener noreferrer">Vamos conversar <ArrowUpRight /></a></Button>
       </nav>}
-    </header>
+    </header></>
   );
 }

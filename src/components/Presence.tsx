@@ -2,6 +2,7 @@ import { ArrowRight, Globe, Settings, Search } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
 
 const sections = [
   {
@@ -38,7 +39,7 @@ const sections = [
 
 const Presence = () => {
   return (
-    <section className="py-12 sm:py-20 md:py-32 bg-background/85 relative z-[2]">
+    <section className="py-12 sm:py-20 md:py-24 bg-background/85 relative z-[2]">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container space-y-16 sm:space-y-24">
@@ -50,18 +51,10 @@ const Presence = () => {
               <div className={`flex flex-col ${isReversed ? "lg:flex-row-reverse" : "lg:flex-row"} gap-8 lg:gap-16 items-center max-w-5xl mx-auto`}>
                 {/* Icon/Visual side */}
                 <motion.div
-                  className="shrink-0 w-32 h-32 sm:w-40 sm:h-40 rounded-3xl bg-primary/10 border border-primary/30 flex items-center justify-center relative"
-                  whileHover={{ scale: 1.05 }}
-                  animate={{
-                    boxShadow: [
-                      "0 0 20px hsl(152  76%  50% / 0.1)",
-                      "0 0 40px hsl(152  76%  50% / 0.25)",
-                      "0 0 20px hsl(152  76%  50% / 0.1)",
-                    ],
-                  }}
+                  className="shrink-0 w-32 h-32 sm:w-40 sm:h-40 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center relative"
                   transition={{ duration: 3, repeat: Infinity }}
                 >
-                  <Icon className="w-16 h-16 sm:w-20 sm:h-20 text-primary icon-breathe" />
+                  <Icon className="w-16 h-16 sm:w-20 sm:h-20 text-primary " />
                 </motion.div>
 
                 {/* Content side */}
@@ -97,17 +90,7 @@ const Presence = () => {
                       </motion.p>
                     )}
                   </div>
-                  <motion.a
-                    href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-xl bg-primary/10 border border-primary/30 text-primary font-heading font-semibold text-sm hover:bg-primary/20 transition-all"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.97 }}
-                  >
-                    Solicitar Orçamento
-                    <ArrowRight className="w-4 h-4" />
-                  </motion.a>
+                  <Button asChild variant="outline" className="mt-6"><a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer">Solicitar Orçamento<ArrowRight /></a></Button>
                 </div>
               </div>
             </ScrollReveal>

@@ -481,7 +481,7 @@ function QuoteForm({ serviceName }: { serviceName: string }) {
         />
         </label>
       </div>
-      <label htmlFor="quote-investimento"><span className="field-label">Investimento previsto</span><select id="quote-investimento"
+      <label htmlFor="quote-investimento"><span className="field-label">Investimento previsto</span><select id="quote-investimento" aria-label="Investimento previsto"
         value={form.investimento}
         onChange={(e) => setForm({ ...form, investimento: e.target.value })}
         className={inputClass}

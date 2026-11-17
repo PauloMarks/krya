@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
-import RayBorder from "@/components/ui/ray-border";
 
 const WhatYouGet = () => {
   const packages = [
@@ -44,7 +43,7 @@ const WhatYouGet = () => {
   ];
 
   return (
-    <section className="py-12 sm:py-20 md:py-32 bg-background/85 relative z-[2] particle-dots">
+    <section className="py-12 sm:py-20 md:py-24 bg-background/85 relative z-[2] particle-dots">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
 
       <div className="section-container">
@@ -52,7 +51,7 @@ const WhatYouGet = () => {
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             O que você vai receber
           </span>
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
+          <h2 className="type-display-xl mb-4 sm:mb-6">
             <AnimatedText text="Tudo que seu negócio precisa" animation="cyber" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text=" em um só lugar." animation="neon" triggerOnScroll delay={0.5} />
@@ -64,23 +63,15 @@ const WhatYouGet = () => {
           {packages.map((pkg, index) => (
             <StaggerItem key={index} variant={index === 1 ? "zoomBlur" : "flipUp"}>
               <motion.div
-                className={`relative px-8 pb-8 pt-14 rounded-3xl border h-full card-holographic ${
+                className={`relative px-8 pb-8 pt-14 rounded-lg border h-full card-holographic ${
                   pkg.featured
                     ? "bg-gradient-card border-primary/40 glow-border-intense"
-                    : "bg-card border-border hover:border-primary/20 transition-all"
+                    : "bg-card border-border transition-all"
                 }`}
-                whileHover={{ y: -6, scale: 1.02, transition: { duration: 0.3 } }}
               >
                 {pkg.featured && (
                   <motion.div 
                     className="absolute top-4 left-1/2 z-20 flex min-h-8 max-w-[calc(100%-2rem)] -translate-x-1/2 items-center justify-center whitespace-nowrap rounded-full bg-primary px-4 py-2 text-center text-xs font-semibold leading-none text-primary-foreground shadow-lg shadow-primary/25"
-                    animate={{ 
-                      boxShadow: [
-                        "0 0 10px hsl(152  76%  50% / 0.3)",
-                        "0 0 25px hsl(152  76%  50% / 0.6)",
-                        "0 0 10px hsl(152  76%  50% / 0.3)",
-                      ]
-                    }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
                     Mais Popular
@@ -121,14 +112,7 @@ const WhatYouGet = () => {
         </StaggerContainer>
 
         <ScrollReveal delay={0.4} className="text-center mt-12">
-          <a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer">
-            <RayBorder>
-              <Button variant="hero3d" size="xl" className="group w-full">
-                Quero transformar minha ideia em lucro
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            </RayBorder>
-          </a>
+          <Button asChild variant="hero3d" size="xl" className="max-w-full h-auto"><a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas." target="_blank" rel="noopener noreferrer">Quero transformar minha ideia em lucro<ArrowRight /></a></Button>
         </ScrollReveal>
       </div>
     </section>

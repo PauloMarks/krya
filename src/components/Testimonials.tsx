@@ -2,7 +2,6 @@ import { Star, Quote } from "lucide-react";
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
-import TiltCard from "./TiltCard";
 import marcosImg from "@/assets/testimonial-marcos.jpg";
 import anaImg from "@/assets/testimonial-ana.jpg";
 import danielImg from "@/assets/testimonial-daniel.jpg";
@@ -33,13 +32,13 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="py-12 sm:py-20 md:py-32 bg-background/85 relative z-[2] scan-line-overlay">
+    <section className="py-12 sm:py-20 md:py-24 bg-background/85 relative z-[2] scan-line-overlay">
       <div className="section-container">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
             Provas Sociais
           </span>
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6">
+          <h2 className="type-display-xl mb-4 sm:mb-6">
             <AnimatedText text="O que nossos clientes" animation="matrix" triggerOnScroll />
             <span className="text-gradient">
               <AnimatedText text=" dizem" animation="neon" triggerOnScroll delay={0.4} />
@@ -50,9 +49,9 @@ const Testimonials = () => {
         <StaggerContainer className="grid md:grid-cols-3 gap-8" staggerDelay={0.15}>
           {testimonials.map((testimonial, index) => (
             <StaggerItem key={index} variant="zoomBlur">
-              <TiltCard>
+              <div className="h-full">
                 <motion.div 
-                  className="group p-5 sm:p-8 rounded-3xl bg-gradient-card border border-border hover:border-primary/30 transition-all duration-300 h-full card-holographic hover:shadow-[0_0_40px_hsl(152_76%_50%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
+                  className="group p-5 sm:p-8 rounded-lg bg-gradient-card border border-border transition-all duration-300 h-full card-holographic"
                 >
                   <motion.div
                     initial={{ rotate: 0 }}
@@ -72,7 +71,7 @@ const Testimonials = () => {
                         viewport={{ once: true }}
                         transition={{ delay: 0.3 + i * 0.1, type: "spring", stiffness: 300 }}
                       >
-                        <Star className="w-4 h-4 fill-primary text-primary" />
+                        <Star className="w-4 h-4 fill-star text-star" />
                       </motion.div>
                     ))}
                   </div>
@@ -84,13 +83,6 @@ const Testimonials = () => {
                   <div className="flex items-center gap-4">
                     <motion.div 
                       className="w-14 h-14 rounded-full overflow-hidden border-2 border-primary/30 shrink-0"
-                      animate={{ 
-                        boxShadow: [
-                          "0 0 10px hsl(152  76%  50% / 0.3)",
-                          "0 0 20px hsl(152  76%  50% / 0.5)",
-                          "0 0 10px hsl(152  76%  50% / 0.3)",
-                        ]
-                      }}
                       transition={{ duration: 2, repeat: Infinity, delay: index * 0.5 }}
                     >
                       <img 
@@ -105,11 +97,11 @@ const Testimonials = () => {
                     <div className="flex-1">
                       <p className="font-semibold">{testimonial.name}</p>
                       <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                      <p className="text-xs font-semibold text-primary mt-1">📈 {testimonial.result}</p>
+                      <p className="text-sm font-semibold text-gold mt-1">📈 {testimonial.result}</p>
                     </div>
                   </div>
                 </motion.div>
-              </TiltCard>
+              </div>
             </StaggerItem>
           ))}
         </StaggerContainer>

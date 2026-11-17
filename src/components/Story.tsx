@@ -52,9 +52,11 @@ const Story = () => {
               className="relative py-8 sm:py-10 border-t border-gold/30"
               transition={{ duration: 0.3 }}
             >
-
-                  </StaggerItem>
-                ))}
+              <span className="type-label text-gold block mb-4">A Big Idea</span>
+              <h3 className="type-h2 mb-6">"Infraestrutura Profissional<span className="text-gradient"> Instantânea."</span></h3>
+              <p className="type-body text-muted-foreground mb-8">Não vendemos serviços isolados. Vendemos a capacidade de turbinar seu negócio com tudo que ele precisa para crescer, de forma integrada, rápida e sem depender de dezenas de freelancers diferentes.</p>
+              <StaggerContainer className="grid grid-cols-1 sm:grid-cols-3 gap-4" staggerDelay={.04}>
+                {[{ icon: Lightbulb, label: "Ideias" }, { icon: Target, label: "Estratégia" }, { icon: Rocket, label: "Execução" }].map(item => <StaggerItem key={item.label} variant="scale"><div className="border-t border-border py-4"><item.icon className="w-6 h-6 text-primary mb-3" /><span className="text-sm font-medium">{item.label}</span></div></StaggerItem>)}
               </StaggerContainer>
             </motion.div>
           </ScrollReveal>

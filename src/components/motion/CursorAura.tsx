@@ -35,6 +35,7 @@ const CursorAura = () => {
     };
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       tx = e.clientX;
       ty = e.clientY;
       hovering = !!(e.target as Element | null)?.closest?.(INTERACTIVE);
