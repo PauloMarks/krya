@@ -9,6 +9,8 @@ import ServicePage from "./pages/ServicePage";
 import NotFound from "./pages/NotFound";
 import HashScrollHandler from "./components/HashScrollHandler";
 import GlobalMotion from "./components/motion/GlobalMotion";
+import SiteHeader from "./components/SiteHeader";
+import LanguageSwitcher from "./components/LanguageSwitcher";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +22,8 @@ const App = () => (
       <BrowserRouter>
         <HashScrollHandler />
         <GlobalMotion />
+        <SiteHeader />
+        <LanguageSwitcher />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/portfolio" element={<Portfolio />} />

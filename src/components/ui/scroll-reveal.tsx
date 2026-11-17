@@ -1,4 +1,4 @@
-import { motion, useInView, Variants } from "framer-motion";
+import { motion, useInView, useReducedMotion, Variants } from "framer-motion";
 import { useRef, ReactNode } from "react";
 
 interface ScrollRevealProps {
@@ -59,16 +59,17 @@ export const ScrollReveal = ({
 }: ScrollRevealProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once, margin: "-50px" });
+  const reduce = useReducedMotion();
 
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      initial={reduce ? false : "hidden"}
+      animate={reduce || isInView ? "visible" : "hidden"}
       variants={variants[variant]}
       transition={{
-        duration: duration,
-        delay,
+        duration: reduce ? 0 : Math.min(duration, .35),
+        delay: reduce ? 0 : Math.min(delay, .2),
         ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
@@ -93,16 +94,17 @@ export const StaggerContainer = ({
 }: StaggerContainerProps) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once, margin: "-50px" });
+  const reduce = useReducedMotion();
 
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
-      animate={isInView ? "visible" : "hidden"}
+      initial={reduce ? false : "hidden"}
+      animate={reduce || isInView ? "visible" : "hidden"}
       variants={{
         visible: {
           transition: {
-            staggerChildren: staggerDelay,
+            staggerChildren: reduce ? 0 : Math.min(staggerDelay, .05),
           },
         },
       }}
@@ -122,11 +124,12 @@ export const StaggerItem = ({
   className?: string;
   variant?: "fade" | "slideUp" | "slideLeft" | "slideRight" | "scale" | "blur" | "flipUp" | "zoomBlur" | "slideUpFar";
 }) => {
+  const reduce = useReducedMotion();
   return (
     <motion.div
       variants={variants[variant]}
       transition={{
-        duration: 0.4,
+        duration: reduce ? 0 : .3,
         ease: [0.16, 1, 0.3, 1],
       }}
       className={className}

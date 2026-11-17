@@ -12,7 +12,7 @@ const AuroraBackground = () => {
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
       {/* Deep vignette base */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(222_47%_10%)_0%,hsl(222_47%_4%)_55%,hsl(222_60%_2%)_100%)]" />
+      <div className="absolute inset-0 bg-background" />
 
       {/* Aurora ribbons */}
       <div className="aurora-ribbon aurora-ribbon-1" />

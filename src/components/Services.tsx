@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { 
   Search,
   Check,
@@ -20,9 +20,8 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
-import AnimatedText from "./AnimatedText";
+import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import RayBorder from "@/components/ui/ray-border";
 import { servicesData, type PricingPlan } from "@/data/servicesData";
 
 
@@ -30,7 +29,6 @@ const Services = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedService, setSelectedService] = useState(0);
   const [currentPlanIndex, setCurrentPlanIndex] = useState(0);
-  const carouselRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -74,45 +72,16 @@ const Services = () => {
     )}`;
 
   return (
-    <section id="servicos" className="py-12 sm:py-20 md:py-32 bg-gradient-hero relative z-[2] overflow-hidden">
+    <section id="servicos" className="py-12 sm:py-20 md:py-24 bg-gradient-hero relative z-[2] overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line" />
-      <div className="absolute inset-0 bg-[linear-gradient(hsl(152_76%_50%/0.015)_1px,transparent_1px),linear-gradient(90deg,hsl(152_76%_50%/0.015)_1px,transparent_1px)] bg-[size:32px_32px]" />
+      <div className="absolute inset-0 master-grid" />
 
       <div className="section-container relative z-10">
         {/* Section header */}
-        <ScrollReveal className="text-center max-w-3xl mx-auto mb-12">
-          {/* Glowing badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/5 mb-6"
-          >
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="type-label text-primary">Serviços</span>
-          </motion.div>
-
-          {/* Main title — editorial display */}
-          <h2 className="type-display-xl mb-6">
-            <AnimatedText text="Soluções " animation="cyber" triggerOnScroll />
-            <br className="hidden sm:block" />
-            <span className="relative inline-block">
-              <span className="text-gradient">
-                <AnimatedText text="sob medida" animation="neon" triggerOnScroll delay={0.3} />
-              </span>
-              <motion.span
-                className="absolute -bottom-2 left-0 right-0 h-1 rounded-full bg-gradient-to-r from-transparent via-primary to-transparent"
-                initial={{ scaleX: 0, opacity: 0 }}
-                whileInView={{ scaleX: 1, opacity: 0.7 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.8, duration: 0.8 }}
-              />
-            </span>
-          </h2>
-
-          <p className="type-body-lg text-muted-foreground max-w-xl mx-auto">
-            Cada serviço é projetado para gerar resultado real. Escolha o ideal para o seu negócio.
-          </p>
+        <ScrollReveal className="mb-10 sm:mb-14">
+          <div className="flex justify-between items-center border-b border-border pb-5 mb-8"><span className="type-label text-gold">Soluções sob medida</span><span className="type-mono text-muted-foreground">KRYA / Serviços</span></div>
+          <h2 className="type-display-xl">Nossos serviços.<br /><em className="font-editorial text-gold">Sua próxima conquista.</em></h2>
+          <p className="type-body-lg text-muted-foreground max-w-xl mt-6">Cada serviço é projetado para gerar resultado real. Escolha o ideal para o seu negócio.</p>
         </ScrollReveal>
 
         {/* Search bar */}
@@ -122,12 +91,13 @@ const Services = () => {
             <input
               type="text"
               placeholder="Pesquisar serviço..."
+              aria-label="Pesquisar serviço"
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value);
                 setSelectedService(0);
               }}
-              className="w-full pl-11 pr-4 py-3 glass-premium spec-sweep luxe-hover rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-sm"
+              className="w-full pl-11 pr-4 py-3 master-field rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-sm"
             />
           </div>
         </ScrollReveal>
@@ -135,39 +105,34 @@ const Services = () => {
         {/* Service category pills */}
         <ScrollReveal className="mb-8">
           <div
-            ref={carouselRef}
-            className="flex gap-2 sm:gap-3 overflow-x-auto pb-3 scrollbar-hide justify-start sm:justify-center flex-wrap sm:flex-nowrap"
+            className="master-filters pb-3"
           >
             {filteredServices.map((service, index) => {
               const Icon = service.icon;
               const isActive = index === selectedService;
               return (
-                <motion.button
+                <Button
                   key={service.name}
                   onClick={() => handleServiceSelect(index)}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className={`flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all shrink-0 ${
-                    isActive
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30"
-                      : "bg-card/60 border border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
-                  }`}
+                  variant={isActive ? "chrome" : "outline"}
+                  aria-pressed={isActive}
+                  className="text-sm"
                 >
                   <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   {service.name}
-                </motion.button>
+                </Button>
               );
             })}
           </div>
         </ScrollReveal>
 
         {/* Service detail panel */}
-        <AnimatePresence mode="wait">
+        {!currentService ? <div className="py-12 border-y border-border text-center text-muted-foreground" role="status">Nenhum serviço encontrado.</div> : <AnimatePresence mode="wait">
           <motion.div
             key={currentService?.name}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3 }}
             className="max-w-5xl mx-auto"
           >
@@ -210,29 +175,29 @@ const Services = () => {
 
               {plans.length > 1 && (
                 <>
-                  <button
+                  <Button variant="outline" size="icon" aria-label="Plano anterior"
                     onClick={prevPlan}
                     disabled={currentPlanIndex === 0}
                     className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 w-8 h-8 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground disabled:opacity-30 transition-opacity z-10"
                   >
                     <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="outline" size="icon" aria-label="Próximo plano"
                     onClick={nextPlan}
                     disabled={currentPlanIndex === plans.length - 1}
                     className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 w-8 h-8 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground disabled:opacity-30 transition-opacity z-10"
                   >
                     <ChevronRight className="w-4 h-4" />
-                  </button>
+                  </Button>
                 </>
               )}
 
               <div className="flex justify-center gap-2 mt-6">
                 {plans.map((_, i) => (
-                  <button
+                  <Button variant="ghost" size="icon" aria-label={`Ver plano ${i + 1}`}
                     key={i}
                     onClick={() => setCurrentPlanIndex(i)}
-                    className={`w-2 h-2 rounded-full transition-all ${
+                    className={`!h-7 !w-7 !p-0 rounded-full transition-colors ${
                       i === currentPlanIndex ? "w-6 bg-primary" : "bg-muted-foreground/30"
                     }`}
                   />
@@ -256,7 +221,7 @@ const Services = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
-                className="glass-premium spec-sweep luxe-hover rounded-xl p-5"
+                className="master-field rounded-lg p-5"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <Users className="w-4 h-4 text-primary" />
@@ -269,7 +234,7 @@ const Services = () => {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.15 }}
-                className="glass-premium spec-sweep luxe-hover rounded-xl p-5"
+                className="master-field rounded-lg p-5"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <TrendingUp className="w-4 h-4 text-primary" />
@@ -292,11 +257,11 @@ const Services = () => {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 + i * 0.1 }}
-                    className="glass-premium luxe-hover rounded-xl p-5 relative group hover:border-primary/40 transition-colors"
+                    className="glass-premium rounded-xl p-5 relative group hover:border-primary/40 transition-colors"
                   >
                     <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-xl" />
                     <div className="flex items-center gap-2 mb-3">
-                      <span className="w-7 h-7 rounded-full bg-primary/15 text-primary type-label flex items-center justify-center">
+                      <span className="shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary type-label flex items-center justify-center">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <h4 className="type-h4 text-foreground">{mod.title}</h4>
@@ -329,11 +294,11 @@ const Services = () => {
             >
               <Quote className="absolute top-4 right-4 w-8 h-8 text-primary/10" />
               <div className="flex items-center gap-2 mb-3">
-                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+                <Star className="w-4 h-4 text-star fill-star" />
+                <Star className="w-4 h-4 text-star fill-star" />
+                <Star className="w-4 h-4 text-star fill-star" />
+                <Star className="w-4 h-4 text-star fill-star" />
+                <Star className="w-4 h-4 text-star fill-star" />
                 <span className="type-caption text-muted-foreground ml-1">Caso real</span>
               </div>
               <p className="type-body-lg type-editorial-italic text-foreground mb-4">
@@ -367,7 +332,7 @@ const Services = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="flex items-start gap-3 glass-premium spec-sweep luxe-hover rounded-xl p-4"
+                className="flex items-start gap-3 master-field rounded-lg p-4"
               >
                 <Clock className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
@@ -380,7 +345,7 @@ const Services = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35 }}
-                className="flex items-start gap-3 glass-premium spec-sweep luxe-hover rounded-xl p-4"
+                className="flex items-start gap-3 master-field rounded-lg p-4"
               >
                 <DollarSign className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
@@ -394,7 +359,7 @@ const Services = () => {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="flex items-start gap-3 glass-premium spec-sweep luxe-hover rounded-xl p-4"
+                className="flex items-start gap-3 master-field rounded-lg p-4"
               >
                 <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
@@ -407,23 +372,14 @@ const Services = () => {
 
             {/* Link to full page */}
             <div className="mt-8 text-center">
-              <RayBorder rounded="rounded-xl" className="inline-block">
-                <Link
-                  to={`/servicos/${currentService.slug}`}
-                  className="relative z-10 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-card/60 text-primary font-heading font-semibold text-sm uppercase tracking-wider hover:bg-primary/10 transition-all group"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  Ver página completa com orçamento
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </RayBorder>
+              <Button asChild variant="outline" size="lg" className="max-w-full h-auto"><Link to={`/servicos/${currentService.slug}`}><ExternalLink />Ver página completa com orçamento<ArrowRight /></Link></Button>
             </div>
           </motion.div>
-        </AnimatePresence>
+        </AnimatePresence>}
 
         {/* WhatsApp contact */}
         <ScrollReveal className="mt-16 text-center">
-          <div className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl bg-card/40 border border-primary/20 glow-border">
+          <div className="inline-flex flex-wrap justify-center items-center gap-3 px-6 py-4 rounded-2xl bg-card/40 border border-primary/20 glow-border">
             <MessageCircle className="w-5 h-5 text-primary" />
             <span className="text-muted-foreground text-sm">Dúvidas? Fale direto:</span>
             <a
@@ -452,8 +408,7 @@ function PricingCard({
 }) {
   return (
     <motion.div
-      whileHover={{ y: -4 }}
-      className={`glass-premium luxe-hover relative rounded-2xl px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 h-full flex flex-col ${
+      className={`glass-premium relative rounded-2xl px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 h-full flex flex-col ${
         plan.popular ? "shadow-lg shadow-primary/10" : ""
       }`}
     >
@@ -485,22 +440,7 @@ function PricingCard({
         ))}
       </div>
 
-      <RayBorder rounded="rounded-xl">
-        <a
-          href={whatsappLink(serviceName, plan.name)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`relative z-10 group flex items-center justify-center gap-2 w-full text-center py-4 rounded-xl type-label transition-all ${
-            plan.popular
-              ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
-              : "bg-card border-0 text-primary hover:bg-primary/10"
-          }`}
-        >
-          <MessageCircle className="w-4 h-4" />
-          Contratar Agora
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </a>
-      </RayBorder>
+      <Button asChild variant={plan.popular ? "hero3d" : "outline"} size="lg" className="w-full"><a href={whatsappLink(serviceName, plan.name)} target="_blank" rel="noopener noreferrer"><MessageCircle />Contratar Agora<ArrowRight /></a></Button>
     </motion.div>
   );
 }

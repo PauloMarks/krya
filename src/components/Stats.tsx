@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 function useCountUp(target: number, duration = 2000, trigger = false) {
   const [count, setCount] = useState(0);
+  const reduce = useReducedMotion();
   const ref = useRef<number | null>(null);
 
   useEffect(() => {
     if (!trigger) return;
+    if (reduce) { setCount(target); return; }
     const start = performance.now();
     const step = (now: number) => {
       const progress = Math.min((now - start) / duration, 1);
@@ -20,7 +22,7 @@ function useCountUp(target: number, duration = 2000, trigger = false) {
     };
     ref.current = requestAnimationFrame(step);
     return () => { if (ref.current) cancelAnimationFrame(ref.current); };
-  }, [target, duration, trigger]);
+  }, [target, duration, trigger, reduce]);
 
   return count;
 }
@@ -43,7 +45,7 @@ function GaugeRing({ progress, strokeWidth = 3 }: { progress: number; strokeWidt
       <circle
         cx={size / 2} cy={size / 2} r={radius}
         fill="none"
-        stroke="hsl(152  76%  50% / 0.1)"
+        stroke="hsl(var(--primary) / .1)"
         strokeWidth={strokeWidth}
       />
       <motion.circle
@@ -55,13 +57,12 @@ function GaugeRing({ progress, strokeWidth = 3 }: { progress: number; strokeWidt
         strokeDasharray={circumference}
         initial={{ strokeDashoffset: circumference }}
         animate={{ strokeDashoffset: offset }}
-        transition={{ duration: 2, ease: "easeOut" }}
-        style={{ filter: "drop-shadow(0 0 6px hsl(152  76%  50% / 0.5))" }}
+        transition={{ duration: .65, ease: "easeOut" }}
       />
       <defs>
         <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="hsl(152  76%  50%)" />
-          <stop offset="100%" stopColor="hsl(145  70%  42%)" />
+          <stop offset="0%" stopColor="hsl(var(--primary))" />
+          <stop offset="100%" stopColor="hsl(var(--gold))" />
         </linearGradient>
       </defs>
     </svg>
@@ -71,7 +72,7 @@ function GaugeRing({ progress, strokeWidth = 3 }: { progress: number; strokeWidt
 function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number }) {
   const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const count = useCountUp(stat.value, 2000, visible);
+  const count = useCountUp(stat.value, 650, visible);
 
   useEffect(() => {
     const el = ref.current;
@@ -93,7 +94,7 @@ function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number })
       initial={{ opacity: 0, y: 40, scale: 0.85 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.15, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ delay: index * 0.04, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="relative flex items-center justify-center w-[88px] h-[88px] sm:w-[100px] sm:h-[100px] mb-4">
         <GaugeRing progress={progress} strokeWidth={3} />
@@ -111,12 +112,6 @@ function StatCard({ stat, index }: { stat: typeof statsData[0]; index: number })
 const Stats = () => {
   return (
     <section className="py-12 sm:py-20 md:py-28 bg-background/85 relative z-[2] overflow-hidden">
-      <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/5 rounded-full blur-3xl"
-        animate={{ opacity: [0.2, 0.4, 0.2] }}
-        transition={{ duration: 5, repeat: Infinity }}
-      />
-
       <div className="section-container relative z-10">
         <ScrollReveal className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <span className="text-primary text-sm font-semibold tracking-wider uppercase mb-4 block">
@@ -135,7 +130,6 @@ const Stats = () => {
             <motion.div
               key={index}
               className="rounded-2xl bg-card/50 border border-border hover:border-primary/30 transition-all hover:shadow-[0_0_40px_hsl(152_76%_50%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
-              whileHover={{ scale: 1.03, transition: { duration: 0.3 } }}
             >
               <StatCard stat={stat} index={index} />
             </motion.div>

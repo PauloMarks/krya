@@ -1,7 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import { servicesData } from "@/data/servicesData";
 import { motion } from "framer-motion";
-import RayBorder from "@/components/ui/ray-border";
+import { Button } from "@/components/ui/button";
+import Footer from "@/components/Footer";
 import {
   ArrowLeft,
   Check,
@@ -45,10 +46,10 @@ const ServicePage = () => {
   const Icon = service.icon;
 
   return (
-    <main className="min-h-screen bg-background pb-16">
+    <main className="master-service-page min-h-screen bg-background pb-16">
       {/* Hero */}
-      <section className="relative py-12 sm:py-20 bg-gradient-hero overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(hsl(152_76%_50%/0.02)_1px,transparent_1px),linear-gradient(90deg,hsl(152_76%_50%/0.02)_1px,transparent_1px)] bg-[size:32px_32px]" />
+      <section className="relative master-service-hero py-12 sm:py-20 overflow-hidden">
+        <div className="absolute inset-0 master-grid" />
         <div className="section-container relative z-10">
           <Link
             to="/#servicos"
@@ -68,7 +69,7 @@ const ServicePage = () => {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4"
+            className="type-display-xl text-foreground mb-4"
           >
             {service.name}
           </motion.h1>
@@ -97,13 +98,7 @@ const ServicePage = () => {
             transition={{ delay: 0.3 }}
             className="flex flex-wrap gap-4 mt-8"
           >
-            <a
-              href="#orcamento"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-xl font-heading font-bold text-sm uppercase tracking-wider hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
-            >
-              <Send className="w-4 h-4" />
-              Solicitar Orçamento
-            </a>
+            <Button asChild size="lg"><a href="#orcamento"><Send />Solicitar Orçamento</a></Button>
             <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-card/50 border border-border">
               <Clock className="w-4 h-4 text-primary" />
               <span className="text-sm text-muted-foreground">Prazo: <strong className="text-foreground">{service.deadline}</strong></span>
@@ -153,7 +148,7 @@ const ServicePage = () => {
               <Package className="w-4 h-4 text-primary" />
               <span className="text-primary text-xs font-semibold uppercase tracking-wider">O Que Você Recebe</span>
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-foreground">3 Módulos de Entrega</h2>
+            <h2 className="type-h2 text-foreground">3 Módulos de Entrega</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -199,7 +194,7 @@ const ServicePage = () => {
               <Star className="w-4 h-4 text-primary" />
               <span className="text-primary text-xs font-semibold uppercase tracking-wider">Caso de Sucesso</span>
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-foreground">Resultado Real de Quem Contratou</h2>
+            <h2 className="type-h2 text-foreground">Resultado Real de Quem Contratou</h2>
           </div>
 
           <motion.div
@@ -212,7 +207,7 @@ const ServicePage = () => {
             
             <div className="flex items-center gap-1 mb-4">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 text-yellow-500 fill-yellow-500" />
+                <Star key={i} className="w-5 h-5 text-star fill-star" />
               ))}
             </div>
             
@@ -291,7 +286,7 @@ const ServicePage = () => {
       <section className="py-12 sm:py-16">
         <div className="section-container">
           <div className="text-center mb-10">
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-foreground">Escolha Seu Plano</h2>
+            <h2 className="type-h2 text-foreground">Escolha Seu Plano</h2>
             <p className="text-muted-foreground mt-2">Pagamento único. Sem mensalidade. Sem surpresas.</p>
           </div>
 
@@ -306,7 +301,6 @@ const ServicePage = () => {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  whileHover={{ y: -4 }}
                   className={`relative rounded-2xl border px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 transition-all flex flex-col ${
                     plan.popular
                       ? "bg-card/80 border-primary/50 shadow-lg shadow-primary/10"
@@ -337,22 +331,7 @@ const ServicePage = () => {
                     ))}
                   </div>
 
-                  <RayBorder rounded="rounded-xl">
-                    <a
-                      href={`https://wa.me/5561993086986?text=${whatsappMsg}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`group flex items-center justify-center gap-2 w-full py-4 rounded-xl font-heading font-bold text-sm uppercase tracking-wider transition-all ${
-                        plan.popular
-                          ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
-                          : "bg-card border-0 text-primary hover:bg-primary/10"
-                      }`}
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      Contratar Agora
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </a>
-                  </RayBorder>
+                  <Button asChild variant={plan.popular ? "hero3d" : "outline"} size="lg" className="w-full"><a href={`https://wa.me/5561993086986?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer"><MessageCircle />Contratar Agora<ArrowRight /></a></Button>
                 </motion.div>
               );
             })}
@@ -369,7 +348,7 @@ const ServicePage = () => {
                 <Send className="w-4 h-4 text-primary" />
                 <span className="text-primary text-xs font-semibold uppercase tracking-wider">Orçamento Grátis</span>
               </div>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-foreground">
+              <h2 className="type-h2 text-foreground">
                 Solicite um Orçamento para {service.name}
               </h2>
               <p className="text-muted-foreground mt-2">Preencha o formulário e receba uma proposta personalizada via WhatsApp.</p>
@@ -404,6 +383,7 @@ const ServicePage = () => {
         </div>
       </section>
 
+      <Footer />
       <WhatsAppButton />
       <BottomNav />
     </main>
@@ -442,46 +422,66 @@ function QuoteForm({ serviceName }: { serviceName: string }) {
   };
 
   const inputClass =
-    "w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all text-sm";
+    "master-field placeholder:text-muted-foreground";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label htmlFor="quote-nome"><span className="field-label">Seu nome *</span>
         <input
           type="text"
           placeholder="Seu nome *"
           required
+          id="quote-nome"
+          aria-label="Seu nome *"
+          autoComplete="name"
           value={form.nome}
           onChange={(e) => setForm({ ...form, nome: e.target.value })}
           className={inputClass}
         />
+        </label>
+        <label htmlFor="quote-email"><span className="field-label">Seu email *</span>
         <input
           type="email"
           placeholder="Seu email *"
           required
+          id="quote-email"
+          aria-label="Seu email *"
+          autoComplete="email"
           value={form.email}
           onChange={(e) => setForm({ ...form, email: e.target.value })}
           className={inputClass}
         />
+        </label>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label htmlFor="quote-telefone"><span className="field-label">Telefone / WhatsApp *</span>
         <input
           type="tel"
           placeholder="Telefone / WhatsApp *"
           required
+          id="quote-telefone"
+          aria-label="Telefone / WhatsApp *"
+          autoComplete="tel"
           value={form.telefone}
           onChange={(e) => setForm({ ...form, telefone: e.target.value })}
           className={inputClass}
         />
+        </label>
+        <label htmlFor="quote-segmento"><span className="field-label">Segmento da empresa</span>
         <input
           type="text"
           placeholder="Segmento da empresa"
+          id="quote-segmento"
+          aria-label="Segmento da empresa"
+          autoComplete="organization"
           value={form.segmento}
           onChange={(e) => setForm({ ...form, segmento: e.target.value })}
           className={inputClass}
         />
+        </label>
       </div>
-      <select
+      <label htmlFor="quote-investimento"><span className="field-label">Investimento previsto</span><select id="quote-investimento"
         value={form.investimento}
         onChange={(e) => setForm({ ...form, investimento: e.target.value })}
         className={inputClass}
@@ -492,29 +492,18 @@ function QuoteForm({ serviceName }: { serviceName: string }) {
         <option value="R$ 1.000 a R$ 3.000">R$ 1.000 a R$ 3.000</option>
         <option value="R$ 3.000 a R$ 5.000">R$ 3.000 a R$ 5.000</option>
         <option value="Acima de R$ 5.000">Acima de R$ 5.000</option>
-      </select>
-      <textarea
+      </select></label>
+      <label htmlFor="quote-mensagem"><span className="field-label">Sobre seu projeto</span><textarea id="quote-mensagem"
         placeholder="Conte mais sobre seu projeto e necessidades..."
         rows={4}
         value={form.mensagem}
         onChange={(e) => setForm({ ...form, mensagem: e.target.value })}
         className={inputClass + " resize-none"}
-      />
+      /></label>
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span className="text-muted-foreground/60">{form.mensagem.length}/1000</span>
       </div>
-      <RayBorder rounded="rounded-xl">
-        <motion.button
-          type="submit"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full flex items-center justify-center gap-3 py-4 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-sm uppercase tracking-wider hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
-        >
-          <MessageCircle className="w-5 h-5" />
-          Enviar via WhatsApp
-          <ArrowRight className="w-4 h-4" />
-        </motion.button>
-      </RayBorder>
+      <Button type="submit" size="lg" className="w-full"><MessageCircle />Enviar via WhatsApp<ArrowRight /></Button>
       <p className="text-xs text-center text-muted-foreground">
         Ao enviar, você será redirecionado para o WhatsApp com os dados preenchidos.
       </p>

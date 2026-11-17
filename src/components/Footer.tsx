@@ -8,14 +8,8 @@ const Footer = () => {
   const whatsappLink = "https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas.";
 
   return (
-    <footer className="pt-12 sm:pt-16 pb-24 bg-card border-t border-primary/20 relative overflow-hidden">
+    <footer className="pt-12 sm:pt-16 pb-24 bg-background border-t border-primary/20 relative overflow-hidden">
       <div className="absolute top-0 left-0 right-0 neon-line-animated" />
-
-      <motion.div
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-primary/5 rounded-full blur-3xl"
-        animate={{ opacity: [0.2, 0.4, 0.2] }}
-        transition={{ duration: 4, repeat: Infinity }}
-      />
 
       <div className="section-container relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-8 mb-12">
@@ -62,8 +56,8 @@ const Footer = () => {
             </h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               {[
-                { label: "Home", href: "#hero" },
-                { label: "Serviços", href: "#servicos" },
+                { label: "Home", href: "/#hero" },
+                { label: "Serviços", href: "/#servicos" },
                 { label: "Portfólio", href: "/portfolio" },
                 { label: "Contato", href: whatsappLink, external: true },
                 { label: "Política de Privacidade", href: "#" },

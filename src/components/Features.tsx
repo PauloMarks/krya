@@ -5,8 +5,7 @@ import {
 import { ScrollReveal, StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import AnimatedText from "./AnimatedText";
 import { motion } from "framer-motion";
-import RayBorder from "@/components/ui/ray-border";
-import SpotlightCard from "./SpotlightCard";
+import { Button } from "@/components/ui/button";
 
 const features = [
   { icon: Cpu, title: "Tecnologia de Ponta", description: "Utilizamos tecnologias modernas para entregar soluções seguras, estáveis e eficientes." },
@@ -47,47 +46,32 @@ const Features = () => {
             const Icon = feature.icon;
             return (
               <StaggerItem key={index} variant={index % 3 === 0 ? "flipUp" : index % 3 === 1 ? "zoomBlur" : "slideUp"}>
-                <SpotlightCard className="rounded-2xl h-full">
+                <div className="h-full">
                   <motion.div
-                    className="group p-5 sm:p-6 rounded-2xl bg-card/50 border border-border hover:border-primary/40 transition-all duration-300 h-full text-center hover:shadow-[0_0_40px_hsl(152_76%_50%/0.12),0_8px_32px_rgba(0,0,0,0.4)]"
-                    whileHover={{ y: -6, scale: 1.03, transition: { duration: 0.3 } }}
+                    className="p-5 sm:p-6 border-t border-border h-full text-left"
                   >
                     <motion.div
-                      className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors"
-                      whileHover={{ rotate: [0, -10, 10, 0] }}
+                      className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 transition-colors"
                       transition={{ duration: 0.5 }}
                     >
                       <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
                     </motion.div>
-                    <h3 className="font-heading font-semibold text-sm sm:text-base mb-2 text-foreground">
+                    <h3 className="type-h4 mb-2 text-foreground">
                       {feature.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    <p className="type-body text-muted-foreground leading-relaxed">
                       {feature.description}
                     </p>
                   </motion.div>
-                </SpotlightCard>
+                </div>
               </StaggerItem>
             );
           })}
         </StaggerContainer>
 
         <ScrollReveal delay={0.4} className="text-center mt-10 sm:mt-14">
-          <a
-            href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20site%20Krya%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20cria%C3%A7%C3%A3o%20de%20sites-saas-sistemas."
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <RayBorder rounded="rounded-xl">
-              <motion.button
-                className="px-8 py-4 rounded-xl bg-primary text-primary-foreground font-heading font-bold text-base sm:text-lg shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-shadow w-full"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                Falar com Especialista
-              </motion.button>
-            </RayBorder>
-          </a>
+
+            <Button asChild size="lg"><a href="https://wa.me/5561993086986" target="_blank" rel="noopener noreferrer">Falar com Especialista</a></Button>
         </ScrollReveal>
       </div>
     </section>
