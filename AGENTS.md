@@ -6,7 +6,12 @@
 - Never put CSS `filter: blur()` on elements that animate (e.g. aurora ribbons) or animate `filter` in framer-motion — use radial gradients / opacity instead; it was the main mobile scroll-jank cause.
 - Phones get no live `backdrop-filter` (overridden in `index.css`) — glass surfaces use near-opaque backgrounds there.
 - Every motion layer must respect `prefers-reduced-motion` and skip cursor effects on touch devices.
+- A shared MotionConfig respects the system motion preference across legacy Framer transitions; bespoke effects also handle the preference explicitly.
 - Shared navigation and language selection mount once inside the router; internal links use React Router so anchor links work from every page.
 - Material finishes and typography sizes belong in global semantic CSS tokens; Button variants carry metallic, chrome, glass and satin treatments to prevent divergent CTA styles.
-- Hero parallax is local and bounded, uses CSS properties without React scroll renders, pauses offscreen and skips touch/reduced-motion devices to keep scrolling inexpensive.
-- Portfolio details use the existing accessible Dialog primitive, and tilt uses motion values rather than React pointer state to preserve keyboard access and avoid frame-by-frame re-renders.
+- Hero parallax uses five independent, bounded depths defined in `src/lib/parallax.ts`; write CSS properties in one scheduled frame, pause offscreen, retain gentle scroll depth on touch, and stop for reduced motion to preserve cinematic depth without expensive renders.
+- Generated architectural imagery is decorative; product previews reuse existing portfolio assets and never imply new client work, while authentic portraits remain unchanged.
+- Chapter progression observes individual method steps without pinning or transforming whole sections, keeping normal scrolling and reading order intact.
+- Portfolio details use the existing accessible Dialog primitive; interaction effects stay on image/actions rather than the entire non-clickable article to preserve reading stability and keyboard access.
+- Animated gradient text paints each transformed word with the shared gradient and keeps glyph-safe mask bounds, preventing transparent words and clipped ascenders.
+- Ambient canvas uses shared CSS color tokens, caps density/resolution, freezes during scrolling and hidden tabs, and draws one static frame for reduced motion so atmosphere never competes with reading.

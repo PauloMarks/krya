@@ -1,5 +1,4 @@
-import { useRef } from "react";
-import { motion, useMotionValue, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -7,21 +6,12 @@ interface PortfolioCard3DProps {
   segment: { id: string; name: string; emoji: string; image: string; solutions: string[]; externalLink?: string };
   index: number;
   onClick: () => void;
+  featured?: boolean;
 }
 
-export default function PortfolioCard3D({ segment, index, onClick }: PortfolioCard3DProps) {
-  const ref = useRef<HTMLElement>(null);
+export default function PortfolioCard3D({ segment, index, onClick, featured = false }: PortfolioCard3DProps) {
   const reduce = useReducedMotion();
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-  const move = (event: React.PointerEvent<HTMLElement>) => {
-    if (reduce || event.pointerType !== "mouse") return;
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect) return;
-    rotateX.set(-((event.clientY - rect.top) / rect.height - .5) * 4);
-    rotateY.set(((event.clientX - rect.left) / rect.width - .5) * 4);
-  };
-  return <motion.article ref={ref} onPointerMove={move} onPointerLeave={() => { rotateX.set(0); rotateY.set(0); }} style={{ rotateX, rotateY }} className="portfolio-card" data-no-reveal initial={reduce ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "80px" }} transition={{ duration: .3, delay: Math.min(index * .025, .12) }}>
+  return <motion.article className={`portfolio-card ${featured ? "portfolio-featured" : ""}`} data-no-reveal initial={reduce ? false : { opacity: 0, y: 18, clipPath: "inset(0 0 12% 0)" }} whileInView={{ opacity: 1, y: 0, clipPath: "inset(0)" }} viewport={{ once: true, margin: "80px" }} transition={{ duration: .3, delay: Math.min(index * .025, .12) }}>
     <Button variant="ghost" onClick={onClick} className="portfolio-image-link h-auto rounded-none p-0" aria-label={`Ver detalhes de ${segment.name}`}><img src={segment.image} alt={segment.name} loading="lazy" width={800} height={500} /></Button>
     <div className="portfolio-card-body">
       <div className="flex justify-between items-center"><span className="portfolio-card-number">{String(index + 1).padStart(2, "0")}</span><span className="type-caption text-gold">{segment.externalLink ? "Demo disponível" : "Solução sob medida"}</span></div>

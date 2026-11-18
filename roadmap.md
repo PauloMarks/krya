@@ -1,4 +1,25 @@
-# KRYA Master — transformação visual
+# KRYA Ultimate — transformação cinematográfica
+
+- [x] Auditar a apresentação atual e os caminhos públicos.
+- [x] Reconstruir a abertura com cinco planos independentes e parallax adaptado ao celular.
+- [x] Diferenciar atmosferas, narrativa do método, portfólio e páginas de serviços.
+- [x] Refinar transições, materiais, navegação e telas compactas sem alterar dados.
+- [x] Executar verificações de navegação, orçamento, movimento e apresentação.
+- [x] Registrar entrega honesta e salvar alterações.
+- [x] Incorporar a versão Universal 3.0 à entrega em andamento, com relatório IMPLEMENTADO / TESTADO / APROVADO / NÃO VERIFICADO / PENDENTE e avaliação fundamentada.
+
+## Validação Ultimate 3.0
+
+- Início, portfólio e Landing Pages em 257, 320, 390, 768 e 1920 px; nove serviços em 257 px: sem rolagem horizontal e um H1 por página. Imagens da abertura não sobrepõem texto.
+- Cinco deslocamentos independentes em computador/toque; todos imóveis com movimento reduzido. Quatro testes automatizados aprovados.
+- Filtros (48 → 8 itens), detalhe/Escape, menu compacto/foco/fechamento, âncoras entre páginas e navegação inferior verificados.
+- Orçamento realista preenchido e visível; formulário vazio bloqueado, destino e seis campos da mensagem WhatsApp conferidos sem enviar mensagem.
+- Correções: palavras transparentes, máscaras de letras, compressão do nome em telas grandes, variável de iluminação e botão flutuante cobrindo conteúdo no celular.
+- Partículas pausam durante a rolagem. Amostra final de 149 intervalos: mediana 16,7 ms; p95 computador 66,6 ms / toque 33,3 ms. Sem promessa de 60 fps constantes.
+- Sem erros de execução na sessão final; compilação automática aprovada. Relatório entregue com avaliação editorial 88/100, não certificação.
+- Limites: tradução externa, recebimento real no WhatsApp, aparelhos físicos, auditoria WCAG/Lighthouse e autenticidade de provas sociais anteriores não certificados. Nova versão não publicada.
+
+## Etapa anterior
 
 - [x] Auditar páginas, navegação, identidade e efeitos existentes.
 - [x] Consolidar tipografia, materiais e estados no design system.
@@ -8,7 +29,7 @@
 - [x] Validar celular/computador, links, filtros, detalhes e orçamento via WhatsApp.
 - [x] Registrar entrega, limitações e salvar as alterações.
 
-## Validação
+## Validação da etapa anterior
 - Início, portfólio e páginas de serviço: sem rolagem horizontal em 320, 390, 768 e 1920 px; um H1 por página.
 - Busca vazia, troca de serviços, planos móveis, filtros, detalhe com fechamento por Escape, FAQ e navegação por menu verificados.
 - Formulário preenchido com dados de teste: mensagem de orçamento e telefone de destino confirmados antes de abrir o WhatsApp; nenhuma mensagem enviada.

@@ -50,7 +50,7 @@ const AutoReveal = () => {
       if (r.top < window.innerHeight) return; // already visible: never hide it
       if (el.tagName === "IMG") {
         if (r.width < 120 || r.height < 90) return; // skip icons, avatars, logos
-        el.dataset.ar = "img";
+        el.dataset.ar = el.closest("#equipe") ? "portrait" : "img";
       } else {
         el.dataset.ar = "h";
       }

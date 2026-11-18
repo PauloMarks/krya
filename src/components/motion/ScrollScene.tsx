@@ -14,7 +14,7 @@ interface ScrollSceneProps {
  * forced full-section repaints every frame and was the main cause of stutter.
  */
 const ScrollScene = ({ children, label }: ScrollSceneProps) => (
-  <div data-scene-label={label} className="relative z-[2]">
+  <div data-scene-label={label} data-chapter-tone={label === "Método" || label === "Entregas" ? "technical" : label === "Equipe" || label === "Contato" ? "warm" : "neutral"} className="relative z-[2]">
     {children}
   </div>
 );

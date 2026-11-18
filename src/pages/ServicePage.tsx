@@ -159,9 +159,9 @@ const ServicePage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="rounded-2xl bg-card/60 border border-border p-6 group hover:border-primary/40 transition-colors relative overflow-hidden"
+                className="rounded-2xl bg-card/60 border border-border p-6 relative overflow-hidden"
               >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-gold/40 to-transparent" />
                 <div className="flex items-center gap-3 mb-4">
                   <span className="w-8 h-8 rounded-full bg-primary/15 text-primary text-sm font-bold flex items-center justify-center">
                     {i + 1}
@@ -301,7 +301,8 @@ const ServicePage = () => {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className={`relative rounded-2xl border px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 transition-all flex flex-col ${
+                  data-recommended={plan.popular ? "true" : "false"}
+                  className={`pricing-surface relative rounded-2xl border px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 transition-all flex flex-col ${
                     plan.popular
                       ? "bg-card/80 border-primary/50 shadow-lg shadow-primary/10"
                       : "bg-card/40 border-border"

@@ -15,6 +15,6 @@ export default function AnimatedText({text,className = "",delay = 0,staggerDelay
   const words = text.split(" ");
   const hidden = animation === "scan" ? {opacity:0,clipPath:"inset(0 100% 0 0)"} : animation === "cyber" ? {opacity:0,rotateX:30,y:12} : animation === "slide" || animation === "glitch" ? {opacity:0,x:-12} : animation === "scale" || animation === "neon" ? {opacity:0,scale:.96} : {opacity:0,y:12};
   return <span ref={ref} className={className} aria-label={text}>
-    {words.map((word,i) => <span key={i}>{i > 0 && " "}<motion.span aria-hidden="true" className="inline-block" initial={reduce ? false : hidden} animate={shown ? {opacity:1,x:0,y:0,rotateX:0,scale:1,clipPath:"inset(0)"} : hidden} transition={{duration:reduce ? 0 : .3,delay:reduce ? 0 : Math.min(delay,.15)+Math.min(i*staggerDelay,.15),ease:easing.out}}>{word}</motion.span></span>)}
+    {words.map((word,i) => <span key={i}>{i > 0 && " "}<motion.span aria-hidden="true" className="animated-word inline-block" initial={reduce ? false : hidden} animate={shown ? {opacity:1,x:0,y:0,rotateX:0,scale:1,clipPath:"inset(-20% -2%)"} : hidden} transition={{duration:reduce ? 0 : .3,delay:reduce ? 0 : Math.min(delay,.15)+Math.min(i*staggerDelay,.15),ease:easing.out}}>{word}</motion.span></span>)}
   </span>;
 }

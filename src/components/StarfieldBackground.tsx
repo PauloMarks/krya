@@ -1,209 +1,70 @@
 import { useEffect, useRef } from "react";
 
-const GREEN: [number, number, number] = [59, 130, 246];
-const ORANGE: [number, number, number] = [249, 115, 22];
-
-const StarfieldBackground = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
-
+/** Decorative ambient field: preserves the last frame while the reader scrolls. */
+export default function StarfieldBackground() {
+  const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1 : 1.5);
-
-    const resize = () => {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
-
-    const isMobile = window.innerWidth < 768;
-    const starCount = isMobile ? 60 : 140;
-
-    const stars = Array.from({ length: starCount }, () => {
-      const isGreen = Math.random() < 0.6;
-      return {
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        size: Math.random() * 1.8 + 0.4,
-        opacity: Math.random() * 0.7 + 0.15,
-        speed: Math.random() * 0.6 + 0.1,
-        pulse: Math.random() * Math.PI * 2,
-        pulseSpeed: Math.random() * 0.04 + 0.01,
-        color: isGreen ? GREEN : ORANGE,
-      };
-    });
-
-    interface Comet {
-      x: number;
-      y: number;
-      length: number;
-      speed: number;
-      opacity: number;
-      angle: number;
-      life: number;
-      maxLife: number;
-      color: [number, number, number];
-      size: number;
-    }
-
-    const shootingStars: Comet[] = [];
-    const comets: Comet[] = [];
-
-    let lastTime = 0;
-    const fps = isMobile ? 30 : 45;
-    const frameInterval = 1000 / fps;
-
-    const draw = (timestamp: number) => {
-      animationRef.current = requestAnimationFrame(draw);
-      const delta = timestamp - lastTime;
-      if (delta < frameInterval) return;
-      lastTime = timestamp - (delta % frameInterval);
-
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-
-      ctx.clearRect(0, 0, w, h);
-
-      // Stars
+    const canvas = ref.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    let width = 0, height = 0, frame = 0, last = 0, resume = 0;
+    let scrolling = false;
+    let visible = true;
+    const colors = ["--primary", "--gold", "--foreground"].map(name => `hsl(${getComputedStyle(document.documentElement).getPropertyValue(name).trim()})`);
+    const stars = Array.from({ length: touch ? 40 : 88 }, (_, index) => ({
+      x: Math.random(), y: Math.random(), size: .5 + Math.random() * 1.1,
+      alpha: .15 + Math.random() * .45, phase: Math.random() * Math.PI * 2, color: colors[index % colors.length],
+    }));
+    const paint = (time: number, animated: boolean) => {
+      context.clearRect(0, 0, width, height);
       for (const star of stars) {
-        star.pulse += star.pulseSpeed;
-        const a = star.opacity * (0.4 + 0.6 * Math.sin(star.pulse));
-        const [r, g, b] = star.color;
-
-        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a})`;
-
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-        ctx.fill();
-
-        star.y -= star.speed;
-        star.x += Math.sin(star.pulse * 0.5) * 0.1;
-
-        if (star.y < -10) { star.y = h + 10; star.x = Math.random() * w; }
-        if (star.x < -10) star.x = w + 10;
-        if (star.x > w + 10) star.x = -10;
+        context.globalAlpha = star.alpha * (animated ? .65 + .35 * Math.sin(time / 2000 + star.phase) : 1);
+        context.fillStyle = star.color;
+        context.beginPath();
+        context.arc(star.x * width, star.y * height, star.size, 0, Math.PI * 2);
+        context.fill();
       }
-
-      // Shooting stars (small, fast)
-      if (shootingStars.length < 3 && Math.random() < 0.012) {
-        const isGreen = Math.random() < 0.6;
-        shootingStars.push({
-          x: Math.random() * w * 0.8,
-          y: Math.random() * h * 0.5,
-          length: Math.random() * 80 + 40,
-          speed: Math.random() * 8 + 6,
-          opacity: 1,
-          angle: Math.PI / 5 + (Math.random() - 0.5) * 0.3,
-          life: 0,
-          maxLife: 40,
-          color: isGreen ? GREEN : ORANGE,
-          size: 1.5,
-        });
-      }
-
-      // Comets (large, dramatic, cross the whole screen)
-      if (comets.length < 1 && Math.random() < 0.002) {
-        const fromLeft = Math.random() < 0.5;
-        const isGreen = Math.random() < 0.5;
-        const angle = fromLeft
-          ? (Math.random() * 0.3 + 0.05) * (Math.random() < 0.5 ? 1 : -1)
-          : Math.PI + (Math.random() * 0.3 + 0.05) * (Math.random() < 0.5 ? 1 : -1);
-        comets.push({
-          x: fromLeft ? -50 : w + 50,
-          y: Math.random() * h * 0.6 + h * 0.1,
-          length: Math.random() * 180 + 120,
-          speed: Math.random() * 6 + 5,
-          opacity: 1,
-          angle,
-          life: 0,
-          maxLife: Math.ceil((w + 200) / 5),
-          color: isGreen ? GREEN : ORANGE,
-          size: 3,
-        });
-      }
-
-      // Draw shooting stars
-      const drawTrail = (list: Comet[]) => {
-        for (let i = list.length - 1; i >= 0; i--) {
-          const s = list[i];
-          s.life++;
-          s.x += Math.cos(s.angle) * s.speed;
-          s.y += Math.sin(s.angle) * s.speed;
-
-          // Fade in then out
-          const progress = s.life / s.maxLife;
-          s.opacity = progress < 0.1 ? progress / 0.1 : Math.max(0, 1 - (progress - 0.1) / 0.9);
-
-          if (s.life > s.maxLife || s.opacity <= 0) {
-            list.splice(i, 1);
-            continue;
-          }
-
-          const [r, g, b] = s.color;
-          const tailX = s.x - Math.cos(s.angle) * s.length;
-          const tailY = s.y - Math.sin(s.angle) * s.length;
-
-          // Trail gradient
-          const grad = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
-          grad.addColorStop(0, "transparent");
-          grad.addColorStop(0.7, `rgba(${r}, ${g}, ${b}, ${s.opacity * 0.3})`);
-          grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, ${s.opacity * 0.7})`);
-
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = s.size * 0.8;
-          ctx.beginPath();
-          ctx.moveTo(tailX, tailY);
-          ctx.lineTo(s.x, s.y);
-          ctx.stroke();
-
-          // Bright head
-          ctx.shadowColor = `rgba(${r}, ${g}, ${b}, ${s.opacity})`;
-          ctx.shadowBlur = s.size * 8;
-          ctx.fillStyle = `rgba(255, 255, 255, ${s.opacity})`;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Inner glow
-          ctx.shadowBlur = s.size * 4;
-          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${s.opacity * 0.6})`;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.size * 2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        }
-      };
-
-      drawTrail(shootingStars);
-      drawTrail(comets);
+      context.globalAlpha = 1;
     };
-
-    animationRef.current = requestAnimationFrame(draw);
-    window.addEventListener("resize", resize);
-
+    const draw = (time: number) => {
+      frame = 0;
+      if (document.hidden || !visible || scrolling || reduced.matches) return;
+      if (time - last >= (touch ? 80 : 50)) { paint(time, true); last = time; }
+      frame = requestAnimationFrame(draw);
+    };
+    const stop = () => { cancelAnimationFrame(frame); frame = 0; };
+    const start = () => {
+      stop();
+      if (reduced.matches) { paint(0, false); return; }
+      if (!document.hidden && visible && !scrolling) frame = requestAnimationFrame(draw);
+    };
+    const resize = () => {
+      width = window.innerWidth; height = window.innerHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, touch ? 1 : 1.25);
+      canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      paint(0, false);
+    };
+    const scroll = () => {
+      scrolling = true; stop(); clearTimeout(resume);
+      resume = window.setTimeout(() => { scrolling = false; start(); }, 140);
+    };
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0]?.isIntersecting ?? false; start();
+    });
+    observer.observe(canvas);
+    resize(); start();
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("scroll", scroll, { passive: true });
+    document.addEventListener("visibilitychange", start);
+    reduced.addEventListener("change", start);
     return () => {
-      window.removeEventListener("resize", resize);
-      if (animationRef.current) cancelAnimationFrame(animationRef.current);
+      stop(); clearTimeout(resume); observer.disconnect();
+      window.removeEventListener("resize", resize); window.removeEventListener("scroll", scroll);
+      document.removeEventListener("visibilitychange", start); reduced.removeEventListener("change", start);
     };
   }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="fixed inset-0 pointer-events-none"
-      style={{ zIndex: 1 }}
-    />
-  );
-};
-
-export default StarfieldBackground;
+  return <canvas ref={ref} className="ambient-starfield fixed inset-0 w-full h-full pointer-events-none z-[1]" aria-hidden="true" />;
+}

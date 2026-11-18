@@ -1,39 +1,65 @@
 import { useEffect, useRef } from "react";
-import studio from "@/assets/krya-digital-studio.jpg";
+import studio from "@/assets/krya-ultimate-atrium.webp";
+import project from "@/assets/portfolio/project-management.jpg";
+import salon from "@/assets/portfolio/beauty-salon-2.jpg";
+import { sceneOffsets } from "@/lib/parallax";
 
 /** Local, bounded parallax: no React renders during scrolling and no work offscreen. */
 export default function StudioParallax() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const host = ref.current;
-    if (!host || window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
+    if (!host) return;
     const scene = host.parentElement;
     if (!scene) return;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pointerPreference = window.matchMedia("(pointer: coarse)");
     let visible = true;
     let frame = 0;
+    let pointer = 0;
+    let rect = scene.getBoundingClientRect();
     const update = () => {
       frame = 0;
       if (!visible) return;
-      const progress = Math.max(0, Math.min(1, -scene.getBoundingClientRect().top / scene.offsetHeight));
-      host.style.setProperty("--scene-y", `${progress * 54}px`);
-      host.style.setProperty("--light-y", `${progress * -22}px`);
+      rect = scene.getBoundingClientRect();
+      const progress = -rect.top / rect.height;
+      for (const plane of sceneOffsets(progress, pointer, pointerPreference.matches, motionPreference.matches)) {
+        scene.style.setProperty(`--${plane.name}-x`, `${plane.x}px`);
+        scene.style.setProperty(`--${plane.name}-y`, `${plane.y}px`);
+      }
     };
-    const scroll = () => { if (!frame && visible) frame = requestAnimationFrame(update); };
+    const scroll = () => { if (!frame && visible && !motionPreference.matches) frame = requestAnimationFrame(update); };
     const move = (event: PointerEvent) => {
-      const rect = scene.getBoundingClientRect();
-      host.style.setProperty("--scene-x", `${((event.clientX - rect.left) / rect.width - .5) * 12}px`);
+      if (pointerPreference.matches || motionPreference.matches) return;
+      pointer = ((event.clientX - rect.left) / rect.width - .5) * 2;
+      scroll();
     };
-    const leave = () => host.style.setProperty("--scene-x", "0px");
+    const leave = () => { pointer = 0; scroll(); };
+    const preference = () => { pointer = 0; update(); };
     const observer = new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? false; if (visible) scroll(); });
     observer.observe(scene);
+    update();
     window.addEventListener("scroll", scroll, { passive: true });
+    window.addEventListener("resize", scroll, { passive: true });
     scene.addEventListener("pointermove", move);
     scene.addEventListener("pointerleave", leave);
-    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", scroll); scene.removeEventListener("pointermove", move); scene.removeEventListener("pointerleave", leave); };
+    motionPreference.addEventListener("change", preference);
+    pointerPreference.addEventListener("change", preference);
+    return () => {
+      cancelAnimationFrame(frame); observer.disconnect();
+      window.removeEventListener("scroll", scroll); window.removeEventListener("resize", scroll);
+      scene.removeEventListener("pointermove", move); scene.removeEventListener("pointerleave", leave);
+      motionPreference.removeEventListener("change", preference); pointerPreference.removeEventListener("change", preference);
+    };
   }, []);
   return <div ref={ref} className="studio-parallax" aria-hidden="true">
-    <img src={studio} alt="" width={1920} height={1088} fetchPriority="high" className="studio-photo" />
-    <div className="studio-light" />
+    <img src={studio} alt="" width={1920} height={1088} fetchPriority="high" className="studio-photo" data-parallax-layer="atmosphere" />
+    <div className="studio-light" data-parallax-layer="light"><span className="studio-ray studio-ray-one" /><span className="studio-ray studio-ray-two" /></div>
     <div className="studio-shade" />
+    <div className="studio-showcase" data-parallax-layer="showcase">
+      <figure className="studio-project studio-project-main"><img src={project} alt="" width={800} height={500} /><figcaption>Gestão de projetos <span>01 / KRYA</span></figcaption></figure>
+      <figure className="studio-project studio-project-secondary"><img src={salon} alt="" width={800} height={500} /><figcaption>Agendamento digital <span>02 / KRYA</span></figcaption></figure>
+    </div>
+    <div className="studio-objects" data-parallax-layer="objects"><span className="studio-prism studio-prism-one" /><span className="studio-prism studio-prism-two" /><span className="studio-coordinate">K / 360°</span></div>
   </div>;
 }

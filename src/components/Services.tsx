@@ -258,9 +258,9 @@ const Services = () => {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.1 + i * 0.1 }}
-                    className="glass-premium rounded-xl p-5 relative group hover:border-primary/40 transition-colors"
+                    className="glass-premium rounded-xl p-5 relative"
                   >
-                    <div className="absolute top-0 left-0 w-full h-0.5 bg-gradient-to-r from-primary/0 via-primary to-primary/0 opacity-0 group-hover:opacity-100 transition-opacity rounded-t-xl" />
+                    <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-gold/40 to-transparent" />
                     <div className="flex items-center gap-2 mb-3">
                       <span className="shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary type-label flex items-center justify-center">
                         {String(i + 1).padStart(2, "0")}
@@ -409,7 +409,8 @@ function PricingCard({
 }) {
   return (
     <motion.div
-      className={`glass-premium relative rounded-2xl px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 h-full flex flex-col ${
+      data-recommended={plan.popular ? "true" : "false"}
+      className={`glass-premium pricing-surface relative rounded-2xl px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 h-full flex flex-col ${
         plan.popular ? "shadow-lg shadow-primary/10" : ""
       }`}
     >

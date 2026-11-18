@@ -11,6 +11,7 @@ import HashScrollHandler from "./components/HashScrollHandler";
 import GlobalMotion from "./components/motion/GlobalMotion";
 import SiteHeader from "./components/SiteHeader";
 import LanguageSwitcher from "./components/LanguageSwitcher";
+import { MotionConfig } from "framer-motion";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <HashScrollHandler />
         <GlobalMotion />
@@ -33,6 +35,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
+      </MotionConfig>
     </TooltipProvider>
   </QueryClientProvider>
 );
