@@ -5,7 +5,6 @@ import {
   ChevronLeft,
   ChevronRight,
   MessageCircle,
-  Crown,
   Clock,
   Users,
   TrendingUp,
@@ -22,7 +21,8 @@ import { Link } from "react-router-dom";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { servicesData, type PricingPlan } from "@/data/servicesData";
+import { servicesData } from "@/data/servicesData";
+import PricingPlanCard from "@/components/PricingPlanCard";
 
 
 const Services = () => {
@@ -85,7 +85,7 @@ const Services = () => {
         </ScrollReveal>
 
         {/* Search bar */}
-        <ScrollReveal className="max-w-md mx-auto mb-8">
+        <ScrollReveal className="max-w-md mb-8">
           <div className="relative">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
@@ -105,7 +105,8 @@ const Services = () => {
         {/* Service category pills */}
         <ScrollReveal className="mb-8">
           <div
-            className="master-filters pb-3"
+            className="service-catalog pb-3"
+            role="group" aria-label="Escolher serviço"
           >
             {filteredServices.map((service, index) => {
               const Icon = service.icon;
@@ -114,12 +115,11 @@ const Services = () => {
                 <Button
                   key={service.name}
                   onClick={() => handleServiceSelect(index)}
-                  variant={isActive ? "chrome" : "outline"}
+                  variant="ghost"
                   aria-pressed={isActive}
-                  className="text-sm"
+                  className="service-selector"
                 >
-                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  {service.name}
+                  <span className="service-selector-icon"><Icon /></span><span>{service.name}</span><span className="service-selector-index">{String(index + 1).padStart(2, "0")}</span>
                 </Button>
               );
             })}
@@ -130,10 +130,10 @@ const Services = () => {
         {!currentService ? <div className="py-12 border-y border-border text-center text-muted-foreground" role="status">Nenhum serviço encontrado.</div> : <AnimatePresence mode="wait">
           <motion.div
             key={currentService?.name}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0, y: 10, clipPath: "inset(0 0 5% 0)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "inset(0)" }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22 }}
             className="max-w-5xl mx-auto"
           >
             {/* Tagline */}
@@ -165,34 +165,35 @@ const Services = () => {
                 transition={{ duration: 0.3 }}
               >
                 {plans[currentPlanIndex] && (
-                  <PricingCard
+                  <PricingPlanCard
                     plan={plans[currentPlanIndex]}
-                    serviceName={currentService.name}
-                    whatsappLink={whatsappLink}
+                    index={currentPlanIndex}
+                    href={whatsappLink(currentService.name, plans[currentPlanIndex].name)}
                   />
                 )}
               </motion.div>
 
+              <div className="flex items-center justify-center gap-2 mt-4">
               {plans.length > 1 && (
                 <>
                   <Button variant="outline" size="icon" aria-label="Plano anterior"
                     onClick={prevPlan}
                     disabled={currentPlanIndex === 0}
-                    className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 w-8 h-8 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground disabled:opacity-30 transition-opacity z-10"
+                    className="w-10 h-10 rounded-full bg-card/80 border border-border disabled:opacity-30"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </Button>
                   <Button variant="outline" size="icon" aria-label="Próximo plano"
                     onClick={nextPlan}
                     disabled={currentPlanIndex === plans.length - 1}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 w-8 h-8 rounded-full bg-card/80 border border-border flex items-center justify-center text-foreground disabled:opacity-30 transition-opacity z-10"
+                    className="w-10 h-10 rounded-full bg-card/80 border border-border disabled:opacity-30"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </Button>
                 </>
               )}
 
-              <div className="flex justify-center gap-2 mt-6">
+              <div className="flex justify-center gap-1">
                 {plans.map((_, i) => (
                   <Button variant="ghost" size="icon" aria-label={`Ver plano ${i + 1}`}
                     key={i}
@@ -204,16 +205,17 @@ const Services = () => {
                   ><span className="w-2 h-2 bg-current rounded-full" /></Button>
                 ))}
               </div>
+              </div>
             </div>
 
             {/* Desktop grid */}
             <div className="hidden sm:grid sm:grid-cols-2 gap-6 mb-8">
-              {plans.map((plan) => (
-                <PricingCard
+              {plans.map((plan, index) => (
+                <PricingPlanCard
                   key={plan.name}
                   plan={plan}
-                  serviceName={currentService.name}
-                  whatsappLink={whatsappLink}
+                  index={index}
+                  href={whatsappLink(currentService.name, plan.name)}
                 />
               ))}
             </div>
@@ -397,54 +399,5 @@ const Services = () => {
     </section>
   );
 };
-
-function PricingCard({
-  plan,
-  serviceName,
-  whatsappLink,
-}: {
-  plan: PricingPlan;
-  serviceName: string;
-  whatsappLink: (service: string, plan: string) => string;
-}) {
-  return (
-    <motion.div
-      data-recommended={plan.popular ? "true" : "false"}
-      className={`glass-premium pricing-surface relative rounded-2xl px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 h-full flex flex-col ${
-        plan.popular ? "shadow-lg shadow-primary/10" : ""
-      }`}
-    >
-      {plan.popular && (
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-2rem)] flex justify-center pointer-events-none">
-          <span className="inline-flex min-h-8 max-w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-center text-[10px] sm:text-[11px] leading-none font-semibold uppercase tracking-[0.14em] text-primary-foreground shadow-lg shadow-primary/25">
-            <Crown className="w-3 h-3 shrink-0" />
-            Recomendado
-          </span>
-        </div>
-      )}
-
-      <div className="mb-6">
-        <h3 className="type-h4 text-foreground uppercase tracking-wide">
-          {plan.name}
-        </h3>
-        <p className="type-display text-primary mt-2">
-          {plan.price}
-        </p>
-        <p className="type-caption text-muted-foreground mt-1">pagamento único</p>
-      </div>
-
-      <div className="space-y-3 flex-1 mb-8">
-        {plan.features.map((feature, i) => (
-          <div key={i} className="flex items-start gap-3">
-            <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-            <span className="type-body text-muted-foreground">{feature}</span>
-          </div>
-        ))}
-      </div>
-
-      <Button asChild variant={plan.popular ? "hero3d" : "outline"} size="lg" className="w-full"><a href={whatsappLink(serviceName, plan.name)} target="_blank" rel="noopener noreferrer"><MessageCircle />Contratar Agora<ArrowRight /></a></Button>
-    </motion.div>
-  );
-}
 
 export default Services;

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import studio from "@/assets/krya-ultimate-atrium.webp";
+import studio from "@/assets/krya-optical-gallery.webp";
 import project from "@/assets/portfolio/project-management.jpg";
 import salon from "@/assets/portfolio/beauty-salon-2.jpg";
 import { sceneOffsets } from "@/lib/parallax";

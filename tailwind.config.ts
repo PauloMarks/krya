@@ -22,6 +22,11 @@ export default {
         mono: ['JetBrains Mono Variable', 'JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
+        mineral: {
+          DEFAULT: "hsl(var(--mineral))",
+          foreground: "hsl(var(--mineral-foreground))",
+        },
+        coral: "hsl(var(--coral))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

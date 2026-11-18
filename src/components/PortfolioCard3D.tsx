@@ -15,9 +15,9 @@ export default function PortfolioCard3D({ segment, index, onClick, featured = fa
     <Button variant="ghost" onClick={onClick} className="portfolio-image-link h-auto rounded-none p-0" aria-label={`Ver detalhes de ${segment.name}`}><img src={segment.image} alt={segment.name} loading="lazy" width={800} height={500} /></Button>
     <div className="portfolio-card-body">
       <div className="flex justify-between items-center"><span className="portfolio-card-number">{String(index + 1).padStart(2, "0")}</span><span className="type-caption text-gold">{segment.externalLink ? "Demo disponível" : "Solução sob medida"}</span></div>
-      <div className="portfolio-card-title"><span className="text-xl" aria-hidden="true">{segment.emoji}</span><h3>{segment.name}</h3></div>
+      <div className="portfolio-card-title"><h3>{segment.name}</h3></div>
       <p className="type-caption min-h-12">{segment.solutions.slice(0, 3).join(" · ")}</p>
-      <div className="flex items-center gap-2">
+      <div className="portfolio-card-actions flex items-center gap-2">
         {segment.externalLink ? <Button asChild className="flex-1 text-sm"><a href={segment.externalLink} target="_blank" rel="noopener noreferrer"><ExternalLink /> Ver Demo <ArrowUpRight /></a></Button> : <Button variant="outline" onClick={onClick} className="flex-1">Ver detalhes <ArrowUpRight /></Button>}
         <Button variant="ghost" size="icon" aria-label={`Ver detalhes de ${segment.name}`} title={`Ver detalhes de ${segment.name}`} onClick={onClick}><Plus /></Button>
       </div>

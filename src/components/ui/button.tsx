@@ -19,6 +19,7 @@ const buttonVariants = cva(
         heroOutline: "btn-glass border border-foreground/25 text-foreground hover:border-gold/60",
         hero3d: "btn-metallic-3d",
         chrome: "btn-chrome",
+        mineral: "btn-mineral-3d",
       },
       size: {
         default: "h-10 px-4 py-2",

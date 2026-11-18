@@ -15,3 +15,5 @@
 - Portfolio details use the existing accessible Dialog primitive; interaction effects stay on image/actions rather than the entire non-clickable article to preserve reading stability and keyboard access.
 - Animated gradient text paints each transformed word with the shared gradient and keeps glyph-safe mask bounds, preventing transparent words and clipped ascenders.
 - Ambient canvas uses shared CSS color tokens, caps density/resolution, freezes during scrolling and hidden tabs, and draws one static frame for reduced motion so atmosphere never competes with reading.
+- Pricing presentation is shared through PricingPlanCard; callers supply unchanged plan data and contact URLs so home and service pages stay consistent without changing commercial rules.
+- ServiceArtwork uses only decorative architecture behind page content; keep it separate from genuine project screenshots and portraits to avoid implying invented work.

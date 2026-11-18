@@ -1,5 +1,21 @@
 # KRYA Ultimate — transformação cinematográfica
 
+## Universal — renovação atual
+
+- [x] Renovar paleta, fotografia arquitetônica e composição da abertura sem remover os cinco planos.
+- [x] Reconstruir catálogo de serviços, planos, portfólio e páginas internas com superfícies distintas.
+- [x] Refinar navegação, contato, movimento e apresentação mobile.
+- [x] Verificar cores, profundidade, rotas, filtros, orçamento e movimento reduzido; entregar relatório e salvar.
+
+### Validação Universal
+
+- Abertura em 257/320/390/768/1280/1920 px: sem sobreposições entre objetos e textos após ajustes; cinco planos independentes preservados, toque sem deslocamento do cursor e preferência por movimento reduzido respeitada.
+- Início, portfólio e Landing Pages em cinco larguras: um H1, sem rolagem horizontal e sem imagens quebradas. Nove páginas de serviços também verificadas em 257 px.
+- Busca vazia, seleção SaaS, planos móveis R$ 375/R$ 600, filtro 48 → 8 projetos, detalhe/Escape, menu móvel/Escape/navegação, FAQ, âncora entre páginas e retorno da 404 passaram.
+- Orçamento com seis campos preenchidos confirmado no formulário e no endereço preparado do WhatsApp; interceptação local, sem enviar mensagem.
+- Quatro testes de profundidade aprovados; compilação automática sem erros. Rolagem: 147 intervalos, mediana 16,7 ms / p95 16,8 ms no navegador local, sem garantia em aparelhos físicos.
+- Relatório Universal separado entregue. Recebimento WhatsApp, tradução externa, auditoria WCAG/Lighthouse e autenticidade independente das provas sociais anteriores não verificados. Sem publicação automática.
+
 - [x] Auditar a apresentação atual e os caminhos públicos.
 - [x] Reconstruir a abertura com cinco planos independentes e parallax adaptado ao celular.
 - [x] Diferenciar atmosferas, narrativa do método, portfólio e páginas de serviços.

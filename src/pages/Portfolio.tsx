@@ -9,6 +9,8 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
 import PortfolioCard3D from "@/components/PortfolioCard3D";
+import AnimatedText from "@/components/AnimatedText";
+import ServiceArtwork from "@/components/ServiceArtwork";
 
 // Import images
 import carDealership from "@/assets/portfolio/car-dealership-new.jpg";
@@ -141,22 +143,23 @@ const Portfolio = () => {
   }, [activeCategory]);
   const liveDemos = segments.filter(s => s.externalLink).length;
 
-  return <main className="min-h-screen bg-background relative pb-16">
+  return <main className="master-portfolio min-h-screen bg-background relative pb-16">
     <AuroraBackground /><StarfieldBackground />
     <section className="portfolio-lead py-12 sm:py-20">
+      <ServiceArtwork />
       <div className="section-container relative z-10">
         <div className="flex justify-between items-center border-b border-border pb-5 mb-8"><span className="type-label text-gold">KRYA / Portfólio</span><span className="type-mono text-muted-foreground">{String(liveDemos).padStart(2, "0")} demos ao vivo</span></div>
-        <motion.h1 initial={false} animate={{ opacity: 1 }} className="max-w-4xl">Portfólio KRYA.<br /><em className="font-editorial text-gold">Ideias em movimento.</em></motion.h1>
+        <motion.h1 initial={false} animate={{ opacity: 1 }} className="max-w-4xl"><AnimatedText text="Portfólio KRYA." animation="cyber" /><br /><em className="font-editorial text-mineral"><AnimatedText text="Ideias em movimento." animation="scan" delay={.1} /></em></motion.h1>
         <div className="flex flex-col sm:flex-row justify-between gap-8 mt-8"><p className="type-body-lg text-muted-foreground max-w-xl">Cada projeto é uma obra sob medida. Explore demos ao vivo e veja a KRYA em ação.</p><div className="flex gap-8"><div><span className="type-h2 text-foreground">{segments.length}</span><p className="type-caption">Projetos e soluções</p></div><div><span className="type-h2 text-gold">{liveDemos}</span><p className="type-caption">Demos ao vivo</p></div></div></div>
       </div>
     </section>
     <section className="py-6 border-b border-border bg-background/95">
-      <div className="section-container"><div className="flex items-center gap-2 mb-4"><Filter className="h-4 w-4 text-gold" /><span className="type-label text-muted-foreground">Categorias</span></div><div className="master-filters" role="group" aria-label="Filtrar portfólio">{categories.map(cat => <Button key={cat.id} variant={activeCategory === cat.id ? "chrome" : "outline"} size="sm" aria-pressed={activeCategory === cat.id} onClick={() => setActiveCategory(cat.id)}>{cat.label}</Button>)}</div></div>
+      <div className="section-container"><div className="flex items-center gap-2 mb-4"><Filter className="h-4 w-4 text-mineral" /><span className="type-label text-muted-foreground">Categorias</span></div><div className="master-filters portfolio-filters" role="group" aria-label="Filtrar portfólio">{categories.map(cat => <Button key={cat.id} variant="ghost" size="sm" aria-pressed={activeCategory === cat.id} onClick={() => setActiveCategory(cat.id)}>{cat.label}</Button>)}</div></div>
     </section>
-    <section className="py-8 sm:py-12"><div className="section-container"><div className="flex justify-between mb-6"><span className="type-label text-muted-foreground">{categories.find(c => c.id === activeCategory)?.label}</span><span className="type-caption" role="status">{filteredSegments.length} projetos</span></div><motion.div key={activeCategory} initial={{ opacity: .6 }} animate={{ opacity: 1 }} transition={{ duration: .2 }} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">{filteredSegments.map((segment,index) => <PortfolioCard3D key={segment.id} segment={segment} index={index} featured={index === 0} onClick={() => setSelectedSegment(segment)} />)}</motion.div></div></section>
+    <section className="py-8 sm:py-12"><div className="section-container"><div className="flex justify-between mb-6"><span className="type-label text-muted-foreground">{categories.find(c => c.id === activeCategory)?.label}</span><span className="type-caption" role="status">{filteredSegments.length} projetos</span></div><motion.div key={activeCategory} initial={{ opacity: .6, clipPath: "inset(0 0 1% 0)" }} animate={{ opacity: 1, clipPath: "inset(0)" }} transition={{ duration: .2 }} className="portfolio-exhibit grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">{filteredSegments.map((segment,index) => <PortfolioCard3D key={segment.id} segment={segment} index={index} featured={index === 0} onClick={() => setSelectedSegment(segment)} />)}</motion.div></div></section>
     <section className="py-12 sm:py-20 border-y border-border"><div className="section-container flex flex-col sm:flex-row gap-8 items-start sm:items-center justify-between"><div><span className="type-label text-gold">Seu próximo projeto</span><h2 className="type-h1 mt-4">Vamos criar algo<br /><em className="font-editorial text-gold">extraordinário?</em></h2></div><Button asChild size="xl"><a href="https://wa.me/5561993086986?text=Ol%C3%A1%20venho%20atrav%C3%A9s%20do%20portf%C3%B3lio%20KRYA%20e%20gostaria%20de%20um%20or%C3%A7amento" target="_blank" rel="noopener noreferrer">Solicitar Orçamento <ArrowUpRight /></a></Button></div></section>
     <Dialog open={Boolean(selectedSegment)} onOpenChange={open => { if (!open) setSelectedSegment(null); }}>
-      <DialogContent className="p-0 gap-0">
+      <DialogContent className="portfolio-dialog p-0 gap-0">
         {selectedSegment && <><img src={selectedSegment.image} alt={selectedSegment.name} width={800} height={500} className="w-full aspect-video object-cover" /><div className="p-6"><DialogTitle className="type-h3">{selectedSegment.name}</DialogTitle><DialogDescription className="mt-2 mb-6">Soluções disponíveis para este segmento</DialogDescription><ul className="space-y-3 mb-6">{selectedSegment.solutions.map(solution => <li key={solution} className="flex items-start gap-3 text-sm"><Check className="h-4 w-4 text-gold shrink-0" />{solution}</li>)}</ul><div className="flex flex-wrap gap-3">{selectedSegment.externalLink && <Button asChild className="flex-1"><a href={selectedSegment.externalLink} target="_blank" rel="noopener noreferrer"><ExternalLink /> Ver Demo</a></Button>}<Button asChild variant="outline" className="flex-1"><a href="https://wa.me/5561993086986?text=Ol%C3%A1%20gostaria%20de%20um%20or%C3%A7amento" target="_blank" rel="noopener noreferrer">Orçamento <ArrowUpRight /></a></Button></div></div></>}
       </DialogContent>
     </Dialog>

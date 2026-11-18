@@ -51,23 +51,23 @@ const FAQ = () => {
 
         <ScrollReveal delay={0.2}>
           <div className="max-w-3xl mx-auto">
-            <Accordion type="single" collapsible className="space-y-4">
+            <Accordion type="single" collapsible className="faq-editorial">
               {faqs.map((faq, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
+                  transition={{ delay: index * 0.035, duration: 0.28 }}
                 >
                   <AccordionItem
                     value={`item-${index}`}
-                    className="glass-premium spec-sweep luxe-hover rounded-2xl px-6 data-[state=open]:border-primary/30 data-[state=open]:glow-border transition-all duration-300"
+                    className="faq-row border-t border-border data-[state=open]:border-mineral/50"
                   >
-                    <AccordionTrigger className="text-left font-heading font-semibold hover:text-primary hover:no-underline py-6">
+                    <AccordionTrigger className="text-left font-heading text-xl font-semibold hover:text-mineral hover:no-underline py-6">
                       <span className="flex items-center gap-3">
-                        <span className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xs font-bold shrink-0 border border-primary/20">
-                          {index + 1}
+                        <span className="w-7 type-mono text-mineral shrink-0">
+                          {String(index + 1).padStart(2, "0")}
                         </span>
                         {faq.question}
                       </span>

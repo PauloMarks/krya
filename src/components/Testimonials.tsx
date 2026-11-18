@@ -51,7 +51,7 @@ const Testimonials = () => {
             <StaggerItem key={index} variant="zoomBlur">
               <div className="h-full">
                 <motion.div 
-                  className="group p-5 sm:p-8 rounded-lg bg-gradient-card border border-border transition-all duration-300 h-full card-holographic"
+                  className="testimonial-editorial p-5 sm:p-8 h-full"
                 >
                   <motion.div
                     initial={{ rotate: 0 }}

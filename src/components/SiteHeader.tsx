@@ -34,7 +34,7 @@ export default function SiteHeader() {
         <nav aria-label="Navegação principal" className="hidden items-center gap-1 lg:flex">
           {links.map(link => <Button key={link.to} variant="ghost" asChild size="sm"><Link to={link.to} aria-current={location.pathname + location.hash === link.to ? "page" : undefined}>{link.label}</Link></Button>)}
         </nav>
-        <Button asChild variant="outline" size="sm" className="hidden gap-2 lg:inline-flex"><a href="https://wa.me/5561993086986" target="_blank" rel="noopener noreferrer">Vamos conversar <ArrowUpRight /></a></Button>
+        <Button asChild variant="mineral" size="sm" className="hidden gap-2 lg:inline-flex"><a href="https://wa.me/5561993086986" target="_blank" rel="noopener noreferrer">Vamos conversar <ArrowUpRight /></a></Button>
         <Button ref={trigger} variant="ghost" size="icon" className="lg:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
       </div>
       {open && <nav id="mobile-menu" aria-label="Navegação móvel" className="mobile-menu section-container">

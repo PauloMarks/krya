@@ -15,7 +15,6 @@ import {
   Package,
   Quote,
   MessageCircle,
-  Crown,
   ArrowRight,
   Send,
 } from "lucide-react";
@@ -23,6 +22,9 @@ import { useState, useEffect } from "react";
 import kryaLogo from "@/assets/krya-logo.png";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
+import PricingPlanCard from "@/components/PricingPlanCard";
+import ServiceArtwork from "@/components/ServiceArtwork";
+import AnimatedText from "@/components/AnimatedText";
 
 const ServicePage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -49,6 +51,7 @@ const ServicePage = () => {
     <main className="master-service-page min-h-screen bg-background pb-16">
       {/* Hero */}
       <section className="relative master-service-hero py-12 sm:py-20 overflow-hidden">
+        <ServiceArtwork />
         <div className="absolute inset-0 master-grid" />
         <div className="section-container relative z-10">
           <Link
@@ -71,7 +74,7 @@ const ServicePage = () => {
             animate={{ opacity: 1, y: 0 }}
             className="type-display-xl text-foreground mb-4"
           >
-            {service.name}
+            <AnimatedText text={service.name} animation="scan" />
           </motion.h1>
 
           <motion.p
@@ -115,7 +118,7 @@ const ServicePage = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="rounded-2xl bg-card/50 border border-border p-6 sm:p-8"
+              className="service-context border-t border-border py-6 sm:py-8"
             >
               <div className="flex items-center gap-2 mb-4">
                 <Users className="w-5 h-5 text-primary" />
@@ -128,7 +131,7 @@ const ServicePage = () => {
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="rounded-2xl bg-card/50 border border-border p-6 sm:p-8"
+              className="service-context border-t border-border py-6 sm:py-8"
             >
               <div className="flex items-center gap-2 mb-4">
                 <TrendingUp className="w-5 h-5 text-primary" />
@@ -159,7 +162,7 @@ const ServicePage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="rounded-2xl bg-card/60 border border-border p-6 relative overflow-hidden"
+                className="service-deliverable relative"
               >
                 <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-gold/40 to-transparent" />
                 <div className="flex items-center gap-3 mb-4">
@@ -291,49 +294,12 @@ const ServicePage = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {service.plans.map((plan) => {
+            {service.plans.map((plan, index) => {
               const whatsappMsg = encodeURIComponent(
                 `Olá! Quero contratar o serviço "${service.name}" - Plano ${plan.name} (${plan.price}). Vamos conversar?`
               );
               return (
-                <motion.div
-                  key={plan.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  data-recommended={plan.popular ? "true" : "false"}
-                  className={`pricing-surface relative rounded-2xl border px-6 pb-6 pt-14 sm:px-8 sm:pb-8 sm:pt-16 transition-all flex flex-col ${
-                    plan.popular
-                      ? "bg-card/80 border-primary/50 shadow-lg shadow-primary/10"
-                      : "bg-card/40 border-border"
-                  }`}
-                >
-                  {plan.popular && (
-                    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-20 w-[calc(100%-2rem)] flex justify-center pointer-events-none">
-                      <span className="inline-flex min-h-8 max-w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 py-2 text-center text-[10px] sm:text-[11px] leading-none font-semibold uppercase tracking-[0.14em] text-primary-foreground shadow-lg shadow-primary/25">
-                        <Crown className="w-3 h-3 shrink-0" />
-                        Recomendado
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="mb-6">
-                    <h3 className="font-heading text-lg font-bold text-foreground uppercase tracking-wide">{plan.name}</h3>
-                    <p className="font-heading text-3xl sm:text-4xl font-bold text-primary mt-2">{plan.price}</p>
-                    <p className="text-muted-foreground text-xs mt-1">pagamento único</p>
-                  </div>
-
-                  <div className="space-y-3 flex-1 mb-8">
-                    {plan.features.map((f, i) => (
-                      <div key={i} className="flex items-start gap-3">
-                        <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                        <span className="text-muted-foreground text-sm">{f}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <Button asChild variant={plan.popular ? "hero3d" : "outline"} size="lg" className="w-full"><a href={`https://wa.me/5561993086986?text=${whatsappMsg}`} target="_blank" rel="noopener noreferrer"><MessageCircle />Contratar Agora<ArrowRight /></a></Button>
-                </motion.div>
+                <PricingPlanCard key={plan.name} plan={plan} index={index} href={`https://wa.me/5561993086986?text=${whatsappMsg}`} />
               );
             })}
           </div>
@@ -343,16 +309,17 @@ const ServicePage = () => {
       {/* Quote Form */}
       <section id="orcamento" className="py-12 sm:py-16 bg-card/30">
         <div className="section-container">
-          <div className="max-w-2xl mx-auto">
-            <div className="text-center mb-8">
+          <div className="quote-layout">
+            <div className="quote-intro">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-4">
                 <Send className="w-4 h-4 text-primary" />
                 <span className="text-primary text-xs font-semibold uppercase tracking-wider">Orçamento Grátis</span>
               </div>
-              <h2 className="type-h2 text-foreground">
+              <h2 className="type-h1 text-foreground">
                 Solicite um Orçamento para {service.name}
               </h2>
-              <p className="text-muted-foreground mt-2">Preencha o formulário e receba uma proposta personalizada via WhatsApp.</p>
+              <p className="text-muted-foreground mt-5">Preencha o formulário e receba uma proposta personalizada via WhatsApp.</p>
+              <div className="quote-contact-note"><MessageCircle className="h-5 w-5 text-mineral" /><span>Orçamento gratuito<br /><span className="text-muted-foreground">Uma conversa para tirar sua ideia do papel.</span></span></div>
             </div>
 
             <QuoteForm serviceName={service.name} />
