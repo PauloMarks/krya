@@ -1,5 +1,21 @@
 # KRYA Ultimate — transformação cinematográfica
 
+## Paleta Kushz Club
+
+- [x] Analisar o degradê dos botões e os fundos da referência.
+- [x] Aplicar azul luminoso aos botões e fundos escuros azulados a cards selecionados, especialmente planos.
+- [x] Usar a foto enviada como fundo semitransparente com parallax na abertura, preservando profundidade e legibilidade.
+- [x] Conferir preços, links, contraste e apresentação no celular e computador; salvar alterações.
+
+### Validação da paleta e foto
+
+- Degradê e texto dos CTAs conferidos contra as cores calculadas da referência; contraste mínimo 6,63:1. Botões permanecem azuis durante a rolagem.
+- Foto original carregada via CDN; transparência de 58% no computador / 45% no celular e deslocamento independente confirmado. Movimento reduzido deixa o fundo imóvel.
+- Início, portfólio e Landing Pages em 320/390/768/1920 px sem rolagem horizontal; capturas em computador/celular inspecionadas.
+- Preços Landing R$ 375/R$ 600 e SaaS R$ 1.500/R$ 3.000 preservados; troca móvel de planos, menu/Escape e filtro Beleza (8 projetos) conferidos.
+- Clique de contratação preparou WhatsApp para o plano Performance com o telefone original; nenhuma mensagem enviada. Quatro testes aprovados; compilação automática sem erros.
+- Alterações não publicadas; desempenho em aparelhos físicos não aferido.
+
 ## Universal — renovação atual
 
 - [x] Renovar paleta, fotografia arquitetônica e composição da abertura sem remover os cinco planos.

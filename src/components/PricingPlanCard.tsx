@@ -23,7 +23,7 @@ export default function PricingPlanCard({ plan, index, href }: PricingPlanCardPr
     <ul className="plan-features">
       {plan.features.map(feature => <li key={feature}><Check className="h-4 w-4 text-mineral shrink-0" /><span>{feature}</span></li>)}
     </ul>
-    <Button asChild variant={plan.popular ? "mineral" : "outline"} size="lg" className="w-full h-auto min-h-12">
+    <Button asChild size="lg" className="w-full h-auto min-h-12">
       <a href={href} target="_blank" rel="noopener noreferrer"><MessageCircle />Contratar Agora<ArrowUpRight /></a>
     </Button>
   </article>;

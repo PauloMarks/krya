@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import studio from "@/assets/krya-optical-gallery.webp";
+import studio from "@/assets/krya-phoenix-background.jpg.asset.json";
 import project from "@/assets/portfolio/project-management.jpg";
 import salon from "@/assets/portfolio/beauty-salon-2.jpg";
 import { sceneOffsets } from "@/lib/parallax";
@@ -53,7 +53,7 @@ export default function StudioParallax() {
     };
   }, []);
   return <div ref={ref} className="studio-parallax" aria-hidden="true">
-    <img src={studio} alt="" width={1920} height={1088} fetchPriority="high" className="studio-photo" data-parallax-layer="atmosphere" />
+    <img src={studio.url} alt="" width={768} height={768} fetchPriority="high" className="studio-photo studio-photo-upload" data-parallax-layer="atmosphere" />
     <div className="studio-light" data-parallax-layer="light"><span className="studio-ray studio-ray-one" /><span className="studio-ray studio-ray-two" /></div>
     <div className="studio-shade" />
     <div className="studio-showcase" data-parallax-layer="showcase">

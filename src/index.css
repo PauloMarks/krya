@@ -9,19 +9,19 @@
     --background: 0 0% 0%;
     --foreground: 150 10% 96%;
 
-    --card: 160 9% 7%;
+    --card: 221.25 44.444% 7.059%;
     --card-foreground: 150 10% 96%;
 
-    --popover: 160 9% 7%;
+    --popover: 221.25 44.444% 7.059%;
     --popover-foreground: 220 15% 96%;
 
     --primary: 215 85% 78%;
     --primary-foreground: 0 0% 5%;
 
-    --secondary: 160 10% 11%;
+    --secondary: 221.739 41.818% 10.784%;
     --secondary-foreground: 220 15% 96%;
 
-    --muted: 160 7% 13%;
+    --muted: 221.739 41.818% 10.784%;
     --muted-foreground: 150 5% 72%;
 
     --accent: 215 75% 68%;
@@ -30,13 +30,13 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 220 15% 96%;
 
-    --border: 160 7% 23%;
-    --input: 160 7% 23%;
+    --border: 221.379 34.94% 16.275%;
+    --input: 221.379 34.94% 16.275%;
     --ring: 215 85% 78%;
 
     --radius: 0.5rem;
 
-    /* CriarSaaS-inspired palette — soft light-blue on absolute black */
+    /* Absolute black retained; blue card materials follow the reference. */
     --gradient-primary: linear-gradient(110deg, hsl(var(--foreground)), hsl(var(--primary)));
     --gradient-hero: linear-gradient(180deg, hsl(0 0% 0% / 0.92) 0%, hsl(0 0% 0% / 0.98) 100%);
     --gradient-card: linear-gradient(160deg, hsl(var(--secondary)) 0%, hsl(var(--card)) 100%);
@@ -73,22 +73,22 @@
   .dark {
     --background: 0 0% 0%;
     --foreground: 150 10% 96%;
-    --card: 160 9% 7%;
+    --card: 221.25 44.444% 7.059%;
     --card-foreground: 220 15% 96%;
-    --popover: 160 9% 7%;
+    --popover: 221.25 44.444% 7.059%;
     --popover-foreground: 220 15% 96%;
     --primary: 215 85% 78%;
     --primary-foreground: 0 0% 5%;
-    --secondary: 160 10% 11%;
+    --secondary: 221.739 41.818% 10.784%;
     --secondary-foreground: 220 15% 96%;
-    --muted: 160 7% 13%;
+    --muted: 221.739 41.818% 10.784%;
     --muted-foreground: 150 5% 72%;
     --accent: 215 75% 68%;
     --accent-foreground: 0 0% 5%;
     --destructive: 0 62% 30%;
     --destructive-foreground: 220 15% 96%;
-    --border: 160 7% 23%;
-    --input: 160 7% 23%;
+    --border: 221.379 34.94% 16.275%;
+    --input: 221.379 34.94% 16.275%;
     --ring: 215 85% 78%;
   }
 }
@@ -1329,10 +1329,21 @@ select {
   .glass-soft { background: hsl(222 40% 8% / 0.92); }
 }
 
-/* KRYA MASTER — Obsidian / champagne / optical metal. Single material source. */
+/* Shared materials: Kushz Club cyan diamond on absolute black. */
 :root {
-  --surface: 160 8% 7%;
-  --surface-raised: 160 7% 12%;
+  --action-ice: 197.241 100% 82.941%;
+  --action-cyan: 200.245 100% 68.039%;
+  --action-blue: 208.846 100% 59.216%;
+  --action-shine: 198.75 100% 78.039%;
+  --action-ink: 208.8 80.645% 6.078%;
+  --action-shadow: 214.286 100% 27.451%;
+  --surface: 221.25 44.444% 7.059%;
+  --surface-raised: 221.739 41.818% 10.784%;
+  --gradient-action: linear-gradient(135deg, hsl(var(--action-ice)), hsl(var(--action-cyan)) 35%, hsl(var(--action-blue)) 70%, hsl(var(--action-shine)));
+  --gradient-action-hover: linear-gradient(135deg, hsl(var(--action-ice)), hsl(var(--action-shine)) 35%, hsl(var(--action-blue)) 70%, hsl(var(--action-cyan)));
+  --gradient-action-soft: linear-gradient(155deg, hsl(var(--surface-raised)), hsl(var(--surface)) 70%, hsl(var(--action-cyan) / .07));
+  --shadow-action: inset 0 1px 0 hsl(var(--foreground) / .6), inset 0 -2px 6px hsl(var(--action-shadow) / .25), 0 8px 24px -8px hsl(var(--action-cyan) / .55);
+  --shadow-action-hover: inset 0 1px 0 hsl(var(--foreground) / .6), inset 0 -2px 6px hsl(var(--action-shadow) / .25), 0 8px 24px -8px hsl(var(--action-cyan) / .7);
   --metal-top: 150 10% 97%;
   --metal-mid: 220 8% 84%;
   --metal-bottom: 220 5% 67%;
@@ -1351,8 +1362,8 @@ select {
   --shadow-prism: 14px 22px 32px hsl(var(--background) / .6), inset 1px 1px 0 hsl(var(--foreground) / .6);
   --shadow-showcase: 0 24px 64px -12px hsl(var(--background) / .9), inset 0 1px 0 hsl(var(--foreground) / .3);
   --gradient-shutter: linear-gradient(165deg, hsl(var(--surface)), hsl(var(--background)) 70%);
-  --contact: 142 70% 40%;
-  --contact-foreground: 0 0% 100%;
+  --contact: var(--action-cyan);
+  --contact-foreground: var(--action-ink);
   --duration-fast: 180ms;
   --duration-reveal: 320ms;
 }
@@ -1369,16 +1380,20 @@ main section p { text-wrap: pretty; }
 .glass-premium, .glass-soft { background: var(--gradient-card); border: 1px solid hsl(var(--border)); border-radius: 8px; box-shadow: var(--shadow-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .glass-premium::before { background: linear-gradient(140deg, hsl(var(--gold) / .3), transparent 40%, transparent 70%, hsl(var(--primary) / .12)); }
 .luxe-hover:not(a):not(button):not([role="button"]):hover { transform: none; box-shadow: var(--shadow-surface); border-color: hsl(var(--border)); }
-.btn-metallic-3d, .btn-chrome { background: var(--gradient-metal); color: hsl(var(--metal-ink)); box-shadow: var(--shadow-metal); border: 1px solid hsl(var(--foreground) / .16); position: relative; isolation: isolate; overflow: hidden; transition: translate var(--duration-fast) var(--ease-lux), border-color var(--duration-fast) ease; }
-.btn-metallic-3d::after, .btn-chrome::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, hsl(var(--foreground) / .22) 50%, transparent 70%); translate: -120% 0; pointer-events: none; transition: translate .4s var(--ease-lux); }
-.btn-chrome { background: var(--gradient-chrome); color: hsl(var(--background)); }
-.btn-glass { background: hsl(var(--background) / .65); box-shadow: inset 0 1px 0 hsl(var(--foreground) / .06); }
-.btn-satin { box-shadow: inset 0 1px 0 hsl(var(--foreground) / .07); }
+.btn-palette { --primary: var(--action-cyan); --primary-foreground: var(--action-ink); --accent: var(--action-blue); --ring: var(--action-cyan); }
+.btn-diamond { background: var(--gradient-action); color: hsl(var(--action-ink)); box-shadow: var(--shadow-action); border: 1px solid hsl(var(--action-ice) / .45); isolation: isolate; overflow: hidden; transition: translate var(--duration-fast) var(--ease-lux), box-shadow var(--duration-fast) ease; }
+.btn-diamond::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, hsl(var(--foreground) / .22) 50%, transparent 70%); translate: -120% 0; pointer-events: none; transition: translate .35s var(--ease-lux); }
+.btn-diamond svg, .btn-blue-outline svg, .btn-blue-soft svg { color: inherit; }
+.btn-blue-outline, .btn-blue-soft { background: var(--gradient-action-soft); color: hsl(var(--action-cyan)); border: 1px solid hsl(var(--action-cyan) / .3); box-shadow: inset 0 1px 0 hsl(var(--foreground) / .07); }
+.btn-blue-outline:hover, .btn-blue-soft:hover { background: hsl(var(--action-cyan) / .12); border-color: hsl(var(--action-cyan) / .65); }
+.btn-blue-ghost, .btn-blue-link { color: hsl(var(--action-cyan)); }
+.btn-blue-ghost:hover { background-color: hsl(var(--action-cyan) / .1); color: hsl(var(--action-ice)); }
+.btn-blue-ghost[aria-pressed="true"] { background-color: hsl(var(--action-cyan) / .12); color: hsl(var(--action-cyan)); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
- .btn-metallic-3d:hover, .btn-chrome:hover { translate: 0 -2px; border-color: hsl(var(--gold) / .5); }
- .btn-metallic-3d:hover::after, .btn-chrome:hover::after { translate: 120% 0; }
+ .btn-diamond:hover { translate: 0 -2px; background: var(--gradient-action-hover); box-shadow: var(--shadow-action-hover); }
+ .btn-diamond:hover::after { translate: 120% 0; }
 }
-.btn-metallic-3d:active, .btn-chrome:active { translate: 0 2px; }
+.btn-diamond:active { translate: 0 1px; }
 .btn-rewind:hover { animation: none; outline-color: transparent; }
 .btn-rewind::after, .btn-rewind-text::before, .btn-rewind-text::after { display: none; }
 .site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 45; background: hsl(var(--background)); border-bottom: 1px solid hsl(var(--foreground) / .1); }
@@ -1542,7 +1557,7 @@ main .icon-breathe { animation: none; }
 [data-chapter-active="true"] .chapter-index > span { color: hsl(var(--gold)); }
 .route-shutters { display: grid; grid-template-columns: repeat(3, 1fr); height: 100%; }
 .route-shutter { background: var(--gradient-shutter); border-right: 1px solid hsl(var(--gold) / .2); }
-.contact-fab, .contact-fab:hover { background: hsl(var(--contact)); color: hsl(var(--contact-foreground)); border: 1px solid hsl(var(--contact-foreground) / .25); box-shadow: var(--shadow-surface); }
+.contact-fab, .contact-fab:hover { background: var(--gradient-action); color: hsl(var(--contact-foreground)); border: 1px solid hsl(var(--action-ice) / .45); box-shadow: var(--shadow-action); }
 .portfolio-lead { position: relative; overflow: hidden; }
 .portfolio-lead::before, .master-service-hero::before { content: ''; position: absolute; width: 40%; height: 150%; right: -12%; top: -25%; border-left: 1px solid hsl(var(--gold) / .22); border-right: 1px solid hsl(var(--primary) / .2); background: var(--gradient-chapter-cool); rotate: 28deg; pointer-events: none; }
 .portfolio-featured { grid-column: span 2; display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; }
@@ -1630,27 +1645,20 @@ main .icon-breathe { animation: none; }
  [data-ar="portrait"] { clip-path: none; }
 }
 
-/* UNIVERSAL — Optical editorial: carbon, brushed silver, mineral glass and coral. */
+/* Editorial accents and blue-glass pricing surfaces. */
 :root {
-  --mineral: 155 47% 74%;
-  --mineral-foreground: 160 22% 8%;
+  --mineral: var(--action-cyan);
+  --mineral-foreground: var(--action-ink);
   --coral: 9 83% 72%;
   --mineral-top: 150 55% 89%;
   --mineral-bottom: 156 32% 59%;
   --mineral-edge: 158 25% 32%;
   --gradient-mineral-metal: linear-gradient(180deg, hsl(var(--mineral-top)), hsl(var(--mineral)) 47%, hsl(var(--mineral-bottom)));
-  --gradient-ledger: linear-gradient(130deg, hsl(var(--surface-raised)), hsl(var(--surface)) 72%);
-  --gradient-ledger-featured: linear-gradient(140deg, hsl(var(--mineral) / .16), hsl(var(--surface)) 62%);
+  --gradient-ledger: linear-gradient(155deg, hsl(var(--foreground) / .055), transparent 38%, transparent 70%, hsl(var(--action-cyan) / .04)), linear-gradient(hsl(var(--surface) / .88), hsl(var(--surface) / .88));
+  --gradient-ledger-featured: linear-gradient(155deg, hsl(var(--foreground) / .07), hsl(var(--action-cyan) / .055) 38%, transparent 70%, hsl(var(--action-blue) / .12)), linear-gradient(hsl(var(--surface-raised)), hsl(var(--surface)));
   --gradient-contact: linear-gradient(110deg, hsl(var(--mineral) / .14), hsl(var(--background)) 65%, hsl(var(--coral) / .08));
   --shadow-mineral: 0 3px 0 hsl(var(--mineral-edge)), 0 10px 26px -14px hsl(var(--mineral) / .35), inset 0 1px 0 hsl(var(--foreground) / .45);
   --gradient-primary: linear-gradient(110deg, hsl(var(--foreground)), hsl(var(--mineral)) 60%, hsl(var(--coral)));
-}
-.btn-mineral-3d { background: var(--gradient-mineral-metal); color: hsl(var(--mineral-foreground)); box-shadow: var(--shadow-mineral); border: 1px solid hsl(var(--mineral-top) / .5); isolation: isolate; overflow: hidden; transition: translate var(--duration-fast) var(--ease-lux); }
-.btn-mineral-3d::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 30%, hsl(var(--foreground) / .38), transparent 70%); translate: -120% 0; transition: translate .36s var(--ease-lux); }
-.btn-mineral-3d:active { translate: 0 2px; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
- .btn-mineral-3d:hover { translate: 0 -2px; }
- .btn-mineral-3d:hover::after { translate: 120% 0; }
 }
 .site-header { background: linear-gradient(90deg, hsl(var(--surface)), hsl(var(--background)) 65%); }
 .site-header nav a[aria-current="page"] { color: hsl(var(--mineral)); box-shadow: inset 0 -1px 0 hsl(var(--mineral)); }
@@ -1687,8 +1695,8 @@ main .icon-breathe { animation: none; }
 .service-selector[aria-pressed="true"] { color: hsl(var(--mineral)); background: hsl(var(--mineral) / .1); box-shadow: inset 3px 0 0 hsl(var(--mineral)); }
 .service-selector-icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid hsl(var(--border)); border-radius: 4px; color: hsl(var(--mineral)); }
 .service-selector-index { font: 10px var(--font-mono); color: hsl(var(--muted-foreground)); }
-.plan-ledger { border: 1px solid hsl(var(--border)); border-radius: 8px; background: var(--gradient-ledger); display: flex; flex-direction: column; padding: 24px; height: 100%; min-width: 0; position: relative; overflow: hidden; box-shadow: var(--shadow-surface); }
-.plan-ledger[data-recommended="true"] { background: var(--gradient-ledger-featured); border-color: hsl(var(--mineral) / .5); }
+.plan-ledger { border: 1px solid hsl(var(--border)); border-radius: 8px; background: var(--gradient-ledger); display: flex; flex-direction: column; padding: 24px; height: 100%; min-width: 0; position: relative; overflow: hidden; box-shadow: var(--shadow-surface), inset 0 1px 0 hsl(var(--foreground) / .07); }
+.plan-ledger[data-recommended="true"] { background: var(--gradient-ledger-featured); border-color: hsl(var(--action-cyan) / .5); box-shadow: var(--shadow-surface), inset 0 1px 0 hsl(var(--action-ice) / .15); }
 .plan-ledger-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid hsl(var(--border)); padding-bottom: 20px; }
 .plan-ledger-heading .type-mono { font-size: 10px; }
 .plan-recommendation { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: hsl(var(--mineral)); }
@@ -1820,6 +1828,14 @@ main .icon-breathe { animation: none; }
  .portfolio-card-title h3, .portfolio-featured .portfolio-card-title h3 { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
- .btn-mineral-3d, .btn-mineral-3d::after { translate: 0 0; }
- .btn-mineral-3d::after { display: none; }
+ .btn-diamond, .btn-diamond::after { translate: 0 0; }
+ .btn-diamond::after { display: none; }
+}
+
+/* User-provided background art: preserve the phoenix without obscuring copy. */
+.studio-photo.studio-photo-upload { width: 100%; height: 100%; left: 0; object-fit: contain; object-position: right center; opacity: .58; }
+.studio-parallax:has(.studio-photo-upload) .studio-showcase { top: auto; bottom: 128px; left: 72%; width: 25%; }
+@media (max-width: 767px) {
+ .studio-photo.studio-photo-upload { height: 64%; top: auto; bottom: 90px; object-position: center bottom; opacity: .45; }
+ .studio-parallax:has(.studio-photo-upload) .studio-showcase { top: auto; bottom: 225px; left: 60%; width: 37%; }
 }
