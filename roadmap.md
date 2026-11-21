@@ -1,5 +1,10 @@
 # KRYA Ultimate — transformação cinematográfica
 
+## Cartão de indicadores
+
+- [x] Adicionar o cartão e a demonstração do anexo em uma página separada, preservando o site.
+- [ ] Conferir cálculos, troca de gráfico/período, teclado, celular e movimento reduzido; salvar alterações.
+
 ## Paleta Kushz Club
 
 - [x] Analisar o degradê dos botões e os fundos da referência.

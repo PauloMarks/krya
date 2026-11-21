@@ -9,6 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        metric: "",
         default: "btn-diamond",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline: "btn-blue-outline",
@@ -48,7 +49,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     return (
       <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
+        className={variant === "metric" ? cn(className) : cn(buttonVariants({ variant, size, className }))}
         ref={ref}
         {...props}
       >
