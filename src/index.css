@@ -1869,3 +1869,11 @@ main .icon-breathe { animation: none; }
   --metric-shadow-tip: 0 4px 14px rgba(0, 0, 0, 0.1);
   --metric-shadow-menu: 0 8px 28px rgba(0, 0, 0, 0.18);
 }
+
+/* Metallic 3D pill finish: specular top light, rim and depth shadow */
+.btn-diamond, .contact-fab {
+  background-image: linear-gradient(180deg, hsl(var(--foreground) / .38) 0%, hsl(var(--foreground) / .06) 46%, transparent 52%, hsl(var(--action-ink) / .14) 100%), var(--gradient-action);
+  box-shadow: inset 0 1px 0 hsl(var(--foreground) / .7), inset 0 -2px 4px hsl(var(--action-ink) / .28), 0 1px 2px hsl(var(--action-ink) / .4), var(--shadow-action);
+}
+.btn-diamond:active, .contact-fab:active { box-shadow: inset 0 2px 5px hsl(var(--action-ink) / .35), 0 1px 2px hsl(var(--action-ink) / .4); }
+.contact-fab { right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); position: fixed; overflow: hidden; }
