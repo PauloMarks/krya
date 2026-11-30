@@ -111,7 +111,7 @@ const Footer = () => {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-xl bg-primary/10 border border-primary/30 text-primary font-semibold text-sm hover:bg-primary/20 transition-all"
+              className="btn-diamond relative inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-full font-semibold text-sm"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
             >
