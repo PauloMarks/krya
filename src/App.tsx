@@ -12,6 +12,7 @@ import GlobalMotion from "./components/motion/GlobalMotion";
 import SiteHeader from "./components/SiteHeader";
 import LanguageSwitcher from "./components/LanguageSwitcher";
 import { MotionConfig } from "framer-motion";
+import GoinaFest from "./pages/GoinaFest";
 import ProgressMetricCardDemo from "./components/progress-metric-card-demo";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const App = () => (
       <BrowserRouter>
         <HashScrollHandler />
         <Routes>
+          <Route path="/goina-fest" element={<GoinaFest />} />
           <Route path="/progress-metric-card" element={<ProgressMetricCardDemo />} />
           <Route element={<SiteLayout />}>
           <Route path="/" element={<Index />} />

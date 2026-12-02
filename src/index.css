@@ -1877,3 +1877,54 @@ main .icon-breathe { animation: none; }
 }
 .btn-diamond:active, .contact-fab:active { box-shadow: inset 0 2px 5px hsl(var(--action-ink) / .35), 0 1px 2px hsl(var(--action-ink) / .4); }
 .contact-fab { right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); position: fixed; overflow: hidden; }
+
+/* ===== Goina Fest (standalone, inspired by hox green-tech) ===== */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap");
+@layer components {
+  .goina {
+    --gf-bg: 150 17% 2.5%; --gf-fg: 150 20% 92%; --gf-muted: 150 8% 62%;
+    --gf-mint: 156 91% 70%; --gf-green: 150 72% 32%; --gf-deep: 155 65% 26%; --gf-card: 150 14% 6%; --gf-line: 152 40% 18%;
+    background: hsl(var(--gf-bg)); color: hsl(var(--gf-fg)); font-family: Geist, Manrope, sans-serif; position: relative; z-index: 3;
+  }
+  .goina .gf-topbar { background: linear-gradient(90deg, hsl(var(--gf-deep)/.5), hsl(var(--gf-green)/.35), hsl(var(--gf-deep)/.5)); text-align: center; font-size: .82rem; padding: .7rem 1rem; border-bottom: 1px solid hsl(var(--gf-line)); }
+  .goina .gf-nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 1rem clamp(1rem,5vw,6rem); background: hsl(var(--gf-bg)/.92); border-bottom: 1px solid hsl(var(--gf-line)); font-size: .92rem; }
+  .goina .gf-nav nav a { color: hsl(var(--gf-muted)); transition: color .2s; } .goina .gf-nav nav a:hover { color: hsl(var(--gf-mint)); }
+  .goina .gf-logo { font-weight: 600; font-size: 1.35rem; letter-spacing: -.03em; } .goina .gf-logo span { color: hsl(var(--gf-mint)); }
+  .goina .gf-btn { display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.6rem; font-weight: 500; color: hsl(var(--gf-fg)); background: hsl(var(--gf-green)); border-top: 2px solid hsl(var(--gf-mint)/.7); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); transition: background .25s, transform .2s; }
+  .goina .gf-btn:hover { background: hsl(var(--gf-mint)); color: hsl(var(--gf-bg)); transform: translateY(-2px); }
+  .goina .gf-btn:active { transform: translateY(1px); }
+  .goina .gf-btn-ghost { background: hsl(var(--gf-card)); border-top-color: hsl(var(--gf-line)); }
+  .goina .gf-btn-sm { padding: .6rem 1.1rem; font-size: .88rem; }
+  .goina .gf-hero { position: relative; min-height: 88vh; display: flex; align-items: center; padding: 6rem 0 10rem; overflow: hidden; background: radial-gradient(ellipse at 60% 90%, hsl(var(--gf-green)/.35), transparent 60%); }
+  .goina .gf-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .goina .gf-lines path { fill: none; stroke: hsl(var(--gf-mint)/.14); stroke-width: 1; stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: gf-draw 2.6s cubic-bezier(.16,1,.3,1) forwards; }
+  .goina .gf-lines .gf-curve { fill: hsl(var(--gf-green)/.18); stroke: hsl(var(--gf-mint)/.7); stroke-width: 2; }
+  .goina .gf-bars { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; display: flex; align-items: flex-end; gap: 1.6%; padding: 0 4%; opacity: .55; }
+  .goina .gf-bars span { flex: 1; background: linear-gradient(to top, hsl(var(--gf-green)), hsl(var(--gf-mint))); transform-origin: bottom; animation: gf-eq 1.2s ease-in-out infinite alternate; }
+  .goina .gf-badge { display: inline-flex; align-items: center; gap: .8rem; padding: .55rem .6rem .55rem 1.1rem; font-size: .88rem; background: hsl(var(--gf-card)); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+  .goina .gf-badge i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px dashed hsl(var(--gf-mint)); animation: spin 6s linear infinite; }
+  .goina .gf-badge b { font-weight: 500; font-size: .72rem; color: hsl(var(--gf-mint)); background: hsl(var(--gf-deep)/.6); padding: .3rem .8rem; border-top: 1px solid hsl(var(--gf-mint)); }
+  .goina .gf-h1 { margin-top: 1.6rem; font-size: clamp(2.3rem, 7vw, 4.6rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 400; }
+  .goina .gf-mark { display: inline-block; padding: 0 .4em; background: linear-gradient(90deg, hsl(var(--gf-deep)/.55), transparent); border-left: 4px solid hsl(var(--gf-mint)); }
+  .goina .gf-sub { margin: 1.6rem auto 0; max-width: 40rem; color: hsl(var(--gf-muted)); font-size: clamp(1rem, 2vw, 1.15rem); }
+  .goina .gf-sec { position: relative; margin: 0 auto; max-width: 76rem; padding: clamp(3rem, 8vw, 7rem) 1.25rem; }
+  .goina .gf-h2 { font-size: clamp(1.8rem, 4.5vw, 3.2rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 400; }
+  .goina .gf-accent { color: hsl(var(--gf-mint)); }
+  .goina .gf-card { background: linear-gradient(160deg, hsl(var(--gf-card)), hsl(var(--gf-bg))); border: 1px solid hsl(var(--gf-line)); padding: 1.8rem; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+  .goina .gf-card h3 { font-size: 1.2rem; font-weight: 500; margin: .8rem 0 .5rem; } .goina .gf-card p, .goina .gf-card li { color: hsl(var(--gf-muted)); }
+  .goina .gf-num { font-size: .8rem; color: hsl(var(--gf-mint)); }
+  .goina .gf-tag { display: inline-block; font-size: .75rem; color: hsl(var(--gf-mint)); background: hsl(var(--gf-deep)/.5); padding: .3rem .8rem; border-top: 1px solid hsl(var(--gf-mint)); }
+  .goina .gf-day li { font-size: 1.5rem; color: hsl(var(--gf-fg)); padding: .55rem 0; border-bottom: 1px solid hsl(var(--gf-line)); }
+  .goina .gf-ticket { display: flex; flex-direction: column; gap: .8rem; } .goina .gf-ticket ul { flex: 1; margin-bottom: 1rem; }
+  .goina .gf-hot { border-color: hsl(var(--gf-mint)/.6); background: linear-gradient(160deg, hsl(var(--gf-deep)/.55), hsl(var(--gf-card))); }
+  .goina .gf-price { font-size: 2.4rem; color: hsl(var(--gf-fg)) !important; letter-spacing: -.03em; }
+  .goina .gf-faq summary { cursor: pointer; font-size: 1.1rem; list-style: none; } .goina .gf-faq p { margin-top: .8rem; }
+  .goina .gf-marquee { overflow: hidden; border-block: 1px solid hsl(var(--gf-line)); padding: 1.1rem 0; }
+  .goina .gf-marquee div { display: flex; gap: 2.5rem; width: max-content; animation: gf-marq 40s linear infinite; font-size: 1.4rem; color: hsl(var(--gf-mint)/.8); white-space: nowrap; }
+  .goina .gf-cta { text-align: center; padding: clamp(2.5rem,6vw,5rem) 1.5rem; border: 1px solid hsl(var(--gf-line)); background: radial-gradient(ellipse at 50% 120%, hsl(var(--gf-green)/.45), hsl(var(--gf-card)) 70%); }
+  .goina .gf-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 2rem clamp(1rem,5vw,6rem) 6rem; color: hsl(var(--gf-muted)); border-top: 1px solid hsl(var(--gf-line)); font-size: .88rem; }
+  @keyframes gf-draw { to { stroke-dashoffset: 0; } }
+  @keyframes gf-eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+  @keyframes gf-marq { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .goina .gf-lines path, .goina .gf-bars span, .goina .gf-marquee div, .goina .gf-badge i { animation: none; stroke-dashoffset: 0; } }
+}
