@@ -8,7 +8,7 @@
 - Every motion layer must respect `prefers-reduced-motion` and skip cursor effects on touch devices.
 - A shared MotionConfig respects the system motion preference across legacy Framer transitions; bespoke effects also handle the preference explicitly.
 - Shared navigation and language selection mount once inside the router; internal links use React Router so anchor links work from every page.
-- Material finishes and typography sizes belong in global semantic CSS tokens; Button variants share action-gradient and blue-soft treatments, with scoped action tokens unaffected by scroll accents, to prevent divergent CTA styles.
+- Material finishes and typography sizes belong in global semantic CSS tokens; Button variants share action-gradient and soft-surface treatments, with scoped action tokens unaffected by decorative accents, to prevent divergent CTA styles.
 - Hero parallax uses five independent, bounded depths defined in `src/lib/parallax.ts`; write CSS properties in one scheduled frame, pause offscreen, retain gentle scroll depth on touch, and stop for reduced motion to preserve cinematic depth without expensive renders.
 - Generated architectural imagery is decorative; product previews reuse existing portfolio assets and never imply new client work, while authentic portraits remain unchanged.
 - Chapter progression observes individual method steps without pinning or transforming whole sections, keeping normal scrolling and reading order intact.

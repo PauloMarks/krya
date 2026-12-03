@@ -2,8 +2,6 @@ import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Check, ExternalLink, Filter } from "lucide-react";
 import { motion } from "framer-motion";
-import StarfieldBackground from "@/components/StarfieldBackground";
-import AuroraBackground from "@/components/AuroraBackground";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import BottomNav from "@/components/BottomNav";
@@ -144,7 +142,6 @@ const Portfolio = () => {
   const liveDemos = segments.filter(s => s.externalLink).length;
 
   return <main className="master-portfolio min-h-screen bg-background relative pb-16">
-    <AuroraBackground /><StarfieldBackground />
     <section className="portfolio-lead py-12 sm:py-20">
       <ServiceArtwork />
       <div className="section-container relative z-10">

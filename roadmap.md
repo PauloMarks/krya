@@ -1,5 +1,12 @@
 # KRYA Ultimate — transformação cinematográfica
 
+## Nova direção Hox — dezembro de 2026
+
+- [ ] Adaptar a referência verde e preta ao design system global, sem alterar textos, preços ou contatos.
+- [ ] Reconstruir abertura, navegação, botões e superfícies com cantos chanfrados e linhas em perspectiva.
+- [ ] Aplicar a direção ao portfólio e às páginas de serviços, removendo a oscilação azul/vermelha.
+- [ ] Validar celular e computador, menu, filtros, planos, orçamento, acessibilidade de movimento e salvar.
+
 ## Cartão de indicadores
 
 - [x] Adicionar o cartão e a demonstração do anexo em uma página separada, preservando o site.

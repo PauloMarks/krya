@@ -24,5 +24,6 @@ import "@fontsource/manrope/700.css";
 import "@fontsource-variable/jetbrains-mono/index.css";
 
 import "./index.css";
+import "./styles/hox.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

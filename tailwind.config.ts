@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['Cormorant Garamond', 'serif'],
-        display: ['Fraunces Variable', 'Fraunces', 'Cormorant Garamond', 'serif'],
-        editorial: ['Instrument Serif', 'Cormorant Garamond', 'serif'],
+        heading: ['Manrope', 'sans-serif'],
+        display: ['Manrope', 'sans-serif'],
+        editorial: ['Manrope', 'sans-serif'],
         body: ['Manrope', 'Inter', 'sans-serif'],
         sans: ['Manrope', 'Inter', 'sans-serif'],
         mono: ['JetBrains Mono Variable', 'JetBrains Mono', 'ui-monospace', 'monospace'],

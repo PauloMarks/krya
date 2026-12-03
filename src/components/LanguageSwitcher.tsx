@@ -99,7 +99,7 @@ const LanguageSwitcher = () => {
   const current = languages.find((l) => l.code === currentLang);
 
   return (
-    <div ref={menuRef} className="fixed top-4 right-4 z-[60]">
+    <div ref={menuRef} className="language-switcher fixed z-[60]">
       {/* Toggle button */}
       <Button variant="outline"
         onClick={() => setIsOpen(!isOpen)}
