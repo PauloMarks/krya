@@ -1,6 +1,7 @@
 import AutoReveal from "./AutoReveal";
 import ClickPulse from "./ClickPulse";
 import CursorAura from "./CursorAura";
+import InteractiveDepth from "./InteractiveDepth";
 import RouteCurtain from "./RouteCurtain";
 import ScrollProgress from "./ScrollProgress";
 
@@ -13,6 +14,7 @@ const GlobalMotion = () => {
       <ClickPulse />
       <RouteCurtain />
       <AutoReveal />
+      <InteractiveDepth />
     </>
   );
 };

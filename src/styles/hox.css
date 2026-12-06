@@ -675,3 +675,35 @@ nav[aria-label="Navegação inferior"] .hox-button.text-primary { color: hsl(var
   .master-hero-content { translate: 0 0 !important; }
   .hox-button { transition-duration: .01ms; }
 }
+
+/* Interactive depth (pointer: fine only, set by InteractiveDepth) */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.glass-premium, .plan-ledger, .service-deliverable) {
+    transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    isolation: isolate;
+    position: relative;
+  }
+  :is(.glass-premium, .plan-ledger, .service-deliverable)[data-depth-active] {
+    transition-duration: 0.12s;
+  }
+  :is(.glass-premium, .plan-ledger, .service-deliverable)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%), hsl(var(--primary) / 0.14), transparent 60%);
+    transition: opacity 0.3s ease;
+    z-index: 1;
+  }
+  :is(.glass-premium, .plan-ledger, .service-deliverable)[data-depth-active]::after { opacity: 1; }
+  :is(.btn-diamond, .contact-fab, .hox-button) {
+    translate: var(--mag-x, 0px) var(--mag-y, 0px);
+    transition: translate 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, filter 0.3s ease;
+  }
+  :is(.btn-diamond, .contact-fab, .hox-button)[data-depth-active] {
+    transition-duration: 0.1s, 0.3s, 0.3s;
+    box-shadow: 0 0 28px -6px hsl(var(--primary) / 0.55);
+  }
+}

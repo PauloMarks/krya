@@ -20,3 +20,4 @@
 - Uploaded hero artwork uses a CDN asset pointer on the existing atmosphere parallax plane; preserve its original pixels and keep internal-page artwork independent.
 - Standalone metric demos bypass the site chrome via a separate router branch; metric SVG logic and scoped CSS remain reusable, with colors in global tokens and controls using the shared Button to prevent site styling regressions.
 - Goina Fest is a standalone route (/goina-fest) outside SiteLayout with styles scoped under `.goina` in index.css — event page must not inherit or alter KRYA site styling.
+- Pointer depth (card tilt/sheen, magnetic buttons) is one delegated listener in `motion/InteractiveDepth` driving CSS vars; fine pointers only, never on portfolio articles.
